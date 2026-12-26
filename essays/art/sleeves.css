@@ -1,0 +1,27 @@
+.sleeveNav{display:flex;gap:8px;margin:16px 0 24px}
+.sleeveNav button{font:600 14px var(--sans);padding:9px 18px;border:1px solid var(--navy);color:var(--navy);background:white}
+.sleeveNav [aria-pressed=true]{background:var(--navy);color:white}
+[data-sleeve] .essaydoors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,42px)}
+[data-sleeve] .essaydoors .essaydoor{display:block;margin:0;padding:0;border:none}
+[data-sleeve] .essayPrint.jacket{aspect-ratio:1;position:relative;container-type:inline-size;background:#111;box-shadow:0 2px 4px #11223326}
+[data-sleeve] .jacket img{object-fit:cover;mix-blend-mode:normal}
+[data-sleeve] .essaydoors .folioLine{border:0;margin:16px 0 8px;padding:0}
+.j0{--tone:#cbeb81;--deep:#103b32}
+.j1{--tone:#a7cef8;--deep:#101e68}
+.j2{--tone:#ffb145;--deep:#501a0c}
+.sleeveType{position:absolute;inset:0;color:#fff9e8;background:linear-gradient(145deg,#04091180,transparent 57%);font:700 3cqw/1 Arial,sans-serif}
+.sleeveType small{position:absolute;left:6%;top:6%;font-size:2.8cqw;letter-spacing:.13em}
+.sleeveType strong{position:absolute;top:13%;left:5.5%;font:900 11cqw/.86 Arial,sans-serif;letter-spacing:-.065em}
+.j2 strong{font-size:9cqw}
+.sleeveType b,.sleeveType em{display:none}
+[data-sleeve=b] .sleeveType{background:var(--tone);color:var(--deep)}
+[data-sleeve=b] .sleeveType b{position:absolute;display:block;top:13%;left:4%;font:900 41cqw/.97 var(--sans);letter-spacing:-.09em}
+[data-sleeve=b] .sleeveType strong{writing-mode:vertical-rl;left:auto;right:4%;top:14%;font-size:4cqw;letter-spacing:.025em}
+[data-sleeve=b] .jacket img{z-index:1;clip-path:circle(19% at 67% 66%);filter:grayscale(1);mix-blend-mode:luminosity}
+[data-sleeve=b] .j1 img{clip-path:circle(22% at 36% 49%)}
+[data-sleeve=b] .j2 img{clip-path:circle(22% at 65% 71%)}
+[data-sleeve=c] .sleeveType{background:none}
+[data-sleeve=c] .sleeveType em{position:absolute;display:block;writing-mode:vertical-rl;top:0;bottom:0;left:5%;width:17%;background:var(--tone);color:var(--deep);font:900 8.7cqw/1.95 var(--min);padding-top:6%;letter-spacing:.06em;box-shadow:1px 0 3px #0004}
+[data-sleeve=c] .sleeveType strong{left:26%;top:auto;bottom:5%;font-size:5cqw;text-shadow:0 1px 4px #000}
+[data-sleeve=c] .sleeveType small{left:auto;right:4%;background:#fff9e8;color:#111;padding:1.6cqw}
+@media(max-width:760px){[data-sleeve] .essaydoors{grid-template-columns:1fr;gap:36px;max-width:420px;margin:auto}.sleeveNav{position:sticky;top:var(--bar);z-index:4;background:white;padding:8px 0;justify-content:center}.sleeveNav button{padding:9px 12px}[data-sleeve] .essaydoors h3{font-size:23px}}
