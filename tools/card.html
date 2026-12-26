@@ -55,6 +55,10 @@ footer{margin-top:24px;font:600 31px/1.38 var(--gothic);letter-spacing:.02em}
 .masthead figure{width:202px}
 .masthead aside>div{display:grid;gap:8px}
 .masthead img+div{padding-top:0}
+.essay aside img{width:514px}
+.essay aside.spread{display:flex;gap:8px}
+.essay aside.spread img{width:186px;height:356px;object-fit:cover}
+.essay aside.spread img:last-child{object-position:70% 50%}
 </style>
 <div id="page"><header><img src="../mobile-f.svg" alt="日本酒豆知識『ききざけラジオ』大学"><b></b></header>
 <section><article><div id="num"></div><summary></summary><h1></h1><footer></footer></article><aside></aside></section></div>
@@ -85,6 +89,9 @@ async function compose(card){
    const a=node('div',''),b=node('div','')
    a.append(...labelsReady.slice(0,3));b.append(...labelsReady.slice(3))
    art.append(a,await picture('wordmark-a.svg'),b)
+ }else if(kind==='essay'){
+   if(!card.cover)art.className='spread'
+   for(const n of card.cover?[card.cover]:[1,2,3])art.append(await picture('essays/art/essay-'+n+'.webp'))
  }else if(labelsReady.length){
    if(labelsReady.length===4)art.className='grid'
    art.append(...labelsReady)

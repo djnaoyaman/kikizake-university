@@ -26,7 +26,7 @@
 .castText{min-width:0}
 .rubric{font:700 14px/1.55 var(--sans);letter-spacing:.082em;color:var(--lacquer)}
 .castText .originalTitle{font:800 clamp(38px,4.3vw,70px)/1.33 var(--min);letter-spacing:-.04em;margin:13px 0 18px;text-wrap:initial}
-.castText>p:not(.chapterHint){font:500 clamp(15px,1.2vw,18px)/1.9 var(--sans);text-wrap:pretty;margin-bottom:22px;color:#1c2536}
+.castText>p:not(.chapterHint){font:500 clamp(15px,1.2vw,18px)/1.9 var(--sans);text-wrap:wrap;margin-bottom:22px;color:#1c2536}
 .castName,.castTail,.castBy,.podPages,.castHeadline{justify-content:space-between}
 .listening{border-top:1px solid;padding:14px 0 10px}
 .castName{font:700 clamp(16px,1.35vw,20px)/1.5 var(--sans)}
@@ -97,7 +97,7 @@
 #reader .ep-head{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0}
 #reader .ep-mast{grid-template-columns:29% minmax(0,1fr);gap:4%;color:var(--navy);align-items:start}
 #reader .ep-num{font-size:clamp(90px,14vw,205px);color:var(--navy)}
-#reader .ep-title{font:700 clamp(24px,2.65vw,42px)/1.48 var(--sans);letter-spacing:-.04em;text-wrap:pretty}
+#reader .ep-title{font:700 clamp(24px,2.65vw,42px)/1.48 var(--sans);letter-spacing:-.04em;text-wrap:wrap}
 #reader .ep-plate{min-width:0}
 #reader .ep-meta{position:static;margin:0;padding:0;display:flex;min-height:0;align-items:center;justify-content:space-between;gap:10px}
 #reader .studyTitle{margin-bottom:26px}

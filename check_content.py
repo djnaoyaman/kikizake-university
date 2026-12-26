@@ -98,7 +98,7 @@ for attrs, i, body in episodes:
     terms += len(links)
     if 'class="myNote"' in body:
         notes += 1
-        check("ききざけ大学の考察" in body, prefix + "独自の考察と番組記事を区別")
+        check("『ききざけラジオ』大学の考察" in body, prefix + "独自の考察と番組記事を区別")
     source = pick(r'href="(https://pody.jp/player/1At8iQv7qftlaNpcNgAN/[\w-]+)"', body)
     check(source and source not in sources, prefix + "個別の番組記事リンクが重複または欠落")
     sources.add(source)

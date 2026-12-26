@@ -63,7 +63,7 @@ svg,img{display:block}
 .caption{margin:16px 0}
 .homesplit{display:grid;grid-template-columns:1fr 1fr;gap:7%}
 .homeNote,.tape,.idxList a{display:flex;align-items:center;gap:20px;border-top:1px solid var(--rule);padding:23px 0}
-.homeNote h3,.tape h3{font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em;text-wrap:pretty}
+.homeNote h3,.tape h3{font-size:clamp(18px,1.5vw,24px);letter-spacing:-.02em;text-wrap:wrap}
 .homeNote p{font-size:14px;line-height:1.7;margin-top:8px}
 .homeNote em,.idxList em{font:500 27px/1.1 var(--latin);align-self:flex-start;letter-spacing:-.04em}
 .homeNote small,.essaydoor small{display:block;font-size:12px;margin-bottom:6px;color:var(--grey)}
@@ -72,9 +72,6 @@ svg,img{display:block}
 .essaydoor{position:relative;min-width:0}
 .essaydoor h3{font-size:clamp(20px,2vw,31px);padding-right:20px}
 .essaydoor .ic{position:absolute;right:0;bottom:5px;width:18px}
-.evisual{overflow:hidden;aspect-ratio:1.3;margin:0 0 17px;container-type:inline-size}
-.evisual img{width:100%;height:100%;object-fit:cover;object-position:100% center;transform:scale(1.2);transform-origin:right;transition:transform .55s}
-.essaydoor:hover img{transform:scale(1.29)}
 .writing{background:#edc5da;display:grid;align-content:center;line-height:1;letter-spacing:-.1em;color:#171843;font:700 32cqw/1 var(--min);height:100%;text-align:center}
 .writing span:first-child{margin-right:23%}.writing span+span{margin-left:21%;color:#b03734}
 .idxList{display:grid;grid-template-columns:1fr 1fr;column-gap:5%}
@@ -201,7 +198,7 @@ details[open] summary:after{content:"−"}
 details{border-top:1px solid var(--rule)}
 details[open]{border-top:2px solid var(--blue)}
 summary .row{font:500 13px/1.6 var(--sans);padding-right:23px;color:var(--grey)}
-summary h3{font-size:clamp(21px,2vw,31px);margin:7px 0 12px;text-wrap:pretty}
+summary h3{font-size:clamp(21px,2vw,31px);margin:7px 0 12px;text-wrap:wrap}
 summary p,.inside{font-size:15px;line-height:1.85}
 #terms summary h3{font-size:clamp(25px,2.6vw,38px)}
 summary:hover h3{color:var(--blue)}
@@ -253,9 +250,6 @@ summary:hover h3{color:var(--blue)}
 .mixText li{font-size:15px;padding:12px 0;border-top:1px solid var(--rule)}
 .mixText .exercise{background:#e6e4d8;padding:22px;font-weight:600}
 #essays .essaydoors{margin-top:30px}
-.eHead{margin:30px 0 42px;display:grid;grid-template-columns:48% 1fr;align-items:center;gap:5%}
-.eHead .evisual{margin-bottom:0}
-.eHead h2{font-size:clamp(30px,3.2vw,54px)}
 .essay,.nextEssay,.editor,.aboutText{max-width:43em;margin-inline:auto}
 .essay>p.punch{font-size:clamp(22px,2vw,27px);font-weight:bold}
 .spelling{padding:24px;background:#eddfdb;font-size:15px}
@@ -365,8 +359,6 @@ summary:hover h3{color:var(--blue)}
 .essaydoors{margin-top:23px}
 .spelling{padding:13px}.spelling button{margin-right:4px}
 .essay>p,.mixText p,#apple>p,.editor p{font-size:16px}
-.eHead{margin:20px 0 28px}
-.eHead .evisual{margin-bottom:20px}
 .appleTitle{padding:7% 5%;background-size:auto,101% auto,auto;background-position:0%,center,center}
 .appleTitle span{font-size:11px}
 #apple h2{font-size:clamp(21px,5.8vw,40px);margin:10px 0}
@@ -690,7 +682,7 @@ summary:hover h3{color:var(--blue)}
 #reader .ep-lead {
   max-width: 27em;
   font: 700 clamp(21px, 2.22vw, 35px)/1.85 var(--min, serif);
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 
 #reader .ep-words {
@@ -861,7 +853,7 @@ summary:hover h3{color:var(--blue)}
 
 #reader .ep-neighbor-title {
   font: 800 clamp(14px, 1.6vw, 23px)/1.5 var(--sans, sans-serif);
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 
 @media (max-width: 680px) {
@@ -1095,14 +1087,6 @@ summary:hover h3{color:var(--blue)}
 .shortMix .tape .micro,.shortMix .tape .ic{display:none}
 .mixFeature .cue{padding-block:12%}
 .tape:hover h3{color:var(--red)}
-.evisual{display:flex;justify-content:center;align-items:center;background:#ede5d0;color:#192a38;flex-direction:column;font:900 12px/1 var(--min);letter-spacing:-.05em}
-.proofwords b{font-size:27cqw;position:relative}
-.proofwords b+b{margin-top:2%;color:var(--red)}
-.needle{background:#233d36;color:#f8f3dd;font-size:20cqw}
-.needle i{font:400 12cqw/1.2 var(--sans);color:#bdd04a}
-.waterword{background:#d6e2e4;color:var(--blue);gap:9%}
-.waterword b{font-size:26cqw}
-.waterword span{font-size:5cqw;letter-spacing:.15em}
 #apple .fruittitle{margin-top:26px}
 #apple .fruittitle small{color:var(--blue);font-size:14px}
 #apple .fruittitle h2{font-size:clamp(27px,5vw,75px)}
@@ -1133,7 +1117,6 @@ summary:hover h3{color:var(--blue)}
 @media(max-width:360px){.brand span{font-size:20px}.brand i{font-size:11px}.turner{gap:3px}.turner .spine{padding-left:9px;font-size:12px}.bio{font-size:11px}.bookline .ink{font-size:12px;gap:3px}.tape .cue small{font-size:10px}}
 
 
-.needle{font-size:12px}.needle b{font-size:20cqw;line-height:1.03}
 #homeRack{gap:5px}#homeRack .poster{width:50%;margin:0}
 #compare.covered .pairInfo{display:none}
 #compare.covered:has(.blindGame) .preamble{display:flex;flex-direction:column;align-items:flex-start}
@@ -1152,7 +1135,7 @@ summary:hover h3{color:var(--blue)}
 }
 
 .timeMemo{font:500 14px/1.7 var(--sans);margin:-4px 0 20px;color:var(--grey)}.shortMix .cue{flex-basis:40%}.shortMix .tape>div{min-width:0}#reader .myNote p:last-child{margin-bottom:0}
-#compare .record p,#reader .myNote p{text-wrap:pretty}
+#compare .record p,#reader .myNote p{text-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.jacket.turn{animation:none}.labelLink:hover .poster{transform:none}}
 
 /* Reading desk */
@@ -1175,7 +1158,7 @@ summary:hover h3{color:var(--blue)}
 #reader .ep-reading .ep-lead{font:500 clamp(17px,1.4vw,21px)/1.96 var(--min);letter-spacing:.015em;max-width:none}
 #reader .learn{margin:clamp(23px,2.8vw,39px) 0;padding:0 0 0 clamp(17px,2vw,28px);border-left:3px solid var(--red)}
 #reader .ep-reading .learn h2{color:var(--red);margin-bottom:8px}
-#reader .learn p{font:700 clamp(19px,1.85vw,27px)/1.78 var(--min);letter-spacing:-.015em;text-wrap:pretty}
+#reader .learn p{font:700 clamp(19px,1.85vw,27px)/1.78 var(--min);letter-spacing:-.015em;text-wrap:wrap}
 #reader .knowledge dl{margin:0}
 #reader .knowledge dl>div{display:grid;grid-template-columns:27% 1fr;gap:5%;padding:17px 0;border-top:1px solid var(--ep-rule);align-items:start}
 #reader .knowledge dt{font:700 clamp(17px,1.36vw,21px)/1.65 var(--min);word-break:auto-phrase;line-break:strict}
@@ -1405,21 +1388,7 @@ body{color:var(--ink);background:white}
 #reader .ep-steps .ep-step:hover{color:#1029bc;background:#fff}
 #reader .ep-steps .ep-step svg{width:27px}
 #reader .ep-article{padding-bottom:3vw}
-#detail .eHead{display:grid;grid-template-columns:43% 1fr;gap:0;margin:3vw 0 5vw;align-items:center}
-.eHead .evisual{aspect-ratio:.92;width:100%;font-size:9vw}
-.eHead>div+div{position:relative;z-index:1;margin-left:-5vw}
-.eHead>div+div .mini{margin-left:7vw;color:var(--ink)}
-.eHead h2{font:800 clamp(40px,4.6vw,74px)/1.43 var(--sans);display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:white;padding:0 .14em;letter-spacing:-.06em;word-break:auto-phrase}
-.eHead .proofwords{background:#ffcb3b url(atlas.webp) center/cover;background-blend-mode:multiply;color:black}
-.eHead.essay1 .proofwords{background-image:url(shiwa.webp);background-blend-mode:normal;color:transparent}
-.eHead.essay1 .proofwords *{display:none}
-.essay1 .proofwords:before{content:"志和　紫波";color:#fff;writing-mode:vertical-rl;font:700 5vw/1.25 var(--min);letter-spacing:.08em}
-.eHead .needle{background:#ff5432;color:#121212}
-.eHead .waterword{background:#152ebe;color:#fff}
 #detail .essay{max-width:39em;font:500 clamp(17px,1.48vw,22px)/2.12 var(--min)}
-.essaydoor .proofwords{background:#ffcb3b}
-.essaydoor .needle{background:#ff5432;color:#101010}
-.essaydoor .waterword{background:#142abb;color:#fff}
 #top .idxList a{border-width:1px}
 .last{background:#101010}
 #mast a:is([href="#taste"],[data-nav="#taste"]){white-space:nowrap}
@@ -1447,13 +1416,7 @@ body{color:var(--ink);background:white}
  #reader .ep-head{position:relative;margin-top:18px;gap:18px}
  #reader .ep-plate{width:max-content}
  #reader .ep-count{position:static}
- #detail .eHead{display:block;margin-block:22px 30px}
- #detail .eHead .evisual{width:85%;margin:0;aspect-ratio:1.38;font-size:12vw}
- #detail .eHead>div+div{margin:-11vw 0 0 6vw}
- #detail .eHead>div+div .mini{margin:0;width:max-content;background:white;padding:5px}
- #detail .eHead h2{font-size:7.15vw}
  #detail .essay{font-size:17px}
- .essay1 .proofwords:before{font-size:7.5vw}
 }
 /* ラベルの一覧と拡大 */
 #sake .chapter{display:grid;position:relative;margin-inline:calc(-1 * var(--gutter));padding:0;border:0;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto 1fr;isolation:isolate}
@@ -1515,10 +1478,6 @@ body{color:var(--ink);background:white}
  .proofRow .matched{margin-block:12px}
 }
 #labels .chap-label .edno span strong{font-weight:500}
-#detail .essay1 .proofwords{position:relative}
-#detail .essay1 .proofwords:after{content:"国土地理院「空中写真 1974–78年」を加工";position:absolute;left:0;bottom:0;letter-spacing:0;font:500 10px/1.6 var(--sans);padding:2px 6px;background:#fff;color:#111}
-#detail .essay1 .proofwords:before{position:absolute;top:8%;right:22%}
-@media(max-width:760px){#detail .essay1 .proofwords:after{top:0;bottom:auto;font-size:9px}#detail .essay1 .proofwords:before{top:13%;right:16%}}
 
 /* 味の譜面 */
 #taste{background:#131317;color:#fafaf8;margin-bottom:-7vw;padding:20px 0 clamp(100px,10vw,200px);--lime:#dcff66}
@@ -1635,7 +1594,6 @@ body{color:var(--ink);background:white}
  .miniGraphs{max-width:360px;margin:0 auto 12px}
  .homeScore strong{font-size:7vw}
  .homeScore p,.homeScore b{font-size:13px;margin:13px 0}
- .eHead.essay1 .proofwords:before{font-size:6.5vw;position:relative;top:-3vw}
 }
 @media(max-width:360px){.selectorScore :is(button,a){font-size:11px}}
 @media(prefers-reduced-motion:reduce){.miniGraphs .etch{transition:none}}
@@ -1746,11 +1704,11 @@ body{color:var(--ink);background:white}
 .rv-water .waterFeature{display:grid;grid-template-columns:57% minmax(0,1fr);column-gap:5%;align-content:start;margin:0 0 clamp(60px,7vw,110px);padding-top:26px}
 .rv-water .geo{grid-area:1/1/4/2;align-self:start}
 .rv-water .rv-over,.rv-water .waterFeature h3,.riverStory{grid-column:2}
-.rv-water .waterFeature h3{font:700 clamp(25px,2.3vw,44px)/1.42 var(--min);letter-spacing:-.04em;margin:22px 0 30px;text-wrap:pretty}
+.rv-water .waterFeature h3{font:700 clamp(25px,2.3vw,44px)/1.42 var(--min);letter-spacing:-.04em;margin:22px 0 30px;text-wrap:wrap}
 .rv-water .rv-over{line-height:1.5}
 .rv-water .rv-over:before{color:var(--ink);font-size:18px}
 .riverStory{align-self:start}
-.riverStory p{font:500 clamp(15px,1.19vw,18px)/1.99 var(--sans);text-wrap:pretty}
+.riverStory p{font:500 clamp(15px,1.19vw,18px)/1.99 var(--sans);text-wrap:wrap}
 .riverStory p.rv-turn{margin:1em 0 1.5em}
 .flowLine{border-block:1px solid var(--ink);padding:12px 0 14px;margin:0 0 20px}
 .flowLine small{display:block;font:500 12px/1.5 var(--sans);margin-bottom:6px}
@@ -1819,3 +1777,83 @@ body{color:var(--ink);background:white}
 .rv-kin .rv-path .rv-to{color:#666;font-weight:400}
 
 @media(min-width:761px){#labels:has(#paper.solo) .trail{padding-block:10px;margin:0}#paper.solo{margin-top:8px;max-width:min(630px,max(430px,calc(100dvh - 350px)))}#paper.solo .proofSteps{padding-bottom:8px}#paper.solo .proofRow{padding-top:10px}}
+/* 読みものの版面。本文をWebKitで均等な短い行に割り付けない。 */
+#reader .ep-reading :is(p,dd),#detail .essay>p{width:auto;max-width:none;text-wrap:wrap;word-break:normal;line-break:strict;overflow-wrap:anywhere;text-align:justify;text-align-last:start}
+#reader .myNote h2{flex-wrap:wrap;gap:6px 12px}
+#reader .ep-reading .myNote h2 span{font:600 13px/1.6 var(--sans);letter-spacing:.02em}
+@media(max-width:760px){
+ #reader .ep-body .ep-reading{width:100%;max-width:none}
+ #reader .ep-mentions.tonight{display:block}
+ #reader .tonight .bottleJump{display:block;width:100%;color:var(--navy)}
+ #reader .tonight .poster{width:100%;max-width:480px;margin-inline:auto}
+ #reader .tonight .bottleInfo{position:relative;padding:15px 32px 12px 0;gap:3px;border-bottom:1px solid var(--navy)}
+ #reader .tonight .bottleInfo:after{content:'';position:absolute;width:11px;height:11px;border-top:1.5px solid;border-right:1.5px solid;transform:rotate(45deg);right:6px;top:calc(50% - 6px)}
+ #reader .tonight .bottleInfo strong{font:700 clamp(20px,5.6vw,26px)/1.5 var(--min);color:var(--navy)}
+ #reader .tonight .bottleInfo span{font:500 14px/1.7 var(--sans);font-variant-numeric:tabular-nums}
+}
+/* 酒の余談。巻頭・目次・個別の扉で同じ三枚を使う。 */
+.essayPrint{display:block;aspect-ratio:3/2;overflow:hidden;background:#f5f2e9}
+.essayPrint img{width:100%;height:100%;display:block;object-fit:cover}
+.essaydoors{gap:clamp(18px,2.5vw,40px)}
+.essaydoor{display:block;color:var(--navy)}
+.folioLine{display:flex;align-items:center;gap:13px;color:var(--navy);font:600 13px/1.5 var(--sans);letter-spacing:.09em}
+.folioLine b{display:flex;align-items:center;gap:13px;font:500 23px/1.1 Georgia,'Times New Roman',serif;color:var(--lacquer);letter-spacing:0}
+.folioLine b:after{content:"";width:30px;height:1px;background:currentColor}
+.essaydoor .folioLine{margin:16px 0 9px}
+.essaydoor h3,.essayTitle h2{font:700 clamp(21px,2vw,32px)/1.46 var(--min);padding:0;margin:0;letter-spacing:-.03em;text-wrap:wrap}
+.essaydoor h3 span,.essayTitle h2 span{display:block}
+.essaydoor:first-child h3 span:first-child,.essayTitle h2 span:first-child:where(:only-child){margin-inline-start:0}
+.essaydoor:first-child h3 span:first-child,.essayOpening[data-number="1"] h2 span:first-child{margin-inline-start:-.48em}
+#detail .essayOpening{display:grid;grid-template-columns:53% minmax(0,1fr);align-items:center;gap:6%;margin:clamp(25px,3.2vw,60px) 0 clamp(42px,5vw,78px)}
+.essayTitle .folioLine{margin-bottom:20px}
+.essayTitle h2{font-size:clamp(30px,3.75vw,60px);color:var(--navy)}
+#detail .essay,#detail .nextEssay{max-width:680px;margin-inline:auto}
+#detail .essay>p{font:500 clamp(17px,1.45vw,21px)/2.02 var(--min);margin:1.32em 0;letter-spacing:.012em}
+#detail .essay>p:first-child{margin-top:0}
+#detail .essay>p.punch{font-weight:700;color:var(--navy)}
+#detail .essay .spelling{background:none;border-block:1px solid var(--navy);padding:22px 0;color:var(--navy);font:500 15px/1.75 var(--sans);margin-block:30px}
+#detail .spelling>div:first-of-type{display:flex;flex-wrap:wrap;gap:7px}
+#detail .spelling button{flex:auto;margin:11px 0;font:600 16px/1.4 var(--min);padding:10px 7px}
+#detail .spelling [role=status]{font-size:14px}
+#detail .essay .help{font:500 14px/2 var(--sans);margin-top:18px}
+#detail .essay .tags{display:grid;justify-items:start;gap:12px;font:550 15px/1.65 var(--sans);border-top:1px solid var(--navy);padding-top:22px}
+#detail .nextEssay{display:grid;grid-template-columns:1fr auto;gap:10px 16px;color:var(--navy);border-block:1px solid;padding:20px 0}
+#detail .nextEssay span{grid-column:1/-1;font:600 13px var(--sans);color:var(--lacquer)}
+#detail .nextEssay strong{font:700 clamp(20px,2.1vw,29px)/1.55 var(--min)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .essaydoor img{transition:transform .45s}
+ .essaydoor:hover img{transform:scale(1.035)}
+}
+@media(max-width:760px){
+ #detail .essayOpening{display:block;margin:18px 0 26px}
+ .essayTitle .folioLine{margin:20px 0 10px}
+ .essayTitle h2{font-size:clamp(27px,7.6vw,39px);line-height:1.39}
+ .essaydoor h3{font-size:clamp(23px,6vw,29px);line-height:1.42}
+ .essaydoor+.essaydoor{margin-top:36px}
+ .essaydoor .folioLine{margin:13px 0 6px}
+ #detail .essay>p{font-size:clamp(17px,4.42vw,19px);line-height:1.93}
+ #detail[data-kind="essays"] .trail{padding:8px 0}
+}
+/* 蔵の紋と題字 */
+#kura summary.withMark{display:grid;grid-template-columns:minmax(0,1fr) min(32%,155px) 22px;gap:5px 12px;align-items:center}
+#kura summary.withMark .row{grid-column:1;align-self:end;padding:0}
+#kura summary.withMark h3{grid-column:1;align-self:start;margin:0;font-size:clamp(19px,2vw,25px);line-height:1.45}
+#kura summary.withMark>p{grid-column:1/-1;margin:8px 0 0}
+.kuraMark{display:grid;place-items:center;grid-column:2;grid-row:1/3;width:100%;height:74px}
+.kuraMark.dark{background:#162746;padding:8px}
+.kuraMark img{display:block;width:100%;height:100%;min-width:0;max-height:74px;object-fit:contain}
+.kuraMark.dark img{max-height:58px}
+#kura details[open] summary.withMark{padding-bottom:18px}
+.markRead{padding:18px 0 22px;border-top:1px solid #c2c8d0;color:var(--navy)}
+.markRead b{font:600 13px/1.5 var(--sans);letter-spacing:.09em;color:var(--lacquer)}
+.markRead p{font:600 17px/1.8 var(--min);margin:8px 0}
+.markRead a{font:500 13px/1.7 var(--sans)}
+#originalPage .kuraMark{margin:0 0 24px;width:min(260px,100%);height:110px}
+#originalPage .kuraMark img{max-height:96px}
+@media(max-width:380px){#kura summary.withMark{grid-template-columns:minmax(0,1fr) 30% 19px;column-gap:8px}}
+
+#kura .kuraMark{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-width:0}
+#kura details[open] summary.withMark .row,#kura details[open] summary.withMark h3{grid-column:1/3}
+#kura details[open] summary.withMark>p{grid-row:3}
+#kura details[open] .kuraMark{grid-area:4/1/5/-1;justify-self:center;width:min(88%,340px);height:118px;margin-top:12px}
+#kura details[open] .kuraMark img{max-height:100%;object-fit:scale-down}

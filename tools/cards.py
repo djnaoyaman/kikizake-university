@@ -205,7 +205,10 @@ def compose(key, row, refs, plates):
         elif key.startswith(("e","l","w")):
             over=tag
             kind="dark" if key.startswith("e") else "feature"
-    return dict(kind=kind,lines=lines(key,heading),rubric=rubric,labels=[plates[x] for x in labels],
+    if key in ('e1','e2','e3','essays'):
+        kind='essay'
+        if key=='essays':over='随筆　三篇'
+    return dict(cover=(key[1:] if kind=='essay' and key!='essays' else ''),kind=kind,lines=lines(key,heading),rubric=rubric,labels=[plates[x] for x in labels],
                 number=number,under=under,over=over,cap=cap)
 
 

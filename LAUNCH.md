@@ -25,7 +25,7 @@
 
 ## 更新のたびに行うこと
 
-Python 3、lxml、Playwright と Chromium、日本語の Noto Serif CJK JP と Noto Sans CJK JP、Node.js を用意する。Chromium を指定する場合は CHROMIUM_PATH を使う。
+Python 3、lxml、Playwright と Chromium、WebKit、日本語の Noto Serif CJK JP と Noto Sans CJK JP、Node.js を用意する。Chromium を指定する場合は CHROMIUM_PATH を使う。
 
 ```sh
 python3 tools/build.py --routes
@@ -37,6 +37,7 @@ for f in *.js; do node --check "$f" || exit 1; done
 node tools/test_mina.js
 python3 tools/verify_launch.py --report ../local.json
 python3 tools/check_browser.py
+python3 tools/check_layout.py
 ```
 
 公開前に、回番号・章・原資料、ラベルの版、前後の操作を確認する。台帳から外れたURLを放置しない。本番反映後に再取得し、配信前のファイルとの一致、HTTPの応答、共有情報と重複数を確認する。保存先には毎回空のディレクトリを使う。
@@ -44,6 +45,7 @@ python3 tools/check_browser.py
 ```sh
 python3 tools/verify_launch.py --live --mirror ../delivered --report ../live.json
 python3 tools/check_browser.py ../delivered
+BOOK=../delivered python3 tools/check_layout.py
 ```
 
 最後の試験は配信されたファイルを Chromium で開く。外部通信は遮断し、プレーヤーの呼び出し、記事移動中の維持、閉じる操作を確認する。音声の再生試験とは区別する。画面幅320・390・768・1366pxで全件、横長の844・1024pxも含めた6種類で代表操作を検査する。確認日、対象件数、重複、例外、未確認事項を公開ごとに記録する。

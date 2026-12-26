@@ -15,6 +15,22 @@ def load(f):return (ROOT/f).read_text(encoding='utf-8')
 def compact(o):return json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
 def text(el):return ' '.join(el.text_content().split())
 original=load('_source/index.html')
+# 蔵の図版、読みどころ、出典は同じ台帳の一項目として扱う。
+marks=json.loads(load("marks/index.json"))
+def add_mark(m):
+ k,body=m.groups()
+ if k not in marks:return m[0]
+ item=marks[k]
+ assert (ROOT/'marks'/item['file']).is_file()
+ assert item["site"].startswith("https://")
+ variant=' dark' if item['dark'] else ''
+ mark=f'<span class="kuraMark{variant}"><img loading="lazy" decoding="async" src="marks/{esc(item["file"])}" alt="{esc(item["alt"])}"></span>'
+ body=body.replace('<summary>','<summary class="withMark">'+mark,1)
+ note=f'<div class="markRead"><b>蔵の紋と題字</b><p>{esc(item["reading"])}</p><a href="{esc(item["site"])}" target="_blank" rel="noopener noreferrer">図版の出典　{esc(item["name"])}</a></div>'
+ assert '<div class="inside">' in body
+ return '<article id="'+k+'"'+body.replace('<div class="inside">','<div class="inside">'+note,1)
+original=re.sub(r'<article id="(k[0-9]+)"([^>]*>.*?</article>)',add_mark,original,flags=re.S)
+assert original.count('class="markRead"')==len(marks)
 doc=H.fromstring(original)
 source={x.get('id'):x for x in doc.xpath('//main/section[not(@id="reader" or @id="detail")]')}
 stories={a.get('id'):a for a in doc.xpath('//main/section//article[@id]')}
@@ -76,9 +92,22 @@ def local(t):
  return href(key)+('?' + query if query else '')
 def anchor(k,label=None):return f'<a href="{href(k)}">{esc(label or routes[k]["name"])}</a>'
 def render(el):return H.tostring(el,encoding='unicode',method='html',with_tail=False)
+def label_art(k,width=360):
+  # 画面版の printBlock と同じ版と位置。外部の資料写真は読み込まない。
+  item=data[k]
+  plate,i=item['plate']
+  rows=2 if plate in (0,13,14) else 3
+  file=f'plate{plate}.webp' if plate else 'proof.webp'
+  label=esc(routes[k]['name'])+'のラベル'+('（参考版）' if item['variant'] else '')
+  pos=f'{(i%2)*100}% {(i//2)*100//(rows-1)}%'
+  assert item['src'].startswith('https://')
+  return f'<span class="repro" role="img" aria-label="{label}" style="width:min(100%,{width}px);margin-bottom:1em;background-image:url({file}?v=6);background-size:200% {rows*100}%;background-position:{pos}"></span>'
+
 def page_contents(k):
  r=routes[k];sec=r['section']
  if k in source:
+  if k=='essays':
+   return '<p>'+esc(r["description"])+'</p>'+''.join('<a href="'+href(e.get('id'))+'">'+render(doc.xpath('//section[@id="essays"]//a[@href="#'+e.get('id')+'"]//img')[0])+'<h2>'+esc(routes[e.get('id')]['name'])+'</h2></a>' for e in source[k].xpath('.//article[@id]'))
   index=[x for x in stories if routes[x]['section']==k]
   if k in ('top','contents'):
    index=[x for x in source if x!=k and x!='top']
@@ -98,23 +127,32 @@ def page_contents(k):
  for el in a.xpath('.//button|.//input|.//h3[1][not(ancestor::section)]|.//script|.//svg|.//*[@data-lab]'):
   el.drop_tree()
  for el in a.xpath('.//details|.//summary'):el.tag='div'
+ featured=[]
+ if sec=='notes':
+  for link in a.xpath('.//*[text()="今宵の一本"]/following-sibling::*[1]//a[@href]'):
+   label_key=link.get('href').removeprefix('#')
+   assert label_key in data
+   featured.append((link,label_key))
  for el in a.iter():
   for attr in list(el.attrib):
+   if attr=='class' and el.get('class') in ('kuraMark','kuraMark dark','markRead'):continue
    if attr not in ('href','src','width','height','alt','loading','lang','target','rel'):del el.attrib[attr]
   if el.get('target')=='_blank':el.set('rel','noopener noreferrer')
   u=el.get('href','')
   if u.startswith('#'):el.set('href',local(u))
+ for link,label_key in featured:
+  art=H.fragment_fromstring(label_art(label_key,480))
+  art.tail=link.text
+  link.text=None
+  link.insert(0,art)
+  link.getparent().getparent().set("style","padding:0;list-style:none")
  body=''.join(render(x) for x in a)
+ if sec=='essays':
+  img=doc.xpath('//section[@id="essays"]//a[@href="#'+k+'"]//img')[0]
+  body=render(img)+body
  if sec=='sake':
-  # 画面版の printBlock と同じ版と位置。外部の資料写真は読み込まない。
   item=data[k]
-  plate,i=item['plate']
-  rows=2 if plate in (0,13,14) else 3
-  file=f'plate{plate}.webp' if plate else 'proof.webp'
-  label=esc(r['name'])+'のラベル'+('（参考版）' if item['variant'] else '')
-  pos=f'{(i%2)*100}% {(i//2)*100//(rows-1)}%'
-  assert item['src'].startswith('https://')
-  art=f'<span class="repro" role="img" aria-label="{label}" style="width:min(100%,360px);margin-bottom:1em;background-image:url({file}?v=6);background-size:200% {rows*100}%;background-position:{pos}"></span>'
+  art=label_art(k)
   note='参考版　'+esc(item['note']) if item['variant'] else ''
   body=art+f'<p>{esc(item["observation"])}</p>'+body+f'<p>{note} <a rel="noopener noreferrer" href="{esc(item["src"])}">ラベルの参考資料</a></p>'
  if sec=='notes':
@@ -176,7 +214,7 @@ styles=''.join(f'<link rel="stylesheet" href="{asset(f+".css")}">' for f in ('no
 scripts=''.join(f'<script defer src="{asset(f+".js")}"></script>' for f in ('episodes','player','pathways','listen','reading','mina','directory','book','publish','notebook'))
 
 intro=f'<header class="staticTop"><a href="{PREFIX}"><img width="225" height="60" src="mobile-f.svg" alt="{SITE}"></a>{anchor("contents")}</header>'
-urls=[]; brief=['# '+SITE,'','> '+chapters['top'],'','番組とは独立した非公式の副読本です。各記事の事実と大学の考察は区別してください。出典は各記事に記載しています。','',f'- [番組の公開記事]({PODY})',''];full=brief.copy()
+urls=[]; brief=['# '+SITE,'','> '+chapters['top'],'','番組とは独立した非公式の副読本です。各記事の事実と『ききざけラジオ』大学の考察は区別してください。出典は各記事に記載しています。','',f'- [番組の公開記事]({PODY})',''];full=brief.copy()
 for k,r in routes.items():
  body=page_contents(k)
  nav=anchor(r['section']) if k!=r['section'] else anchor('top','巻頭')

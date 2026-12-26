@@ -46,7 +46,7 @@
 }
 .path-line > a {
   font: 650 15px/1.65 var(--sans);
-  text-wrap: pretty;
+  text-wrap: wrap;
   color: var(--blue);
   text-decoration: underline;
   text-decoration-thickness: 1px;
@@ -67,7 +67,7 @@
   grid-column: 2;
   font: 600 17px/1.8 var(--min);
   color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: wrap;
 }
 .path-list .path-actions { grid-column: 2; }
 .path-actions { margin-top: 8px; font: 500 14px/1.5 var(--sans); color: var(--ink); }

@@ -3,7 +3,7 @@
 #reader .pieceType{display:flex;align-items:center;gap:8px;font:700 13px/1.45 var(--sans);letter-spacing:.08em;color:var(--lacquer);margin:0 0 11px}
 #reader .pieceType:before{content:"";display:block;background:currentColor;width:8px;height:8px;border-radius:50%}
 #reader .readingPiece h2{font:700 clamp(23px,2.15vw,33px)/1.48 var(--min);margin:0 0 19px;letter-spacing:-.03em;color:var(--navy);text-wrap:balance;word-break:auto-phrase;line-break:strict}
-#reader .readingPiece p{font:500 clamp(17px,1.34vw,20px)/1.98 var(--min);text-wrap:pretty;letter-spacing:.005em;margin:0}
+#reader .readingPiece p{font:500 clamp(17px,1.34vw,20px)/1.98 var(--min);text-wrap:wrap;letter-spacing:.005em;margin:0}
 #reader .readingPiece p+p{margin-top:1em}
 #reader .readingPiece small,#reader .researchLink{font:400 13px/1.8 var(--sans);color:var(--whisper);display:block;margin:10px 0 0}
 #reader .researchLink{padding:0 0 0 15px;border-left:2px solid var(--lacquer);margin-top:21px;overflow-wrap:anywhere}
@@ -86,4 +86,4 @@
 #reader .playOrder{font:600 13px/1.64 var(--sans);letter-spacing:.05em;color:var(--lacquer);margin:0 0 8px}
 #reader .cueName{font:700 16px/1.54 var(--min)}
 #reader [data-lab=before] small{text-align:center}
-#notes .castEntry.fromPiece strong{font-family:var(--min);text-wrap:pretty}
+#notes .castEntry.fromPiece strong{font-family:var(--min);text-wrap:wrap}

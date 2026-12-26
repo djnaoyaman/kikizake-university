@@ -32,7 +32,7 @@ PNG = {
     'android-192.png': 192, 'android-512.png': 512, 'maskable-512.png': 512,
 }
 MIME = {
-    '.html': {'text/html'}, '.jpg': {'image/jpeg'}, '.png': {'image/png'},
+    '.gif': {'image/gif'}, '.html': {'text/html'}, '.jpg': {'image/jpeg'}, '.png': {'image/png'},
     '.webp': {'image/webp'}, '.svg': {'image/svg+xml'}, '.css': {'text/css'},
     '.js': {'text/javascript', 'application/javascript'},
     '.ico': {'image/x-icon', 'image/vnd.microsoft.icon', 'image/ico'},
@@ -259,6 +259,7 @@ class Audit:
             if f.suffix in ('.js', '.css', '.webp', '.woff', '.png', '.svg') and not f.name.startswith('sample'):
                 if not any(job[1] == f for job in self.jobs.values()):
                     self.add(BASE + f.name, f.name)
+        self.add(BASE+'marks/index.json','marks/index.json')
         for filename, size in PNG.items():
             rel = 'icons/' + filename
             if self.add(BASE + rel, rel):
@@ -312,7 +313,7 @@ class Audit:
                         self.count[f'http_{status}'] += 1
                         if file.name == 'index.html':
                             self.count['live_pages'] += 1
-                        if file.suffix == '.jpg':
+                        if file.suffix == '.jpg' and file.parent == ROOT / 'cards':
                             self.count['live_cards'] += 1
                         if mirror:
                             target = mirror / file.relative_to(ROOT)

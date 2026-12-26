@@ -1,0 +1,353 @@
+{
+  "k0": {
+    "file": "k0.png",
+    "name": "月の輪酒造店",
+    "site": "https://www.tsukinowa-iwate.com/",
+    "source": "https://www.tsukinowa-iwate.com/images/logo.png",
+    "alt": "月の輪酒造店の題字と赤い紋",
+    "dark": false,
+    "reading": "TSUKINOWAとIWATEのあいだに、赤い熊が一頭いる。"
+  },
+  "k1": {
+    "file": "k1.png",
+    "name": "吾妻嶺酒造店",
+    "site": "https://azumamine.com/",
+    "source": "https://azumamine.com/wp-content/uploads/2021/01/logo_black.png",
+    "alt": "吾妻嶺酒造店の題字",
+    "dark": false,
+    "reading": "右に「吾」と「妻」を縦に積み、左の「嶺」一字で受け止める。"
+  },
+  "k2": {
+    "file": "k2.png",
+    "name": "高橋酒造店",
+    "site": "https://shop.horinoi.jp/",
+    "source": "https://baseec-img-mng.akamaized.net/images/user/logo/9106647f44551bcdbdbfef63e934f40b.png",
+    "alt": "高橋酒造店の公式ショップ「堀の井」の題字",
+    "dark": false,
+    "reading": "「堀の井」の「井」から、一本だけすうっと長い線が下りている。"
+  },
+  "k3": {
+    "file": "k3.svg",
+    "name": "寒菊銘醸",
+    "site": "https://kankiku.com/",
+    "source": "https://kankiku.com/wp2020/wp-content/themes/kankiku2020/images/img_common/logo_h_white.svg",
+    "alt": "寒菊銘醸のロゴ",
+    "dark": true,
+    "reading": "三粒のしずくを受ける弧は、左右の端で細く三本に分かれる。"
+  },
+  "k4": {
+    "file": "k4.png",
+    "name": "平和酒造",
+    "site": "https://www.heiwashuzou.co.jp/",
+    "source": "https://www.heiwashuzou.co.jp/heiwa-v2/wp-content/uploads/2026/03/logo.png",
+    "alt": "平和酒造の赤い紋と社名",
+    "dark": false,
+    "reading": "赤い丸が三つ、外を巡る赤い帯と重なったところだけ色が深い。"
+  },
+  "k5": {
+    "file": "k5.png",
+    "name": "獺祭",
+    "site": "https://dassai.com/",
+    "source": "https://dassai.com/asset/img/common/logo.png",
+    "alt": "獺祭の題字",
+    "dark": false,
+    "reading": "「獺」の窮屈そうな画数に比べて、「祭」の右へ抜ける筆の気楽なこと。"
+  },
+  "k6": {
+    "file": "k6.png",
+    "name": "土田酒造",
+    "site": "https://tsuchidasake.jp/",
+    "source": "https://tsuchidasake.jp/wp/wp-content/uploads/2021/12/logos1-e1639976349886.png",
+    "alt": "土田酒造のロゴ",
+    "dark": false,
+    "reading": "土田酒造の四文字の上に、いびつな五角形と、宙に浮いた三つの点。"
+  },
+  "k7": {
+    "file": "k7.png",
+    "name": "神亀酒造",
+    "site": "https://shinkame.co.jp/about/",
+    "source": "https://shinkame.co.jp/wp-content/uploads/2018/02/logo_200.png",
+    "alt": "神亀酒造の題字",
+    "dark": false,
+    "reading": "右から「神亀」と読むうちに、字の足もとが波になっている。"
+  },
+  "k8": {
+    "file": "k8.png",
+    "name": "平六醸造",
+    "site": "https://www.hiraroku.com/",
+    "source": "https://static.wixstatic.com/media/b02a77_42b0474363bc402ea99c9854f5ff67be~mv2.png",
+    "alt": "平六醸造の紋と屋号",
+    "dark": false,
+    "reading": "社名はきちんと水平なのに、左の紋だけが、ぐいと右に傾いている。"
+  },
+  "k10": {
+    "file": "k10.png",
+    "name": "月の井酒造店",
+    "site": "https://tsukinoi.co.jp/",
+    "source": "https://tsukinoi.co.jp/wp-content/themes/crieinc2.0/images/logo_b.png",
+    "alt": "大洗 月の井の題字",
+    "dark": false,
+    "reading": "「大洗」から「月」を経て「井」まで、左下がりの途中に小さな「の」がいる。"
+  },
+  "k11": {
+    "file": "k11.png",
+    "name": "新政酒造",
+    "site": "https://www.aramasa.jp/company/",
+    "source": "https://www.aramasa.jp/img/header_logo.png",
+    "alt": "新政酒造のサイト題字",
+    "dark": false,
+    "reading": "横に開いた「新政」の二字の下に、斜体で小さく「Since 1852」。"
+  },
+  "k13": {
+    "file": "k13.png",
+    "name": "山名酒造",
+    "site": "https://okutamba.co.jp/",
+    "source": "https://okutamba.co.jp/images/common/logo_footer.png",
+    "alt": "奥丹波醸元 山名酒造のロゴ",
+    "dark": false,
+    "reading": "「奥丹波」の筆の勢いが、一段下の角ばった「山名酒造株式會社」でぴたりと止まる。"
+  },
+  "k15": {
+    "file": "k15.svg",
+    "name": "農口尚彦研究所",
+    "site": "https://noguchi-naohiko.co.jp/",
+    "source": "https://noguchi-naohiko.co.jp/common/img/f_logo.svg",
+    "alt": "農口尚彦研究所のロゴ",
+    "dark": false,
+    "reading": "ぐるぐる巻きの紋を内側までたどると、真ん中に小さな「の」が見えてくる。"
+  },
+  "k16": {
+    "file": "k16.png",
+    "name": "紫波酒造店",
+    "site": "https://www.shiwa-shuzoten.com/",
+    "source": "https://www.shiwa-shuzoten.com/wp-content/themes/hirotaTheme/images/logo.png",
+    "alt": "紫波酒造店の題字",
+    "dark": false,
+    "reading": "上の行の末尾は地名の「紫波」、次の行の頭は屋号の「紫波」。"
+  },
+  "k18": {
+    "file": "k18.png",
+    "name": "出羽桜酒造",
+    "site": "https://www.dewazakura.co.jp/",
+    "source": "https://www.dewazakura.co.jp/common/img/hd-logo01.png",
+    "alt": "出羽桜酒造の題字",
+    "dark": false,
+    "reading": "右に「出羽」、左に大きく「桜」、その下にひらがなでそっと「でわざくら」。"
+  },
+  "k19": {
+    "file": "k19.png",
+    "name": "吉田酒造店",
+    "site": "https://tedorigawa.com/",
+    "source": "https://tedorigawa.com/wp/wp-content/themes/tedorigawa/common/images/common/logo.png",
+    "alt": "手取川の題字と吉田酒造店の社名",
+    "dark": false,
+    "reading": "「手取」の左へ回り込んだ「川」の三本目だけが、ずいぶん長い。"
+  },
+  "k20": {
+    "file": "k20.png",
+    "name": "湯川酒造店",
+    "site": "https://www.yukawabrewery.com/company",
+    "source": "https://www.yukawabrewery.com/hs-fs/hubfs/images/common/logo_footer@2x.png",
+    "alt": "湯川酒造店の紋と屋号",
+    "dark": false,
+    "reading": "きき酒のお猪口でおなじみの青い二重丸、よく見ると真ん中に星がひとつ。"
+  },
+  "k42": {
+    "file": "k42.png",
+    "name": "美吉野醸造",
+    "site": "https://www.hanatomoe.com/company-profile/",
+    "source": "https://www.hanatomoe.com/wp-content/uploads/2021/02/h_logo-1.png",
+    "alt": "美吉野醸造の花と巴の紋と社名",
+    "dark": false,
+    "reading": "社名を読む前に、左の紋だけで「花」「巴」と読めてしまう。"
+  },
+  "k43": {
+    "file": "k43.jpg",
+    "name": "松井酒造",
+    "site": "https://matsuishuzo.com/?mode=f2",
+    "source": "https://file003.shop-pro.jp/PA01458/099/images/logo_m.jpg",
+    "alt": "松井酒造の松の図と社名",
+    "dark": false,
+    "reading": "松の枝かと思って目で追うと、糖がアルコールと炭酸ガスに変わる化学反応式だ。"
+  },
+  "k44": {
+    "file": "k44.svg",
+    "name": "松本酒造",
+    "site": "https://matsumotoshuzo.com/about/",
+    "source": "https://file003.shop-pro.jp/PA01097/045/img/logo_foot.svg",
+    "alt": "松本酒造の社名ロゴ",
+    "dark": true,
+    "reading": "「松本酒造」と「株式会社」が四文字ずつ、その幅に英字一行がぴたりと収まる。"
+  },
+  "k45": {
+    "file": "k45.png",
+    "name": "木下酒造",
+    "site": "https://www.sake-tamagawa.com/company/",
+    "source": "https://www.sake-tamagawa.com/img/common/fname.png",
+    "alt": "木下酒造の社名ロゴ",
+    "dark": true,
+    "reading": "「造」のしんにょうが、隣の「有」の手前でちょいとはねる。"
+  },
+  "k46": {
+    "file": "k46.jpg",
+    "name": "日々醸造",
+    "site": "https://sake.inc/pages/company",
+    "source": "https://sake.inc/cdn/shop/t/6/assets/favicon.png?v=100666999206320398351674447725",
+    "alt": "日々醸造の丸に「日」の印",
+    "dark": false,
+    "reading": "丸の中の「日」をよく見ると、真ん中の横棒がＺのように折れ曲がっている。"
+  },
+  "k48": {
+    "file": "k48.svg",
+    "name": "泉酒造",
+    "site": "https://www.izumisyuzou.co.jp/company/",
+    "source": "https://www.izumisyuzou.co.jp/wp-content/themes/izumisyuzou-theme/img/logo.svg",
+    "alt": "泉酒造の「泉」のマークと和英の社名",
+    "dark": false,
+    "reading": "水色の人が両手を広げているようで、隣の社名を読むと、なるほど「泉」だ。"
+  },
+  "k49": {
+    "file": "k49.png",
+    "name": "山陽盃酒造",
+    "site": "https://www.sanyouhai.com/company/",
+    "source": "https://www.sanyouhai.com/wp/wp-content/uploads/2021/02/logo-1.png?1798303457",
+    "alt": "山陽盃酒造の社名ロゴ",
+    "dark": false,
+    "reading": "「山陽」と「酒造」の間に一文字、皿の上に「不」を載せた「盃」がある。"
+  },
+  "k52": {
+    "file": "k52.svg",
+    "name": "名手酒造店",
+    "site": "https://kuroushi.co.jp/about/outline",
+    "source": "https://kuroushi.co.jp/wp-content/themes/nate1.0.1/assets/images/common/logo.svg",
+    "alt": "名手酒造店の社名ロゴ",
+    "dark": false,
+    "reading": "「株式会社」の四文字が、下の「名手」二文字ぶんにほぼ収まる。"
+  },
+  "k54": {
+    "file": "k54.gif",
+    "name": "上原酒造",
+    "site": "https://furosen.com/",
+    "source": "https://furosen.com/wp/wp-content/uploads/2014/09/s_logo_w.gif",
+    "alt": "上原酒造の和英の社名ロゴ",
+    "dark": false,
+    "reading": "「上」のいちばん下の線から、「造」のしんにょうへ、緩い波が一つずつ。"
+  },
+  "k57": {
+    "file": "k57.svg",
+    "name": "冨田酒造",
+    "site": "https://7yari.co.jp/",
+    "source": "https://7yari.co.jp/wp/wp-content/themes/7yari.co.jp/images/logo/symbol.svg",
+    "alt": "冨田酒造の公式サイトのシンボル",
+    "dark": true,
+    "reading": "三日月の向こうの大きな穂先を、左下からぐるりと数えると七本。"
+  },
+  "k58": {
+    "file": "k58.jpg",
+    "name": "はじまりの学校",
+    "site": "https://note.com/hajimarisakebrew",
+    "source": "https://assets.st-note.com/production/uploads/images/102058912/profile_cd5bbe1227214e2ec50af3963a250aeb.png?fit=bounds&format=jpeg&quality=85&width=330",
+    "alt": "はじまりの学校のロゴ",
+    "dark": false,
+    "reading": "「はじまり」で行を替えたあと、「の」と「学校」の間が一人ぶん、空いている。"
+  },
+  "k22": {
+    "file": "k22.png",
+    "name": "岩手銘醸",
+    "site": "https://www.iwate-meijo.com/",
+    "source": "https://www.iwate-meijo.com/img/logo.png",
+    "alt": "岩手銘醸の赤いシンボルと「IWATEMEIJO」の社名",
+    "dark": false,
+    "reading": "赤い丸の中にもうひとつ、底にころんと転がったような白い丸がある。"
+  },
+  "k23": {
+    "file": "k23.png",
+    "name": "山本酒造店",
+    "site": "https://www.yamamoto-brewery.com/company",
+    "source": "https://custom-images.strikinglycdn.com/res/hrscywv4p/image/upload/c_limit,fl_lossy,h_300,w_300,f_auto,q_auto/807778/688413_509419.png",
+    "alt": "山本酒造店の公式サイトにある黒地に白の「山本」",
+    "dark": false,
+    "reading": "「山」のてっぺんに、白い絵の具をひとしずく落としたような丸みがある。"
+  },
+  "k25": {
+    "file": "k25.png",
+    "name": "寺田本家",
+    "site": "https://www.teradahonke.co.jp/about/",
+    "source": "https://www.teradahonke.co.jp/wp-content/themes/wp_terada/img/common/logo.png",
+    "alt": "寺田本家の筆文字と朱印",
+    "dark": false,
+    "reading": "「家」の最後のひと払いが、右下の朱印にまで食い込んでいる。"
+  },
+  "k29": {
+    "file": "k29.png",
+    "name": "森酒造場",
+    "site": "https://mori-shuzou.jp/company/",
+    "source": "https://mori-shuzou.jp/wp-content/themes/mori2/images/top/logo.png",
+    "alt": "森酒造場の縦書きの屋号",
+    "dark": false,
+    "reading": "「森」の右肩から読み始めると、「酒」の脇でもう「飛鸞醸造元」を読み終える。"
+  },
+  "k33": {
+    "file": "k33.svg",
+    "name": "養老酒造",
+    "site": "https://yoroshuzo.jp/lineup/kanogawa.php",
+    "source": "https://yoroshuzo.jp/img/share/yoro.svg",
+    "alt": "養老酒造の筆文字",
+    "dark": false,
+    "reading": "「養」のてっぺんの二画が、横に並んだ四文字から耳のようにのぞいている。"
+  },
+  "k34": {
+    "file": "k34.png",
+    "name": "稲とアガベ",
+    "site": "https://shop.inetoagave.com/pages/company",
+    "source": "https://shop.inetoagave.com/cdn/shop/t/24/assets/inetoagavebrewery_goldlogo.png?v=40879802788968468331794907471",
+    "alt": "稲とアガベ醸造所の稲穂とアガベの紋、INE to AGAVE BREWERY",
+    "dark": false,
+    "reading": "つんつんと尖ったアガベの葉を、左右から稲穂が丸く抱え込む。"
+  },
+  "k35": {
+    "file": "k35.jpg",
+    "name": "haccoba",
+    "site": "https://haccoba.com/",
+    "source": "https://haccoba.com/cdn/shop/files/2021-05-03_19.17.55.png?v=1620037106",
+    "alt": "haccoba craft sake brewery の白い文字",
+    "dark": false,
+    "reading": "横幅いっぱいの haccoba の下で、craft、sake、brewery が左に寄り合う。"
+  },
+  "k36": {
+    "file": "k36.jpg",
+    "name": "ぷくぷく醸造",
+    "site": "https://note.com/pukupukubrewing",
+    "source": "https://assets.st-note.com/production/uploads/images/85358799/profile_43bf0f5ccafbb20a4078deb10105e182.jpg?fit=bounds&format=jpeg&quality=85&width=330",
+    "alt": "ぷくぷく醸造のタヌキと屋号",
+    "dark": false,
+    "reading": "徳利を提げたタヌキの白いおなかに、小さなバツがひとつ。"
+  },
+  "k38": {
+    "file": "k38.png",
+    "name": "菊正宗酒造",
+    "site": "https://www.kikumasamune.co.jp/profile/info.html",
+    "source": "https://www.kikumasamune.co.jp/common/img/logo_main.png",
+    "alt": "菊正宗酒造の公式サイトの題字「灘から世界へ。菊正宗」",
+    "dark": false,
+    "reading": "「灘から世界へ。」の句点と「菊」の字のあいだで、ひと足先に菊が咲く。"
+  },
+  "k39": {
+    "file": "k39.png",
+    "name": "今西酒造",
+    "site": "https://imanishisyuzou.com/company/",
+    "source": "https://imanishisyuzou.com/Images/common/hdr_logo.png",
+    "alt": "今西酒造株式会社の社名と紋",
+    "dark": true,
+    "reading": "左の紋は、山のような形のすぐ下に、白い丸がぽつんと浮かぶ。"
+  },
+  "k40": {
+    "file": "k40.svg",
+    "name": "油長酒造",
+    "site": "https://yucho-sake.jp/company/",
+    "source": "https://yucho-sake.jp/assets/img/site_logo.svg",
+    "alt": "油長酒造の金色のシンボルと白い社名",
+    "dark": true,
+    "reading": "金色の三つの形は、真ん中だけが上下に少しずつ背伸びしている。"
+  }
+}

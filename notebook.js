@@ -77,6 +77,7 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
       if (node.matches('.tags') && node.previousElementSibling?.matches('.mini')) continue;
       const entry = node.cloneNode(true);
       if (node.matches('.mentions')) {
+        if (node.previousElementSibling?.textContent.trim()==='今宵の一本') entry.classList.add('tonight');
         for (const a of entry.querySelectorAll('a:is([href^="#b"],[data-nav^="#b"])')) {
           const k=KikiURL.hash(a).slice(1)
           if (!materials[k])continue
@@ -653,11 +654,15 @@ function detail(o){
  const vinyl=$('.sets .tape:nth-child('+(j+1)+') .cue').outerHTML
  return trail(o)+'<div class="mixFeature">'+vinyl+'<div class="mixText">'+t.innerHTML+'</div></div>'
  }
- const visual=$('.essaydoors .essaydoor:nth-child('+j+') .evisual').outerHTML
+ const door=$('#essays .essaydoor:nth-child('+j+')')
  const clone=t.cloneNode(true),head=$('h3',clone),tag=$('.mini',clone)
- const before='<div class="eHead essay'+j+'">'+visual+'<div>'+tag.outerHTML+'<h2>'+head.textContent+'</h2></div></div>'
+ const art=$('.essayPrint',door).cloneNode(true)
+ $('img',art).loading='eager'
+ const heading=$('h3',door)
+ const before='<header class="essayOpening" data-number="'+j+'">'+art.outerHTML+'<div class="essayTitle">'+$('.folioLine',door).outerHTML+'<h2>'+heading.innerHTML+'</h2></div></header>'
  head.remove();tag.remove()
- return trail(o)+before+'<article class="essay">'+clone.innerHTML+'</article><a class="nextEssay" href="#e'+(j%3+1)+'">次の一篇　'+shelf.get('e'+(j%3+1)).title+next+'</a>'
+ const more=shelf.get('e'+(j%3+1))
+ return trail(o)+before+'<article class="essay">'+clone.innerHTML+'</article><a class="nextEssay" href="#'+more.key+'"><span>次の一篇</span><strong>'+more.title+'</strong>'+next+'</a>'
 }
 
 const spell=all('.spelling button'),answers=['今の町名です。昭和30年に日詰町と八つの村が合併しました。','旧村名です。志和公民館の名にも残っています。','昭和37年の町の広報には、志波、斯波、斯和の字も登場します。'];
