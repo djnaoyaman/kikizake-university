@@ -110,4 +110,46 @@ with sync_playwright() as pw:
    }return {seen,bad:bad.slice(0,6),count:bad.length,legacy:legacy.slice(0,4)}}""")
   print(w,v,errs[:6],ext[:3],flush=True)
   if v['count'] or errs or ext:sys.exit(1)
+ p.close()
+
+ # 端末の共有機能を模擬。外部への投稿やクリップボードへの書き込みは行わない。
+ p=b.new_page(viewport={'width':320,'height':720},java_script_enabled=False)
+ errs=[];ext=[]
+ p.on('pageerror',lambda e:errs.append(str(e)))
+ p.route('**/*',intercept)
+ count=0
+ for key,r in table.items():
+  if r['section']!='sake' or key=='sake':continue
+  p.goto(base+r['path'])
+  h=p.locator('span.repro')
+  assert h.count()==1 and h.bounding_box()['height']>200 and 'url(' in h.evaluate('e=>getComputedStyle(e).backgroundImage')
+  assert p.locator('body').evaluate('b=>b.scrollWidth<=innerWidth+1'),key
+  assert p.locator('a:text("ラベルの参考資料")').count()==1
+  paras=p.locator('main p').all_text_contents()
+  assert len(set(paras))==len(paras),key
+  count+=1
+ print('JS off',count,errs,ext)
+ assert count==sum(1 for k,r in table.items() if r['section']=='sake' and k!='sake') and not errs and not ext
+ p.close()
+ p=b.new_page(viewport={'width':390,'height':844})
+ p.route('**/*',intercept)
+ p.add_init_script("""window.log=[];Object.defineProperty(navigator,'share',{value:async x=>window.log.push(x)});Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>window.log.push({url})}})""")
+ p.goto(base+'#n35?at=eye')
+ v=p.evaluate("""async()=>{let test=0,bad=[]
+ for(const [k,r] of Object.entries(KikiDirectory)){
+  KikiURL.visit('#'+k)
+  await document.querySelector('#nativeShare').onclick()
+  await document.querySelector('#copyPage').onclick()
+  const [share,copy]=window.log.splice(0)
+  if(share.title!==r.title||share.url!==copy.url||share.url!==new URL(r.path,'https://djnaoyaman.github.io/kikizake-university/').href)bad.push([k,share.url,copy.url])
+  test++
+ }
+ return {test,bad}}""")
+ print('Share tests',v)
+ assert not v['bad'] and v['test']==len(table)
+ p.goto(base+'taste/')
+ p.click('#sameSet')
+ t=p.evaluate('log.at(-1).url')
+ print('taste',t)
+ assert 'taste/?pair=' in t
  b.close()
