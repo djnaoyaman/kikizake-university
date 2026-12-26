@@ -13,6 +13,12 @@
 - 各回の原題と長さは[配信RSS](https://anchor.fm/s/fefd76dc/podcast/rss)、登場章はPodyの記事に基づきます。章の時刻は再生位置を合わせる目安です。Apple Podcasts、Spotify、Podyで該当回を開けます。Spotifyの埋め込みは「プレーヤー」を押すと読み込まれ、環境により試聴になる場合があります。
 - [あとで聴く・記事のしおり](https://djnaoyaman.github.io/kikizake-university/#saved) はブラウザに保存します。配信先やプレーヤーを開いた回数、ラベルからの戻り、同じページを開いている間に複数の回を選んだ割合も端末内の記録です。再生履歴や完聴率は取得しません。
 
+## 大学のノートを欄別に読む
+
+[そこが気になる](https://djnaoyaman.github.io/kikizake-university/#notes?piece=eye) ／ [いったん、並べてみる](https://djnaoyaman.github.io/kikizake-university/#notes?piece=pair) ／ [放送のあとで調べた](https://djnaoyaman.github.io/kikizake-university/#notes?piece=ref) ／ [勝手にB面](https://djnaoyaman.github.io/kikizake-university/#notes?piece=B)
+
+欄を選ぶと見出しから本文に進めます。第35回では[月桂冠の前の一本を替える](https://djnaoyaman.github.io/kikizake-university/#n35?at=eye)ほか、[日本酒度の数直線に「澪」を加える](https://djnaoyaman.github.io/kikizake-university/#n35?at=B)ことができます。
+
 ## 制作と検査
 
 原稿、画面、ラベルを更新する前に [制作・再制作ルール](AGENTS.md) を読んでください。`python3 check_content.py` 、`python3 sync_episodes.py --check` と各JSの `node --check` を実行し、番組の公開記事および実物写真と照合します。

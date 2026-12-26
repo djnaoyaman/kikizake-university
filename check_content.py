@@ -27,7 +27,8 @@ def pick(expr, text):
 
 
 # HTMLの本文・検索語・見出しと、後からJSが挿入する部分も調べる。
-for name, raw in [("index.html", page), ("notebook.js", code)]:
+for name, raw in [("index.html", page), ("notebook.js", code),
+                  ("reading.js", (root / "reading.js").read_text(encoding="utf-8"))]:
     for hit in re.finditer(r"僕|俺|わたし|私(?!設|財)|自分が協賛|提供のあとで|スポンサーの欄外|"
                            r"スポンサー(?:として|による編集|が編集|が企画)|宮崎直哉の私設", unescape(raw)):
         errors.append(f"{name} 一人称・編集主体を再確認　{hit.group()}")
@@ -42,6 +43,12 @@ numbers = sorted(int(i) for _, i, _ in episodes)
 check(len(numbers) >= 103 and numbers == list(range(len(numbers))), "回番号に重複・欠落がある")
 check(f"全{len(numbers)}回" in page, "総数表示を更新する")
 sources, leads, lessons = set(), set(), set()
+kinds = {"eye": "そこが気になる", "pair": "いったん、並べてみる",
+         "ref": "放送のあとで調べた", "B": "勝手にB面"}
+totals = dict.fromkeys(kinds, 0)
+headlines = set()
+catalogue = (root / "episodes.js").read_text(encoding="utf-8")
+times = {e["k"]: e["sec"] for e in json.loads(catalogue.split("=", 1)[1].strip().rstrip(";"))}
 terms = facts = notes = 0
 for attrs, i, body in episodes:
     prefix = f"第{i}回　"
@@ -53,6 +60,31 @@ for attrs, i, body in episodes:
     lesson = plain(pick(r'<section class="learn"><h2>この回の学び</h2><p>(.*?)</p>', body))
     check(lesson and lesson != lead and lesson not in lessons, prefix + "学びが空欄または重複")
     lessons.add(lesson)
+    pieces = re.findall(r'<section class="readingPiece part-(\w+)" data-piece="\1">(.*?)</section>', body, re.S)
+    check(len(pieces) == body.count('class="readingPiece ') == len(set(kind for kind, _ in pieces))
+          and 1 <= len(pieces) <= len(kinds), prefix + "読みものの数と重複を確認")
+    for kind, content in pieces:
+        headline = plain(pick(r"<h2>(.*?)</h2>", content))
+        check(headline and headline not in headlines, prefix + "読みものの見出しが空欄または重複")
+        headlines.add(headline)
+        check(kind in kinds and kinds.get(kind) == plain(pick(r'class="pieceType">(.*?)</div>', content)),
+              prefix + "欄名と種類の対応を確認")
+        totals[kind] = totals.get(kind, 0) + 1
+        if kind == "pair":
+            check(content.count("<dt>") == content.count("<dd>") >= 2, prefix + "比べる項目を確かめる")
+        else:
+            check(plain(pick(r"<p>(.*?)</p>", content)), prefix + "読みものの本文を確認")
+        if kind == "ref":
+            docs = pick(r'class="researchLink">(.*?)</div>', content)
+            check(re.search(r'<a [^>]*href="https://[^"]+">[^<]+</a>', docs), prefix + "出典名と資料リンクを確認")
+        if kind == "B":
+            rows = re.findall(r'class="readTrack" data-ep="(\d+)"><a href="#n\1">第\1回</a><b>(\d+):([0-5]\d)</b>', content)
+            following = {n for n, _, _ in rows}
+            check(len(rows) == len(following) == content.count('class="cueName"') == 2 and i in following,
+                  prefix + "聴き比べの二つの回と章題を確認")
+            for num, m, sec in rows:
+                check(int(num) in numbers and int(m) * 60 + int(sec) < times.get(int(num), 0),
+                      prefix + "章の開始位置が番組の範囲外")
     dl = pick(r'<section class="knowledge"><h2>出てきた知識</h2><dl>(.*?)</dl>', body)
     pairs = re.findall(r'<dt>(.*?)</dt><dd>(.*?)</dd>', dl, re.S)
     check(len(pairs) >= 2 and len(pairs) == dl.count("<dt>") == dl.count("<dd>")
@@ -138,6 +170,7 @@ check(len(set(score_ids)) == len(score_ids) == 10 and all(k in materials for k i
       "味の譜面と銘柄の対応を確認")
 check('id="labels"' in page and 'id="taste"' in page, "ラベルを読む、味の譜面のページを確認")
 
+print(f"読みもの{sum(totals.values())}本　" + "　".join(f"{kinds[k]} {totals[k]}" for k in kinds))
 print(f"{len(episodes)}回　知識{facts}項目　検索語延べ{terms}件　欄外{notes}本")
 print(f"酒{len(materials)}点　描き起こし{len(slots)}点　図版ファイル{len(images)}件")
 if errors:

@@ -59,7 +59,7 @@ window.KikiCast = (() => {
    const k=Number($('a[href^="#n"]',el).hash.slice(2)),stamp=plain(el,'b').match(/\d+:\d+$/)[0]
    return '<div class="listening"><div class="castName"><a href="#n'+k+'">第'+k+'回　'+(k===6?'香りを追う':'六本を比べる')+'</a><span><b>'+stamp+'</b> ／ '+time(k)+'</span></div>'+
     '<a class="feedName" href="#n'+k+'">'+title(k)+'</a>'+actions(k,'front')+
-    '<div class="castTail">'+cue(k)+later(k)+'</div></div>'
+    '<div class="castTail">'+(k===35?cue(k+'?at=eye','月桂冠の広告に八海山？'):cue(k))+later(k)+'</div></div>'
   }).join('')
   const q=data[data.length-1]
   id('newPod').innerHTML='<div><div class="rubric">最新回　／　'+esc(q.day)+'　'+time(q.k)+'</div><a class="newTitle" href="#n'+q.k+'">第'+q.k+'回　'+title(q.k)+'</a></div><div>'+actions(q.k,'front')+'<div class="castTail">'+cue(q.k)+later(q.k)+'</div></div>'
@@ -136,6 +136,7 @@ window.KikiCast = (() => {
  let drawArchive
  function buildArchive(){
   const tab=id('notes'),q=$('input',form()),cat=$('select',form()),lst=$('.catalog',tab)
+  const choose=id('choosePiece')
   const pageNav=document.createElement('nav')
   pageNav.className='podPages';pageNav.setAttribute('aria-label','放送一覧のページ');lst.after(pageNav)
   let page=1,first=false,on=new Set()
@@ -143,7 +144,7 @@ window.KikiCast = (() => {
    const words=tokens(q.value)
    const filtered=data.filter(({k,sec})=>{
     const o=shelf.get('n'+k)
-    return fits(o,words)&&(!cat.value||o.el.dataset.cat.split(' ').includes(cat.value))&&
+    return fits(o,words)&&(!choose.value||$('.part-'+choose.value,o.el))&&(!cat.value||o.el.dataset.cat.split(' ').includes(cat.value))&&
      (!on.has('drink')||$('.mentions',o.el))&&(!on.has('short')||sec<=900)&&(!on.has('aside')||o.el.classList.contains('opinion'))
    })
    if(!first)filtered.reverse()
@@ -154,6 +155,12 @@ window.KikiCast = (() => {
    for(const item of shown){
     const el=id('n'+item.k)
     if(!$('.castItem',el))el.insertAdjacentHTML('afterbegin',row(item))
+    const anchor=$('.castEntry',el),story=choose.value&&$('.part-'+choose.value,el)
+    anchor.href='#n'+item.k+(story?'?at='+choose.value:'')
+    $('strong',anchor).innerHTML=story?esc(plain(story,'h2')):title(item.k)
+    anchor.classList.toggle('fromPiece',!!story)
+    const summary=$('.castGo',el)
+    summary.textContent=(story?'第'+item.k+'回を読む':'大学のノート　'+shelf.get('n'+item.k).title)+'　→'
     el.hidden=false;lst.append(el)
    }
    $('.number',tab).textContent=n?n+'話 ／ 全'+data.length+'話　　'+((page-1)*amount+1)+'〜'+Math.min(page*amount,n)+'話を表示':'該当する回がありません。言葉や条件を変えてみてください。'
@@ -163,6 +170,7 @@ window.KikiCast = (() => {
    all('[data-order]',tab).forEach(b=>b.setAttribute('aria-pressed',first===(b.dataset.order==='first')))
    const par=new URLSearchParams()
    if(q.value)par.set('q',q.value)
+   if(choose.value)par.set('piece',choose.value)
    if(cat.value)par.set('category',cat.value)
    if(on.size)par.set('f',[...on].join(','))
    if(first)par.set('order','first')
@@ -173,6 +181,7 @@ window.KikiCast = (() => {
   }
   drawArchive=params=>{
    q.value=params.get('q')||''
+   choose.value=params.get('piece')||'';if(choose.selectedIndex<0)choose.value=''
    cat.value=params.get('category')||''
    if(cat.selectedIndex<0)cat.value=''
    page=Math.max(1,parseInt(params.get('p'),10)||1)
@@ -180,9 +189,9 @@ window.KikiCast = (() => {
    on=new Set((params.get('f')||'').split(',').filter(v=>['drink','short','aside'].includes(v)))
    refresh(false)
   }
-  q.oninput=cat.onchange=()=>{page=1;refresh()}
+  q.oninput=choose.onchange=cat.onchange=()=>{page=1;refresh()}
   for(const b of all('.searches button',tab))b.onclick=()=>{q.value=b.textContent;page=1;refresh()}
-  $('.reset',form()).onclick=()=>{q.value=cat.value='';page=1;first=false;on.clear();refresh();q.focus()}
+  $('.reset',form()).onclick=()=>{q.value=cat.value=choose.value='';page=1;first=false;on.clear();refresh();q.focus()}
   tab.addEventListener('click',e=>{
    const b=e.target.closest('[data-step],[data-order],[data-filter]')
    if(!b)return

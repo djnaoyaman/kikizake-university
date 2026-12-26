@@ -182,7 +182,7 @@ function insertEditorial(o){
  const num=o.el.dataset.i
  const score=scoreRows.find(row=>row[0].startsWith('b'+num+'-'))
  if(score)box.insertAdjacentHTML('beforeend',tasteLink(score[0]))
- if(num==='35')box.insertAdjacentHTML('beforeend',djtest+'<a class="ink" target="_blank" rel="noopener" href="https://djnaoyaman.github.io/djkiyo/mixes/pillow-talk/">DJ KIYO『Pillow Talk』の曲順 ↗</a>')
+ if(num==='35')box.insertAdjacentHTML('beforeend','<a class="ink" target="_blank" rel="noopener" href="https://djnaoyaman.github.io/djkiyo/mixes/pillow-talk/">DJ KIYO『Pillow Talk』の曲順 ↗</a>')
  if(['23','96'].includes(num))box.insertAdjacentHTML('beforeend','<a class="ink readon" href="#comparison?ids=b23-19,b96-75">紫宙のラムネとひまわりを見比べる →</a>')
  if(['95','97'].includes(num))box.insertAdjacentHTML('beforeend','<a class="ink readon" href="#apple">青リンゴの位置を比べる →</a>')
  if(num==='102'){
@@ -532,7 +532,7 @@ for(const el of lists){
  let numbers=el.dataset.index?.split(',').map(Number)||[...new Set(all('a[href^="#n"]',el).map(a=>Number(a.hash.slice(2))).filter(Number.isFinite))]
  if(sec.id==='notes')numbers=[Number(el.dataset.i)]
  const sub=sec.id==='notes'?'第'+el.dataset.i+'回':line
- let content=(el.dataset.find||Array.from(el.querySelectorAll('h3,summary p,.learn p,dt,dd,.ep-words a,.myNote p,.mentions a,.mentions span,.tags a[href^="#f"],.tags a[href^="#t"],.tags a[href^="#k"]')).map(t=>t.textContent).join(' ')||el.textContent)+' '+(el.dataset.extra||'')+' '+(materials[key]?.note||'')+' '+(materials[key]?.observation||'')+' '+(materials[key]?.motif||'')
+ let content=(el.dataset.find||Array.from(el.querySelectorAll('h3,summary p,.learn p,.readingPiece,dt,dd,.ep-words a,.myNote p,.mentions a,.mentions span,.tags a[href^="#f"],.tags a[href^="#t"],.tags a[href^="#k"]')).map(t=>t.textContent).join(' ')||el.textContent)+' '+(el.dataset.extra||'')+' '+(materials[key]?.note||'')+' '+(materials[key]?.observation||'')+' '+(materials[key]?.motif||'')
  if(sec.id==='notes')content+=' '+plain(el,'.row')+' '+(window.KIKI_EPISODES[Number(el.dataset.i)]?.orig||'')
  shelf.set(key,{key,el,title,sec:sec.id,label,numbers,sub,priority:norm(title+' '+sub),search:norm(title+' '+content)})
 }
@@ -704,7 +704,7 @@ function route(initial=false){
  let key=hash||'top',dest=id(key),sec=chapters.includes(dest)?dest:id('top')
  if(o)sec=id(o.sec)
  const reader=id('reader'),page=id('detail')
- if(o?.sec==='notes'){sec=reader;reader.innerHTML=window.renderEpisode(o.el)}
+ if(o?.sec==='notes'){sec=reader;reader.innerHTML=window.renderEpisode(o.el);window.KikiReading.render(reader)}
  if(['sake','mix','essays'].includes(o?.sec))sec=page
  id('sake').append(id('pick'))
  page.innerHTML=sec===page?detail(o):''
@@ -737,9 +737,11 @@ function route(initial=false){
  else window.scrollTo(0,history.state?.position??(backToList?memory.get(sec.id)||0:0))
  if(sec===reader&&params.get('at')==='sake'&&history.state?.position==null) $('.ep-tasting',reader)?.scrollIntoView({block:'start'})
  if(sec===reader&&params.get('at')==='note'&&history.state?.position==null){
-  const note=$('.myNote',reader)
+  const note=$('.myNote',reader)||$('.readingPiece',reader)
   if(note){note.tabIndex=-1;note.focus({preventScroll:true});note.scrollIntoView({block:'start'})}
  }
+ if(sec===reader&&['eye','ref','pair','B'].includes(params.get('at'))&&history.state?.position==null)
+  $('.part-'+params.get('at'),reader)?.scrollIntoView({block:'start'})
  if(key==='about'&&params.get('at')==='maps')$('.mapSource').scrollIntoView({block:'start'})
  if(key==='find'&&!query)id('seek').focus({preventScroll:true})
 }
