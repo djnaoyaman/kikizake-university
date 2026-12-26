@@ -39,8 +39,8 @@ function route(){
  let key=location.hash.slice(1),dest=id(key),sec=dest?.closest('main section')||id('top');
  all('main>section').forEach(t=>t.hidden=t!==sec);all('nav a').forEach(a=>{if(a.hash==='#'+sec.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  all('.jump').forEach(t=>t.classList.remove('jump'));
- const sectionTitle=$('h2',sec)?.textContent||'ききざけ大学';
- document.title=sec.id==='top'?'ききざけ大学｜宮崎直哉の私設ノート':((dest&&dest!==sec&&$('h3',dest))?$('h3',dest).textContent+' ｜ ':'')+sectionTitle+' ｜ ききざけ大学';
+ const sectionTitle=$('h2',sec)?.textContent||'『ききざけラジオ』大学';
+ document.title=sec.id==='top'?'日本酒豆知識『ききざけラジオ』大学｜非公式副読本':((dest&&dest!==sec&&$('h3',dest))?$('h3',dest).textContent+' ｜ ':'')+sectionTitle+' ｜ 『ききざけラジオ』大学';
  if(!document.querySelector('nav [aria-current]')||innerWidth<=700&&['mix','essays'].includes(sec.id))$('nav .contents').setAttribute('aria-current','true');
  if(dest?.matches('.item,.mix,.essay,.rv-entry')){
   if(dest.matches('.item')){if(dest.hidden)filters[sec.id]();$('details',dest).open=true;dest.classList.add('jump')}

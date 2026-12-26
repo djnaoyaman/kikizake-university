@@ -1,4 +1,4 @@
-"""ききざけ大学　各記事・索引・共有情報の生成。Python 3 + lxml"""
+"""『ききざけラジオ』大学　各記事・索引・共有情報の生成。Python 3 + lxml"""
 from pathlib import Path
 from copy import deepcopy
 from html import escape as esc
@@ -7,7 +7,7 @@ import json,re,sys,hashlib
 ROOT=Path(__file__).resolve().parents[1]
 BASE='https://djnaoyaman.github.io/kikizake-university/'
 PREFIX='/kikizake-university/'
-SITE='日本酒豆知識『ききざけラジオ』大学'
+from site_name import SITE, SHORT
 PODY='https://pody.jp/player/1At8iQv7qftlaNpcNgAN'
 def emit(file,s):
  p=ROOT/file;p.parent.mkdir(parents=True,exist_ok=True);p.write_text(s,encoding='utf-8')
@@ -48,7 +48,7 @@ chapters={
 paths={'notes':'episodes','kura':'breweries','flavor':'flavors','find':'search','mix':'playlists','dinner':'table'}
 routes={}
 def put(k,name,desc,section,path):
- title=name+'｜'+('非公式副読本' if k=='top' else ('' if section==k or section=='notes' else source[section].get('data-label')+'｜')+'ききざけ大学')
+ title=name+'｜'+('非公式副読本' if k=='top' else ('' if section==k or section=='notes' else source[section].get('data-label')+'｜')+SHORT)
  routes[k]=dict(path=path,name=name,title=title,description=desc,section=section,category=source[section].get('data-label') or '巻頭',index=k not in ('saved','find','comparison'))
 for s,x in source.items():
  path=paths.get(s,s)+'/' if s!='top' else ''
@@ -184,10 +184,10 @@ head=f'''<!doctype html>
 <link rel="icon" href="icons/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" href="mon-i.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 <link rel="mask-icon" href="icons/pinned-tab.svg" color="#10244a"><link rel="manifest" href="site.webmanifest">
-<meta name="apple-mobile-web-app-title" content="ききざけ大学">
+<meta name="apple-mobile-web-app-title" content="{SHORT}">
 '''
 def article_head(k):
- r=routes[k];url=absolute(k);title=esc(r['title']);desc=esc(r['description']);card=BASE+'cards/'+k+'.jpg';alt=esc(r['name'] if k=='top' else 'ききざけ大学　'+r['name'])
+ r=routes[k];url=absolute(k);title=esc(r['title']);desc=esc(r['description']);card=BASE+'cards/'+k+'.jpg';alt=esc(r['name'] if k=='top' else SHORT+'　'+r['name'])
  kind='article' if k in stories else 'website'
  return head+f'''<title>{title}</title>
 <meta name="description" content="{desc}"><link rel="canonical" href="{url}">
@@ -240,7 +240,7 @@ emit('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 emit('robots.txt','User-agent: *\nAllow: /kikizake-university/\nSitemap: '+BASE+'sitemap.xml\n')
 emit('llms.txt','\n'.join(brief)+'\n')
 emit('llms-full.txt','\n'.join(full)+'\n')
-emit('404.html',head+'<title>ページが見つかりません｜ききざけ大学</title><meta name="robots" content="noindex,follow">'+styles+'</head><body><div id="originalPage">'+intro+
+emit('404.html',head+f'<title>ページが見つかりません｜{SHORT}</title><meta name="robots" content="noindex,follow">'+styles+'</head><body><div id="originalPage">'+intro+
 '<main class="paperText"><p>404</p><h1>ページが見つかりません。</h1><p>回の番号か、覚えている酒の名前があれば、もう一度探せます。</p><p>'+
 '　'.join([anchor('find','言葉で探す'),anchor('notes','各回の学び'),anchor('sake'),anchor('top','巻頭へ戻る')])+'</p></main></div></body></html>\n')
 

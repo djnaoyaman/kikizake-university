@@ -6,6 +6,9 @@ python3 tools/verify_launch.py --live --report /tmp/kiki-check.json
 --mirror DIR を併用すると、配信内容が一致したファイルだけを DIR に保存する。
 本番では認証情報を使わず、対象サイト内のみ取得する。スクリプトは実行しない。
 """
+from site_name import SITE, SHORT
+from html import unescape
+import unicodedata
 import argparse
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -198,6 +201,10 @@ class Audit:
         title, h1 = one('//head/title'), one('//body//h1')
         desc = meta('description')
         canonical = one('//head/link[@rel="canonical"]/@href')
+        self.check(title == (SITE + '｜非公式副読本') if key == 'top' else title.endswith('｜' + SHORT),
+                   key, 'ページのサイト名')
+        self.check(meta('apple-mobile-web-app-title') == SHORT, key, 'ホーム画面名')
+        self.check(meta('og:site_name') == SITE, key, 'OGのサイト名')
         self.check(title == clean(row['title']), key, 'titleと台帳を照合')
         self.check(desc == clean(row['description']), key, 'descriptionと台帳を照合')
         self.check(h1 == clean(row['name']), key, 'h1と台帳を照合')
@@ -215,6 +222,9 @@ class Audit:
         og = {k: meta('og:' + k) for k in ('url', 'title', 'description', 'type', 'image',
                                              'image:width', 'image:height', 'image:alt')}
         card = {k: meta('twitter:' + k) for k in ('title', 'description', 'card', 'image', 'image:alt')}
+        self.check(og['title'] == card['title'] == title, key, '共有タイトルとページ名が不一致')
+        alt = SITE if key == 'top' else SHORT + ' ' + h1
+        self.check(og['image:alt'] == card['image:alt'] == alt, key, '共有画像の代替テキスト')
         jpg = 'cards/' + key + '.jpg'
         self.check(og['url'] == url, key, 'og:urlの不一致')
         self.check(og['image'] == card['image'] == BASE + jpg, key, 'OG・X画像URLの不一致')
@@ -252,6 +262,18 @@ class Audit:
                 self.add(absolute, absolute[len(BASE):].split('?')[0])
 
     def support(self):
+        # 生成物だけでなく、再生成元・旧スクリプト・資料に残る別表記も検出。
+        for f in ROOT.rglob('*'):
+            if f.suffix not in {'.js', '.html', '.css', '.json', '.webmanifest', '.md', '.py', '.xml', '.svg', '.txt'}:
+                continue
+            src = unescape(f.read_text('utf-8'))
+            if f.suffix in {'.html', '.svg'}:
+                src += ' ' + re.sub(r'<[^>]*>', '', src)
+            src = unicodedata.normalize('NFKC', src)
+            src = re.sub(r'[\s\u200b\uFEFF]+', '', src)
+            self.check(not re.search(r'(ききざけ|キキザケ)(?:ラジオ)?(?:大学|だいがく|ダイガク)', src),
+                       str(f.relative_to(ROOT)), '副読本名に番組名と二重かぎ括弧が必要')
+
         for file in ('sitemap.xml', 'robots.txt', 'routes.json', 'llms.txt', 'llms-full.txt', 'site.webmanifest',
                      'mon-i.svg', 'icons/favicon.ico', 'icons/pinned-tab.svg'):
             self.add(BASE + file, file)
@@ -268,6 +290,7 @@ class Audit:
                            rel, 'PNGの実寸または形式')
         if (ROOT / 'site.webmanifest').exists():
             mf = json.loads((ROOT / 'site.webmanifest').read_text('utf-8'))
+            self.check(mf['name'] == SITE and mf['short_name'] == SHORT, 'manifest', 'サイト名')
             self.check(all(mf.get(k) for k in ('name', 'short_name', 'display', 'description')), 'manifest', '表示指定')
             self.check(urljoin(BASE, mf.get('start_url', '')) == BASE, 'manifest', '起動URL')
             for filename in ('android-192.png', 'android-512.png', 'maskable-512.png'):
@@ -285,6 +308,8 @@ class Audit:
         if self.add(BASE + 'launch-check-missing-' + secrets.token_hex(8) + '/', '404.html', 404):
             doc = html.document_fromstring((ROOT / '404.html').read_text('utf-8'))
             self.check(any('noindex' in x.lower() for x in doc.xpath('//meta[@name="robots"]/@content')), '404', 'noindex')
+            self.check(doc.xpath('//meta[@name="apple-mobile-web-app-title"]/@content') == [SHORT]
+                       and doc.xpath('string(//title)').endswith('｜'+SHORT), '404', 'サイト名')
             self.check(doc.xpath('//link[@rel="icon"]'), '404', 'favicon')
             base = urljoin(BASE + 'unknown/deep/', (doc.xpath('//base/@href') or [''])[0])
             self.check(any(urljoin(base, x) == BASE for x in doc.xpath('//a/@href')), '404', 'トップへのリンク')

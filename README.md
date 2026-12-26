@@ -2,7 +2,7 @@
 
 『ききざけラジオ』の非公式副読本。番組の編集は番組制作者が担い、スポンサーは関与しません。
 
-- [ききざけ大学](https://djnaoyaman.github.io/kikizake-university/)
+- [『ききざけラジオ』大学](https://djnaoyaman.github.io/kikizake-university/)
 - [番組のエピソード一覧](https://pody.jp/player/1At8iQv7qftlaNpcNgAN)
 
 放送回と番組での紹介酒を軸に、辞典、名鑑、流域と系譜、食卓、検定、選集、随筆を編集しています。本文は番組や出典へのリンクと一緒にお読みください。

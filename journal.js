@@ -120,7 +120,7 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
   };
 })();
 
-;/* ききざけ大学｜酒の版画帖
+;/* 『ききざけラジオ』大学｜酒の版画帖
    紹介文の情景を一枚ずつ組んだ図案。商品ラベルの複製ではありません。
    記録ID、題字、版、紙・主墨・中間色・差し色・抜き色 */
 (() => {
@@ -956,7 +956,7 @@ function detail(o){
  if(o.sec==='sake'){
  let i=$('.inside',t).cloneNode(true)
  $('footer',i)?.remove()
- return trail(o)+'<div class="bottleDetail"><div class="bArt"><div class="poster">'+art(k)+'</div><p class="caption">ききざけ大学 オリジナル図案　／　実物のラベルとは異なります。</p></div><div class="bCopy"><div class="micro">'+o.sub+'</div><h2>'+o.title+'</h2><div class="toolsRow">'+cmpBtn(k)+'<a href="#sake">別の一本を選ぶ '+next+'</a></div>'+i.outerHTML+'</div></div>'
+ return trail(o)+'<div class="bottleDetail"><div class="bArt"><div class="poster">'+art(k)+'</div><p class="caption">『ききざけラジオ』大学 オリジナル図案　／　実物のラベルとは異なります。</p></div><div class="bCopy"><div class="micro">'+o.sub+'</div><h2>'+o.title+'</h2><div class="toolsRow">'+cmpBtn(k)+'<a href="#sake">別の一本を選ぶ '+next+'</a></div>'+i.outerHTML+'</div></div>'
  }
  const j=Number(k.slice(1))
  if(o.sec==='mix'){
@@ -1034,7 +1034,7 @@ function route(initial=false){
  }
  if(sec.id==='apple')turn(1)
  all('#mast a').forEach(a=>{if(a.hash==='#'+(o?.sec||sec.id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- document.title=(sec.id==='top'?'ききざけ大学｜宮崎直哉の私設ノート':(o?.title||sec.dataset.label)+' ｜ ききざけ大学')
+ document.title=(sec.id==='top'?'日本酒豆知識『ききざけラジオ』大学｜非公式副読本':(o?.title||sec.dataset.label)+' ｜ 『ききざけラジオ』大学')
  pins();renderPick()
  if(!initial)id('page').focus({preventScroll:true})
  const backToList=!o&&shelf.get(prior)?.sec===sec.id

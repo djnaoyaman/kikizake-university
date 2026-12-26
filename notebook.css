@@ -1669,7 +1669,7 @@ body{color:var(--ink);background:white}
 #paper .proofFooter a{padding-block:7px}
 #paper .proofFooter{margin-top:8px}
 .aboutText h3{margin:24px 0 10px}
-#about .editor h2{letter-spacing:-.045em}
+#about .editor h2{font-size:clamp(18px,6vw,44px);letter-spacing:-.045em;margin-inline-start:-.45em;line-height:1.45}
 .toolsRow button[data-copy]{line-height:1.55}
 .toolsRow input{width:100%;font-size:16px;padding:7px;border:1px solid}
 #reader .myNote:focus{outline:none}

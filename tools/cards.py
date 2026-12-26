@@ -5,6 +5,7 @@ python3 -m playwright install chromium
 python3 tools/cards.py
 --browser で既存の Chromium を指定可能。日本語は Noto Serif CJK JP と Noto Sans CJK JP を使用。
 """
+from site_name import SITE, SHORT
 import argparse
 import hashlib
 import json
@@ -59,7 +60,7 @@ def icons(page):
         offsets += len(b)
     (dest/"favicon.ico").write_bytes(table + b"".join(ico.values()))
     manifest = {
-        "id":"./", "lang":"ja", "name":"日本酒豆知識『ききざけラジオ』大学", "short_name":"ききざけ大学",
+        "id":"./", "lang":"ja", "name":SITE, "short_name":SHORT,
         "description":"ポッドキャスト『ききざけラジオ』の非公式副読本。酒のラベルや言葉から、登場する回と章をたどれます。",
         "start_url":"./","scope":"./","display":"standalone","background_color":"#ffffff","theme_color":"#10244a",
         "icons":[{"src":"icons/"+b+".png","sizes":f"{n}x{n}","type":"image/png","purpose":purpose}

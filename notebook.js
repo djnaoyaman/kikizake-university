@@ -734,7 +734,6 @@ function route(initial=false){
  if(sec.id==='taste')startTasting(params)
  else cancelAnimationFrame(flavorFrame)
  all('#mast a').forEach(a=>{if(KikiURL.hash(a)==='#'+(o?.sec||sec.id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
- document.title=(sec.id==='top'?'日本酒豆知識『ききざけラジオ』大学｜非公式副読本':(o?.title||(sec.id==='labels'&&id('paper').classList.contains('solo')?plain(id('paper'),'h3'):sec.dataset.label))+' ｜ ききざけ大学')
  pins();renderPick()
  KikiCast.route(sec.id,key,params,prior,initial)
  if(!initial)id('page').focus({preventScroll:true})

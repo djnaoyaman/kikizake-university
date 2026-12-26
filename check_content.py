@@ -1,4 +1,4 @@
-"""ききざけ大学の公開前検査。リポジトリ直下で python3 check_content.py を実行。"""
+"""『ききざけラジオ』大学の公開前検査。リポジトリ直下で python3 check_content.py を実行。"""
 import json
 import re
 import sys

@@ -101,6 +101,12 @@ with sync_playwright() as pw:
     let u='https://djnaoyaman.github.io/kikizake-university/'+r.path
     if(norm(JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent))!==norm(testSchema[key]))bad.push([key,'JSON-LD'])
     if(location.href!==u||document.title!==r.title||activeKey!==key||document.querySelector('link[rel="canonical"]').href!==u||document.querySelector('#routeTitle').textContent!==r.name||document.querySelectorAll('h1').length!==1)bad.push([key,location.href,activeKey,document.title])
+    const meta=q=>document.querySelector(q).content
+    const brand='『ききざけラジオ』大学',alt=(key==='top'?'':brand+'　')+r.name
+    if(meta('meta[name="apple-mobile-web-app-title"]')!==brand
+       ||meta('meta[property="og:title"]')!==document.title||meta('meta[name="twitter:title"]')!==document.title
+       ||meta('meta[property="og:image:alt"]')!==alt||meta('meta[name="twitter:image:alt"]')!==alt
+       ||(key!=='top'&&!document.title.endsWith('｜'+brand)))bad.push([key,'サイト名'])
     if(document.documentElement.scrollWidth>innerWidth+1)bad.push([key,'width',document.documentElement.scrollWidth])
     let active=document.querySelector('main>section:not([hidden])')
     if(!active||!active.innerText.trim())bad.push([key,'content'])

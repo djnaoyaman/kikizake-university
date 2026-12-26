@@ -2,6 +2,7 @@
 window.KikiURL=(()=>{
  'use strict'
  const map=window.KikiDirectory, root='/kikizake-university/', base='https://djnaoyaman.github.io'+root
+ const publication=document.querySelector('meta[name="apple-mobile-web-app-title"]').content
  const paths=new Map(Object.entries(map).map(([key,v])=>[root+v.path,key]))
  const one=s=>document.querySelector(s)
  const rawPage=one('#originalPage')
@@ -85,7 +86,7 @@ window.KikiURL=(()=>{
    meta('og:url',url);meta('og:type',key===r.section?'website':'article')
    for(const p of ['og:','twitter:']){
     meta(p+'title',r.title);meta(p+'description',r.description);meta(p+'image',image)
-    meta(p+'image:alt',(key==='top'?'':'ききざけ大学　')+r.name)
+    meta(p+'image:alt',(key==='top'?'':publication+'　')+r.name)
    }
    sheet.textContent=JSON.stringify(metadata(key,r,url,image))
    one('#manualCopy').hidden=true;one('#copyStatus').textContent=''
