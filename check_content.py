@@ -8,7 +8,7 @@ from urllib.parse import unquote_plus
 
 root = Path(__file__).resolve().parent
 page, code, css = [(root / f).read_text(encoding="utf-8")
-                   for f in ("index.html", "notebook.js", "notebook.css")]
+                   for f in ("_source/index.html", "notebook.js", "notebook.css")]
 errors = []
 
 

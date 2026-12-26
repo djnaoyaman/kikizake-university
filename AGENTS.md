@@ -1,6 +1,6 @@
 # 日本酒豆知識『ききざけラジオ』大学　制作・再制作ルール
 
-執筆者も、デザイナーも、実装を担当する人も、最初にこのページを読む。見本は [第35回](https://djnaoyaman.github.io/kikizake-university/#n35)、[第76回](https://djnaoyaman.github.io/kikizake-university/#n76)、[第102回](https://djnaoyaman.github.io/kikizake-university/#n102)。新しい題材で同じ問い方ができるかを確かめる。
+執筆者も、デザイナーも、実装を担当する人も、最初にこのページを読む。見本は [第35回](https://djnaoyaman.github.io/kikizake-university/episodes/035/)、[第76回](https://djnaoyaman.github.io/kikizake-university/episodes/076/)、[第102回](https://djnaoyaman.github.io/kikizake-university/episodes/102/)。新しい題材で同じ問い方ができるかを確かめる。
 
 ## 誰が何を語ったか
 
@@ -35,7 +35,7 @@
 - 放送のあとで調べた（ref）　聴いたあとに残った疑問を、蔵元、自治体、公的機関、原著論文などの資料までたどる。どの箇所に答えがあったかを書き、発行元、資料名、該当箇所へのリンクを置く。改正や商品の変更には時点を添える。
 - 勝手にB面（B）　別の一回と組み、聴く順番を変えると何が聞こえるかを書く。二つの回番号と章の開始時刻をPodyで照合し、本文の順で章の要点と再生の入口を並べる。第76回の空き瓶、第97回の青リンゴ。プレーヤーは自動で頭出ししない。
 
-本文は index.html の .ep-plan にある .readingPiece を編集する。data-piece と part- に続く種類を揃える。ボタンや図は reading.js と reading.css に分け、本文を読めば要旨がつかめるようにする。一覧の絞り込みと #n番号?at=種類 からの移動、章の時刻、図の切り替えを確認する。既存の欄外が同じ問いを繰り返す場合は一方にまとめる。
+本文は _source/index.html の .ep-plan にある .readingPiece を編集する。data-piece と part- に続く種類を揃える。ボタンや図は reading.js と reading.css に分け、本文を読めば要旨がつかめるようにする。一覧の絞り込みと #n番号?at=種類 からの移動、章の時刻、図の切り替えを確認する。既存の欄外が同じ問いを繰り返す場合は一方にまとめる。
 
 ## サイトの日本語
 
@@ -73,12 +73,14 @@
 
 ## 編集から公開まで
 
-- `index.html` の `#notes` 内で各回の `article#n番号` を編集。概要は `summary p`、学びは `.learn p`、用語は `.knowledge dl`、検索語は `.ep-words a`。任意の欄外は `.myNote`。番組の個別リンクを残す。既存の回番号、酒のID、しおりのキーを変えない。追加時は総数、一覧、関連リンク、検索用の語、メタ情報も更新する。
+[公開手順と検査項目](LAUNCH.md) に従う。各階層の index.html は生成物。原稿は _source/index.html に集約し、正規URLと旧リンクの対応を保つ。
+
+- `_source/index.html` の `#notes` 内で各回の `article#n番号` を編集。概要は `summary p`、学びは `.learn p`、用語は `.knowledge dl`、検索語は `.ep-words a`。任意の欄外は `.myNote`。番組の個別リンクを残す。既存の回番号、酒のID、しおりのキーを変えない。追加時は総数、一覧、関連リンク、検索用の語、メタ情報も更新する。
 - `notebook.js` の `materials` に出典 `src`、元画像 `img`、寸法 `size`、切り出し中心と幅の百分率 `cut`、有効幅 `pixels`、版の相違 `variant`、説明 `note`、観察文 `observation`、照合記録 `compare` を記録する。出典リンクには掲載元を使い、元画像は画面に読み込まない。
 - 描き起こしの `plate` は図版番号と位置の組。左上を0とし、左から右、上から下へ数える。`plate1.webp`〜`plate12.webp` は2列3段で位置0〜5。番号0の `proof.webp`、`plate13.webp`、`plate14.webp` は2列2段で位置0〜3。既存の位置を上書きしない。すべての表示箇所から `printBlock(k)` で同じ図を呼ぶ。画像を更新したらURLの版番号も更新する。
 - `notebook.css` で概要は本文、学びは朱の縦罫、知識は見出し語と説明、検索語は下線付きリンクとする。狭い画面では一列。見た目のために文章を同じ長さに切らない。
 - `python3 check_content.py` と `node --check notebook.js` を実行する。前者は標準ライブラリのみ。原稿を一件ずつ番組資料に照らし、仮説や一人称のにじみ、書体、描き起こした文字の誤りを人が別に点検する。
-- `python3 -m http.server 8000` で開き、幅320、390、768、1366pxで確認。各回への直リンク、前後、検索から戻る操作、しおり、図書館、ラベルの拡大、出典、二本の比較を試す。銘柄や版がどの画面でも一致し、元写真への通信が発生しないことを確認する。更新時はCSSとJSのキャッシュ用番号もそろえて進める。
+- リポジトリの親で `python3 -m http.server 8000` を実行して `/kikizake-university/` を開き、幅320、390、768、1366pxで確認。各回への直リンク、前後、検索から戻る操作、しおり、図書館、ラベルの拡大、出典、二本の比較を試す。銘柄や版がどの画面でも一致し、元写真への通信が発生しないことを確認する。更新時は tools/build.py でCSSとJSの版番号も含めて再生成する。
 - 引き継ぎには変更した回、参照した記事と章、未確認事項、図版の照合結果、検査結果、変更したファイルを残す。公開後は本番の本文と画像を再取得して反映を確認する。
 
 ## 指で読み比べる企画

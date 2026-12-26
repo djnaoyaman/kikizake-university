@@ -25,7 +25,7 @@
 .castFront figcaption a{text-decoration:underline;text-underline-offset:5px}
 .castText{min-width:0}
 .rubric{font:700 14px/1.55 var(--sans);letter-spacing:.082em;color:var(--lacquer)}
-.castText h1{font:800 clamp(38px,4.3vw,70px)/1.33 var(--min);letter-spacing:-.04em;margin:13px 0 18px;text-wrap:initial}
+.castText .originalTitle{font:800 clamp(38px,4.3vw,70px)/1.33 var(--min);letter-spacing:-.04em;margin:13px 0 18px;text-wrap:initial}
 .castText>p:not(.chapterHint){font:500 clamp(15px,1.2vw,18px)/1.9 var(--sans);text-wrap:pretty;margin-bottom:22px;color:#1c2536}
 .castName,.castTail,.castBy,.podPages,.castHeadline{justify-content:space-between}
 .listening{border-top:1px solid;padding:14px 0 10px}
@@ -151,7 +151,7 @@
  .castFront{display:block;padding:30px 0 18px}
  .castFront figure{float:right;width:34%;margin:7px 0 12px 3%}
  .castFront figcaption{display:none}
- .castText h1{font-size:clamp(23px,6.35vw,46px);margin:10px 0 14px;letter-spacing:-.05em;line-height:1.42}
+ .castText .originalTitle{font-size:clamp(23px,6.35vw,46px);margin:10px 0 14px;letter-spacing:-.05em;line-height:1.42}
  .rubric{font-size:clamp(11px,2.65vw,14px);letter-spacing:.02em}
  .castText>p:not(.chapterHint){clear:both;font-size:15px;line-height:1.85;padding-top:3px;margin-bottom:18px}
  .listening{padding:13px 0 6px}
@@ -190,7 +190,7 @@
  #mast .tools a:not(.tastenav,.labelNav){min-width:34px;width:34px}
  .onAir{font-size:12px}
  .onAir span{font-size:11px}
- .castText h1{font-size:6.45vw}
+ .castText .originalTitle{font-size:6.45vw}
  .castName{font-size:14px}
  .castFront figure{width:31%;margin-top:14px}
  .castName span{font-size:12px}

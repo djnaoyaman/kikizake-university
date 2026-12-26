@@ -1,0 +1,32 @@
+/* 通信が途中で切れたときにも、本文と前後のリンクはHTMLだけで読める。 */
+#originalPage{margin:0 auto;width:min(90%,780px);font:500 clamp(16px,1.4vw,19px)/1.95 var(--min);color:var(--navy);overflow-wrap:anywhere}
+.staticTop,#originalPage footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--navy);font:600 14px var(--sans);padding:14px 0}
+.staticTop img{object-fit:contain;max-width:58vw}
+.paperText{padding:28px 0 55px}
+.paperText h1{font:700 clamp(26px,3vw,42px)/1.5 var(--min);margin:.4em 0 1em}
+.paperText h2,.paperText dt{font:650 18px var(--sans);margin:1.4em 0 .6em}
+.paperText :is(p,ul,nav,dl,dd,li,div){margin:0 0 .75em}
+.paperText img{max-width:100%;height:auto}
+#originalPage a{text-decoration:underline;text-underline-offset:4px;padding-block:6px}
+#originalPage a:hover{color:var(--lacquer)}
+#originalPage footer{border-top:1px solid var(--navy);border-bottom:0;padding:25px 0 60px}
+#originalPage li a{display:block}
+#originalPage main a+a{margin-left:1em}
+#mast{padding-top:env(safe-area-inset-top)}
+#routeTitle{position:absolute;white-space:nowrap;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#skipPage{position:fixed;top:0;left:0;background:#10244a;color:white;font:600 16px var(--sans);z-index:3000;padding:12px 20px;transform:translateY(-125%)}
+#skipPage:focus{transform:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a93522;outline-offset:3px}
+.last .pageEnd,.last .install{font:550 14px/1.65 var(--sans);border-top:1px solid #bcc1c6;margin:0;padding:8px 0}
+.last .pageEnd{display:flex;gap:0 22px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.last .pageEnd button,.last .install summary{color:inherit;min-height:44px;font:inherit;cursor:pointer;background:none;border:0;padding:10px 0}
+.last .pageEnd button:hover,.last .install summary:hover{text-decoration:underline;text-underline-offset:5px}
+.last #toStart{margin-left:auto}
+.last #manualCopy,.last #copyStatus:not(:empty){font:500 14px/1.8 var(--sans);padding:6px;width:100%}
+.last #copyStatus:empty{display:none}
+.last .install p{margin:0 0 15px;max-width:630px;font-weight:400}
+.last .credits{padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:450px){.last .pageEnd{gap:0 10px;font-size:12px}.last .install{font-size:13px}}
+@media(orientation:landscape){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media print{.pageEnd,.install,#skipPage{display:none!important}}

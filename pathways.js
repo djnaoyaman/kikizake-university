@@ -138,7 +138,7 @@
   }
 
   function episodeLink(a) {
-    return /^#n\d+$/.test(a.hash) && window.KIKI_EPISODES?.[Number(a.hash.slice(2))]
+    return /^#n\d+$/.test(KikiURL.hash(a)) && window.KIKI_EPISODES?.[Number(KikiURL.hash(a).slice(2))]
   }
 
   function duration(links) {
@@ -149,7 +149,7 @@
   }
 
   function episodes(el) {
-    return Array.from(el.querySelectorAll('a[href^="#n"]')).filter(episodeLink)
+    return Array.from(el.querySelectorAll('a:is([href^="#n"],[data-nav^="#n"])')).filter(episodeLink)
   }
 
   function addPlayer(row, number, castActions) {
@@ -161,7 +161,7 @@
   function collectionIndex() {
     document.querySelectorAll('#mix .sets .tape').forEach(a => {
       if (a.querySelector('.path-total')) return
-      const source = document.getElementById(a.hash.slice(1))
+      const source = document.getElementById(KikiURL.hash(a).slice(1))
       if (source) a.append(make('span', 'path-total', duration(episodes(source))))
     })
   }

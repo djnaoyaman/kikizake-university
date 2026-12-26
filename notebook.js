@@ -1,3 +1,4 @@
+KikiURL.start();
 const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M3 12h18M13 4l8 8-8 8\"/></svg>", "out": "<svg aria-hidden=\"true\" class=\"ic ic-out\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg>", "prev": "<svg aria-hidden=\"true\" class=\"ic ic-prev\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M21 12H3m8-8-8 8 8 8\"/></svg>", "find": "<svg aria-hidden=\"true\" class=\"ic ic-find\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M17.5 10.5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM16 16l5.5 5.5\"/></svg>", "pin": "<svg aria-hidden=\"true\" class=\"ic ic-pin\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M5.5 3h13v18L12 16.5 5.5 21Z\"/></svg>", "plus": "<svg aria-hidden=\"true\" class=\"ic ic-plus\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M3.5 12h17M12 3.5v17\"/></svg>", "menu": "<svg aria-hidden=\"true\" class=\"ic ic-menu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M1.5 8h21m-21 8h21\"/></svg>", "close": "<svg aria-hidden=\"true\" class=\"ic ic-close\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M4 4l16 16M20 4 4 20\"/></svg>", "wave": "<svg aria-hidden=\"true\" class=\"ic ic-wave\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M2 11v2m4-6v10m4-14v18m4-16v14m4-11v8m4-6v4\"/></svg>"};
 (() => {
   const arrow = '<span class="ep-arrow" aria-hidden="true"></span>';
@@ -76,8 +77,8 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
       if (node.matches('.tags') && node.previousElementSibling?.matches('.mini')) continue;
       const entry = node.cloneNode(true);
       if (node.matches('.mentions')) {
-        for (const a of entry.querySelectorAll('a[href^="#b"]')) {
-          const k=a.hash.slice(1)
+        for (const a of entry.querySelectorAll('a:is([href^="#b"],[data-nav^="#b"])')) {
+          const k=KikiURL.hash(a).slice(1)
           if (!materials[k])continue
           const row=a.parentElement, text=row.querySelector('span')
           a.classList.add('bottleJump')
@@ -157,7 +158,7 @@ document.addEventListener('click',e=>{
  }
  if(btn.dataset.guess){
   const group=btn.closest('#compare'),test=$('.blindGame',group)
-  const answer=$('.example>div:first-child .labelLink',group).hash==='#b23-19'?'甲':'乙'
+  const answer=KikiURL.hash($('.example>div:first-child .labelLink',group))==='#b23-19'?'甲':'乙'
   $('.verdict',test).textContent=(answer===btn.dataset.guess?'当たり。':'惜しい。')+'ラムネの絵があるのは'+answer+'。須川さんは泡と甘酸っぱさに、絵のとおりの味を感じたそうだ。'
   $('.guessButtons',test).hidden=true
   group.classList.remove('covered')
@@ -278,7 +279,7 @@ function scorePermalink(){
 
  const h='#taste?pair='+pair.map(i=>scoreRows[i][0]).join(',')+'&at='+Math.round(spot)
  id('sameSet').href=h
- if(location.hash.startsWith('#taste'))history.replaceState(history.state,'',h)
+ if(KikiURL.current().startsWith('#taste'))KikiURL.replace(h)
 }
 function scorePaint(){
  const stage=spot<25?0:spot<75?1:2,a=spot<50?0:1,ratio=(spot-a*50)/50
@@ -372,9 +373,9 @@ function mountTasting(){
  id('autoScore').onclick=scoreRun
  id('sameSet').onclick=async()=>{
   pauseScore();scorePermalink()
-  const url=new URL(id('sameSet').href,location.href).href
+  const url=KikiURL.full(id('sameSet').href)
   try{
-   await navigator.clipboard.writeText(url)
+   await navigator.clipboard.writeText(url);window.KikiMina?.event("share")
    id('sameSet').textContent='URLをコピーしました'
   }catch{
    const input=id("shareScore")
@@ -449,7 +450,7 @@ function drawSheets(params){
   if(!list.length)$('.clearInk',panel).onclick=()=>{q.value='';q.oninput();q.focus()}
   all('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',String(q.value===b.dataset.ink)))
  }
- q.oninput=()=>{filter();history.replaceState({fromPod:history.state?.fromPod},'','#labels'+(q.value?'?q='+encodeURIComponent(q.value):''))}
+ q.oninput=()=>{filter();KikiURL.replace('#labels'+(q.value?'?q='+encodeURIComponent(q.value):''),{fromPod:history.state?.fromPod})}
  all('[data-ink]').forEach(b=>b.onclick=()=>{q.value=q.value===b.dataset.ink?'':b.dataset.ink;q.oninput()})
  filter()
 }
@@ -529,7 +530,7 @@ const tokens=s=>norm(s.trim()).replace(/(^|\s)第\s*([0-9]+)\s*回?(?=\s|$)/g,' 
 const shelf=new Map()
 for(const el of lists){
  const key=el.id,sec=el.closest('section'),label=sec.dataset.label,title=plain(el,'h3'),line=plain(el,'.row')||plain(el,'.rv-over')||plain(el,'.mini')
- let numbers=el.dataset.index?.split(',').map(Number)||[...new Set(all('a[href^="#n"]',el).map(a=>Number(a.hash.slice(2))).filter(Number.isFinite))]
+ let numbers=el.dataset.index?.split(',').map(Number)||[...new Set(all('a:is([href^="#n"],[data-nav^="#n"])',el).map(a=>Number(KikiURL.hash(a).slice(2))).filter(Number.isFinite))]
  if(sec.id==='notes')numbers=[Number(el.dataset.i)]
  const sub=sec.id==='notes'?'第'+el.dataset.i+'回':line
  let content=(el.dataset.find||Array.from(el.querySelectorAll('h3,summary p,.learn p,.readingPiece,dt,dd,.ep-words a,.myNote p,.mentions a,.mentions span,.tags a[href^="#f"],.tags a[href^="#t"],.tags a[href^="#k"]')).map(t=>t.textContent).join(' ')||el.textContent)+' '+(el.dataset.extra||'')+' '+(materials[key]?.note||'')+' '+(materials[key]?.observation||'')+' '+(materials[key]?.motif||'')
@@ -617,7 +618,7 @@ function search(){
  id('resultCount').textContent=!parts.length?'気になる一語を選ぶか、思い出した言葉を入れてください。':res.length?res.length+'件の記録':'「'+q.trim()+'」は見つかりませんでした。銘柄の一部や、食べ物の名前でも探せます。'
  id('result').innerHTML=res.map(o=>resultRow(o)).join('')
 }
-id('seek').oninput=()=>{scope='';search();history.replaceState({fromPod:history.state?.fromPod},'','#find?q='+encodeURIComponent(id('seek').value))}
+id('seek').oninput=()=>{scope='';search();KikiURL.replace('#find?q='+encodeURIComponent(id('seek').value),{fromPod:history.state?.fromPod})}
 id('resetQ').onclick=()=>{id('seek').value='';id('seek').oninput();id('seek').focus()}
 all('.termJump').forEach(a=>{let t=tokens(a.textContent);a.insertAdjacentHTML('beforeend','<sup>'+[...shelf.values()].filter(o=>fits(o,t)).length+'</sup>')})
 function renderPick(){
@@ -628,14 +629,14 @@ function renderPick(){
  id('showCompare').disabled=chosen.length!==2
  all('[data-compare]').forEach(b=>{let on=chosen.includes(b.dataset.compare);b.textContent=on?'比較から外す':'比較に加える';b.setAttribute('aria-pressed',on);b.disabled=!on&&chosen.length===2})
 }
-const compare=()=>{if(chosen.length===2)location.hash='comparison?ids='+chosen.join(',')}
+const compare=()=>{if(chosen.length===2)KikiURL.visit('comparison?ids='+chosen.join(','))}
 function drawCompare(params){
  let keys=(params.get('ids')||'').split(',').filter(k=>shelf.get(k)?.sec==='sake')
  if(keys.length===2&&keys[0]!==keys[1])chosen=keys
  $('#compare .example').innerHTML=chosen.length===2?chosen.map(k=>{const t=id(k);return '<div>'+rack(k)+all('.record',t).map(x=>x.outerHTML).join('')+'</div>'}).join(''):'<a href="#sake">図書館から二本を選ぶ</a>'
 }
 id('unpick').onclick=()=>{chosen=[];renderPick()};id('showCompare').onclick=compare
-id('closeCompare').onclick=()=>location.hash='sake'
+id('closeCompare').onclick=()=>KikiURL.visit('sake')
 id('sample').onclick=()=>{chosen=['b95-74','b97-76'];filters.sake();renderPick();compare()}
 function trail(o){
  return '<div class="trail"><a href="#'+o.sec+'">'+prev+o.label+'</a>'+pinBtn(o.key)+'</div>'
@@ -700,7 +701,7 @@ let clickedAt=null,activeSec='top',activeKey='',memory=new Map()
 history.scrollRestoration='manual'
 function route(initial=false){
  if(id('geoZoom').open)id('geoZoom').close()
- const [hash,query]=location.hash.slice(1).split('?'),o=shelf.get(hash),params=new URLSearchParams(query)
+ const [hash,query]=KikiURL.current().slice(1).split('?'),o=shelf.get(hash),params=new URLSearchParams(query)
  let key=hash||'top',dest=id(key),sec=chapters.includes(dest)?dest:id('top')
  if(o)sec=id(o.sec)
  const reader=id('reader'),page=id('detail')
@@ -727,7 +728,7 @@ function route(initial=false){
  if(sec.id==='labels')drawSheets(params)
  if(sec.id==='taste')startTasting(params)
  else cancelAnimationFrame(flavorFrame)
- all('#mast a').forEach(a=>{if(a.hash==='#'+(o?.sec||sec.id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
+ all('#mast a').forEach(a=>{if(KikiURL.hash(a)==='#'+(o?.sec||sec.id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.title=(sec.id==='top'?'日本酒豆知識『ききざけラジオ』大学｜非公式副読本':(o?.title||(sec.id==='labels'&&id('paper').classList.contains('solo')?plain(id('paper'),'h3'):sec.dataset.label))+' ｜ ききざけ大学')
  pins();renderPick()
  KikiCast.route(sec.id,key,params,prior,initial)
@@ -743,9 +744,10 @@ function route(initial=false){
  if(sec===reader&&['eye','ref','pair','B'].includes(params.get('at'))&&history.state?.position==null)
   $('.part-'+params.get('at'),reader)?.scrollIntoView({block:'start'})
  if(key==='about'&&params.get('at')==='maps')$('.mapSource').scrollIntoView({block:'start'})
+ KikiURL.render(key)
  if(key==='find'&&!query)id('seek').focus({preventScroll:true})
 }
-window.addEventListener('hashchange',()=>route())
+
 document.addEventListener('click',e=>{
  let t=e.target.closest('button,a')
  if(!t)return
@@ -755,14 +757,14 @@ document.addEventListener('click',e=>{
   $('#detail .spelling [role=status]').textContent=answers[buttons.indexOf(t)]
  }
  if(t.matches('[data-copy]')){
-  const url=new URL('#'+t.dataset.copy,location.href).href
+  const url=KikiURL.full('#'+t.dataset.copy)
   const fallback=()=>{
    let field=$('input',t.parentNode)
    if(!field){field=document.createElement('input');field.readOnly=true;field.setAttribute('aria-label','この項目のURL');t.parentNode.append(field)}
    field.value=url;field.focus();field.select()
   }
   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(url).then(()=>{
-   t.textContent='コピーしました';setTimeout(()=>{t.textContent='この項目のURLをコピー'},2200)
+   window.KikiMina?.event('share');t.textContent='コピーしました';setTimeout(()=>{t.textContent='この項目のURLをコピー'},2200)
   },fallback)
   else fallback()
   return
@@ -781,22 +783,23 @@ document.addEventListener('click',e=>{
   else if(chosen.length<2)chosen.push(key)
   renderPick();return
  }
- if(!t.matches('a[href^="#"]')||e.metaKey||e.ctrlKey)return
+ if(t.tagName!=='A'||!KikiURL.hash(t)||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.defaultPrevented||t.target==='_blank')return
+ e.preventDefault()
  clickedAt=window.scrollY
  history.replaceState({...history.state,position:clickedAt,category:activeSec==='find'?scope:''},'')
  if(t.matches('.openMenu')&&activeSec==='contents'){
   e.preventDefault()
-  if(menuFrom)location.hash=menuFrom;else location.hash='top'
+  KikiURL.visit(menuFrom||'#top')
   return
  }
- if(t.hash==='#contents')menuFrom=location.hash
- if(t.hash===location.hash){e.preventDefault();route()}
+ if(KikiURL.hash(t)==='#contents')menuFrom=KikiURL.current()
+ KikiURL.visit(KikiURL.hash(t))
 })
 let menuFrom=''
 document.addEventListener('keydown',e=>{
  if(['INPUT','BUTTON','SELECT','TEXTAREA'].includes(document.activeElement.tagName)&&e.key!=='Escape')return
  if(activeSec==='top'&&$('.press').getBoundingClientRect().top<innerHeight*.67&&$('.press').getBoundingClientRect().bottom>0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowRight'?1:-1))}
- if(e.key==='Escape'&&['contents','find'].includes(activeSec))location.hash=(activeSec==='contents'?menuFrom:'')||'top'
+ if(e.key==='Escape'&&['contents','find'].includes(activeSec))KikiURL.visit((activeSec==='contents'?menuFrom:'')||'top')
 })
 function setCut(box,value){
  const pos=Math.min(100,Math.max(0,Math.round(value)))
@@ -849,3 +852,4 @@ enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody'
 
 KikiCast.mount()
 route(true)
+KikiURL.ready()

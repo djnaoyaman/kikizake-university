@@ -39,7 +39,7 @@ def check(condition, message):
 
 
 def notes():
-    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    page = (ROOT / "_source/index.html").read_text(encoding="utf-8")
     found = {}
     for number, body in re.findall(r'<article\b[^>]*\bid="n(\d+)"[^>]*>(.*?)</article>', page, re.S):
         k = int(number)

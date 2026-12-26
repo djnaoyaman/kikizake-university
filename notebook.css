@@ -93,7 +93,7 @@ svg,img{display:block}
 .flinks .ic{display:inline;width:15px;vertical-align:middle}
 .credits{border-top:1px solid #757670;margin-top:35px;padding-top:18px;color:#d1cfc9;gap:20px;font-size:12px}
 @media(hover:hover){.slogan a:hover,.homeNote:hover,.tape:hover,.essaydoor:hover,.see:hover,.idxList a:hover,.termJump:hover,.trail a:hover,.entryLink:hover,.resultrow:hover{color:var(--blue)}}
-@media(max-width:1080px){.mainnav{gap:15px;font-size:13px}.mainnav a[href="#mix"]{display:none}.idxList span{display:none}.brand span{font-size:26px}.brand small{font-size:8px}.brand svg{width:43px}.tools{gap:0}.wordlinks{gap:12px 18px}}
+@media(max-width:1080px){.mainnav{gap:15px;font-size:13px}.mainnav a:is([href="#mix"],[data-nav="#mix"]){display:none}.idxList span{display:none}.brand span{font-size:26px}.brand small{font-size:8px}.brand svg{width:43px}.tools{gap:0}.wordlinks{gap:12px 18px}}
 @media(max-width:900px){:root{--bar:70px}.mainnav{display:none}.jacket .keyphoto{width:90%;object-position:48% 50%}.storytext h2{font-size:5.4vw}.slogan{gap:12px}.slogan p{font-size:12px}.slogan a{font-size:0;gap:0}.slogan a .ic{width:21px}.homeNote .ic,.tape>.ic{display:none}.homesplit{gap:4%}.essaydoors{gap:18px}.flinks{flex-wrap:wrap}.flinks .brand{flex:1 0 100%}.vocabulary{grid-template-columns:32% 1fr}}
 @media(max-width:740px){
 :root{--bar:63px;--gutter:5.15vw}
@@ -1422,7 +1422,7 @@ body{color:var(--ink);background:white}
 .essaydoor .waterword{background:#142abb;color:#fff}
 #top .idxList a{border-width:1px}
 .last{background:#101010}
-#mast a[href="#taste"]{white-space:nowrap}
+#mast a:is([href="#taste"],[data-nav="#taste"]){white-space:nowrap}
 @media(min-width:901px) and (max-width:1080px){#mast .tools{gap:0}#mast .tools a.labelNav{display:none}}
 @media(max-width:950px){#mast .tools{gap:1px}#mast .tools a.tastenav{padding-right:5px}#notes .entryLink .textblock{grid-template-columns:30% 1fr}#reader .ep-num{font-size:18vw}#reader .ep-title{font-size:3.9vw}}
 @media(max-width:760px){
@@ -1526,7 +1526,7 @@ body{color:var(--ink);background:white}
 #taste h1,#taste h2,#taste h3{font-family:var(--sans)}
 .scoreMenu,.playSet,.selectorScore,.timing,.ticks{display:flex;align-items:center;justify-content:space-between}
 .scoreMenu{padding-bottom:14px;border-bottom:1px solid #ffffff49}
-.scoreMenu h1{font:800 clamp(22px,2vw,35px)/1.2 var(--sans);letter-spacing:-.05em}
+.scoreMenu .originalTitle{font:800 clamp(22px,2vw,35px)/1.2 var(--sans);letter-spacing:-.05em}
 .playSet{gap:16px}
 .playSet strong{font:600 14px/1 var(--latin);font-variant-numeric:tabular-nums}
 .playSet button{font:400 23px/1 var(--sans);width:44px;height:44px;border:1px solid #bbb;border-radius:50%}

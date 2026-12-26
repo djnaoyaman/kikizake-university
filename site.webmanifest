@@ -1,0 +1,32 @@
+{
+  "id": "./",
+  "lang": "ja",
+  "name": "日本酒豆知識『ききざけラジオ』大学",
+  "short_name": "ききざけ大学",
+  "description": "ポッドキャスト『ききざけラジオ』の非公式副読本。酒のラベルや言葉から、登場する回と章をたどれます。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#10244a",
+  "icons": [
+    {
+      "src": "icons/android-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/android-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

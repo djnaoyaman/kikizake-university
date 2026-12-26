@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>ききざけ大学　共有カードの組版</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#10244a;--paper:#fff;--vermilion:#b32a15;--min:'Noto Serif CJK JP',serif;--gothic:'Noto Sans CJK JP',sans-serif}
+body{margin:0;width:1200px;height:630px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--gothic)}
+#page{position:absolute;inset:0;padding:48px 70px 44px;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:center;height:93px;border-bottom:2px solid;padding-bottom:20px}
+header img{width:322px;display:block}
+header b{font:700 32px/1.2 var(--gothic);letter-spacing:.07em}
+section{position:relative;flex:auto;display:flex;align-items:center;gap:40px}
+article{flex:1;min-width:0}
+h1{font:700 82px/1.32 var(--min);margin:0 -.03em;letter-spacing:-.045em}
+h1 span{white-space:nowrap;display:block;width:max-content}
+h1 span.q{margin-left:-.42em}
+aside{flex:none;display:flex;align-items:center;justify-content:center}
+aside:empty,summary:empty,footer:empty{display:none}
+aside img{width:335px;display:block}
+figure{display:block;width:370px;aspect-ratio:1;margin:0;flex:none}
+aside.grid{display:grid;grid-template-columns:repeat(2,auto);gap:8px}
+aside.grid figure{width:184px}
+summary{font:700 34px/1.35 var(--gothic);display:block;margin-bottom:22px;letter-spacing:.025em;color:var(--vermilion)}
+footer{margin-top:24px;font:600 31px/1.38 var(--gothic);letter-spacing:.02em}
+#num{font:500 112px/.9 'Liberation Serif',serif;letter-spacing:-.04em;color:var(--vermilion)}
+#num:empty{display:none}
+#num:not(:empty) span{font:700 33px var(--gothic);letter-spacing:.03em;margin:0 10px;color:var(--ink)}
+#num:not(:empty){margin-bottom:24px}
+.dark{--ink:white;--paper:#10244a;--vermilion:white}
+.dark img{filter:brightness(0) invert(1)}
+.dark summary{letter-spacing:.12em;font-size:42px}
+.dark aside img,.light aside img{width:256px}
+.dark h1,.light h1{letter-spacing:.045em}
+.dark footer,.light footer{font-size:27px}
+.light summary{font-size:37px}
+.dark section,.light section{justify-content:center}
+.chapter section,.note section,.feature section,.item section{padding-top:15px}
+.chapter aside img{width:285px}
+.feature img.seal{width:296px}
+.feature #num:not(:empty){font-size:72px}
+.name figure{width:412px}
+.name aside{margin-top:10px}
+.name header{height:90px}
+.name section{gap:34px;padding-top:14px}
+.name summary{font-size:35px}
+.name footer{font-size:29px}
+.name h1 span{line-height:1.35}
+.masthead #page{display:block;padding:0}
+.masthead header,.masthead article{display:none}
+.masthead section{height:100%;justify-content:center}
+.masthead aside{width:100%;height:100%;justify-content:space-between}
+.masthead img{width:630px}
+.masthead figure{width:202px}
+.masthead aside>div{display:grid;gap:8px}
+.masthead img+div{padding-top:0}
+</style>
+<div id="page"><header><img src="../mobile-f.svg" alt="日本酒豆知識『ききざけラジオ』大学"><b></b></header>
+<section><article><div id="num"></div><summary></summary><h1></h1><footer></footer></article><aside></aside></section></div>
+<script>
+const $=s=>document.querySelector(s)
+const node=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;return e}
+const picture=async src=>{const img=new Image();img.src='../'+src;await img.decode();return img}
+async function compose(card){
+ const {kind,rubric,lines,over,under,number,labels,cap} = card
+ document.body.className=kind
+ $('header b').textContent=rubric
+ $('summary').textContent=over
+ $('footer').textContent=under
+ $('h1').replaceChildren(...lines.map(t=>{let v=node('span',t);if(/^[「『（【]/.test(t))v.className='q';return v}))
+ $('#num').textContent=''
+ if(number)$('#num').append(node('span','第'),number,node('span','回'))
+ let art=$('aside');art.className='';art.replaceChildren()
+ const labelsReady=await Promise.all(labels.map(async ([num,cell])=>{
+   const im=await picture(num?'plate'+num+'.webp':'proof.webp')
+   const e=document.createElement("figure")
+   const r=[0,13,14].includes(num)?2:3
+   e.style.backgroundImage='url("'+im.src+'")'
+   e.style.backgroundSize='200% '+r*100+'%'
+   e.style.backgroundPosition=(cell%2)*100+'% '+Math.floor(cell/2)*100/(r-1)+'%'
+   return e
+ }))
+ if(kind==='masthead'){
+   const a=node('div',''),b=node('div','')
+   a.append(...labelsReady.slice(0,3));b.append(...labelsReady.slice(3))
+   art.append(a,await picture('wordmark-a.svg'),b)
+ }else if(labelsReady.length){
+   if(labelsReady.length===4)art.className='grid'
+   art.append(...labelsReady)
+ }else{
+   const seal=await picture('seal.svg');seal.className='seal';art.append(seal)
+ }
+ await document.fonts.ready
+ if(kind==='masthead')return {width:art.offsetWidth,height:art.offsetHeight}
+ const txt=$('article'),room=630-44-$('header').getBoundingClientRect().bottom
+ const length=el=>el.getBoundingClientRect().width
+ const fit=(box,floor)=>{
+   if(!box.textContent)return
+   box.style.fontSize=''
+   box.style.width='max-content'
+   let s=parseFloat(getComputedStyle(box).fontSize)
+   while(length(box)>length(txt)+1&&s>floor)box.style.fontSize=(--s)+'px'
+   if(length(box)>length(txt)+1)throw Error('overflow '+box.textContent)
+ }
+ fit($('summary'),22);fit($('footer'),20);fit($('header b'),24)
+ let size=cap
+ for(;size>=32;size--){
+  $('h1').style.fontSize=size+'px'
+  if(txt.offsetHeight<=room-32&&[...$('h1').children].every(e=>length(e)<=length(txt)+5))break
+ }
+ const faults=[...document.querySelectorAll('h1 span,summary,footer,header b,figure,aside img')].filter(el=>{
+   const r=el.getBoundingClientRect()
+   return el.textContent&&r.width&&r.left<26||r.right>1164||r.bottom>617
+ })
+ if(faults.length||size<32)throw Error('composition '+JSON.stringify(card))
+ return {size}
+}
+</script>
+</html>

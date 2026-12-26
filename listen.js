@@ -36,13 +36,13 @@ window.KikiCast = (() => {
   const text=Array.from(id('n'+k).querySelectorAll('.mentions li')).map(li=>{
    const a=li.querySelector('a'),ts=plain(li,'span').match(/\d+:\d+$/)?.[0]
    if(!a||!ts)return ''
-   return '<a href="'+a.hash+'" data-chapter="'+k+'"><b>'+ts+'</b> '+esc(a.textContent)+'</a>'
+   return '<a href="'+KikiURL.hash(a)+'" data-chapter="'+k+'"><b>'+ts+'</b> '+esc(a.textContent)+'</a>'
   }).join('')
   return text?'<div class="castTimes"><span>登場章</span>'+text+'</div>':''
  }
  function reader(k,pin){
   const stamp=openings(data[k])
-  return '<h1 id="episode-title" class="ep-title" tabindex="-1">'+title(k)+'</h1>'+
+  return '<h2 id="episode-title" class="ep-title" tabindex="-1">'+title(k)+'</h2>'+
    '<div class="castBy"><span>ポッドキャスト　／　全長 '+time(k)+'</span>'+later(k)+'</div>'+actions(k,'reader')+
    (stamp?stamp+'<p class="chapterHint">時刻は章の始まり。銘柄を押すとラベルと解説が開きます。</p>':'')+
    '<div class="keepNote"><span>この記事にしおりを挟む</span>'+pin+'</div>'
@@ -56,7 +56,7 @@ window.KikiCast = (() => {
   $('.kidArt').innerHTML=printBlock('b6-4')
   const kid=shelf.get('b6-4')
   id('doubleFeature').innerHTML=all('.record',kid.el).map(el=>{
-   const k=Number($('a[href^="#n"]',el).hash.slice(2)),stamp=plain(el,'b').match(/\d+:\d+$/)[0]
+   const k=Number(KikiURL.hash($('a:is([href^="#n"],[data-nav^="#n"])',el)).slice(2)),stamp=plain(el,'b').match(/\d+:\d+$/)[0]
    return '<div class="listening"><div class="castName"><a href="#n'+k+'">第'+k+'回　'+(k===6?'香りを追う':'六本を比べる')+'</a><span><b>'+stamp+'</b> ／ '+time(k)+'</span></div>'+
     '<a class="feedName" href="#n'+k+'">'+title(k)+'</a>'+actions(k,'front')+
     '<div class="castTail">'+(k===35?cue(k+'?at=eye','月桂冠の広告に八海山？'):cue(k))+later(k)+'</div></div>'
@@ -129,7 +129,7 @@ window.KikiCast = (() => {
    remember(k);log('open',k)
    if(activeSec!=='reader')origin=k
   }
-  if(t.closest('#paper.solo,.bCopy')&&/^#n\d+/.test(t.hash||'')||t.matches('[data-return="bottle"]'))log('return')
+  if(t.closest('#paper.solo,.bCopy')&&/^#n\d+/.test(KikiURL.hash(t)||'')||t.matches('[data-return="bottle"]'))log('return')
  }
  const amount=10
  const form=()=>$('#notes .filters')
@@ -176,7 +176,7 @@ window.KikiCast = (() => {
    if(first)par.set('order','first')
    if(page>1)par.set('p',page)
    archive='#notes'+(par.toString()?'?'+par:'')
-   if(viaUI)history.replaceState(null,'',archive)
+   if(viaUI)KikiURL.replace(archive,null)
    updateButtons()
   }
   drawArchive=params=>{
@@ -213,18 +213,18 @@ window.KikiCast = (() => {
   if(!target)return
   if(solo)target.insertAdjacentHTML('beforeend','<div class="castProof">'+all('.record',b.el).map(r=>r.outerHTML).join('')+'</div>')
   for(const rec of all('.record',target)){
-   const a=$('a[href^="#n"]',rec)
+   const a=$('a:is([href^="#n"],[data-nav^="#n"])',rec)
    if(!a)continue
-   const k=Number(a.hash.slice(2))
+   const k=Number(KikiURL.hash(a).slice(2))
    if(!known(k))continue
    $('.bar',rec).outerHTML=actions(k,'bottle')+cue(k,'第'+k+'回のノート')
   }
  }
  function score(){
   for(const article of all('#sourceScore article')){
-   const a=$('a[href^="#n"]',article)
+   const a=$('a:is([href^="#n"],[data-nav^="#n"])',article)
    if(!a)continue
-   const k=Number(a.hash.slice(2))
+   const k=Number(KikiURL.hash(a).slice(2))
    $('.listenLink',article)?.remove()
    article.insertAdjacentHTML('beforeend',actions(k,'score'))
   }
@@ -247,7 +247,7 @@ window.KikiCast = (() => {
     f.hidden=false
     const specific=isLabel&&$('.mentions',dest.el)
     const k=sec==='labels'?params.get('b'):keyId
-    const match=k?all('a',dest.el).find(a=>a.hash==='#'+k&&a.closest('.mentions')):null
+    const match=k?all('a',dest.el).find(a=>KikiURL.hash(a)==='#'+k&&a.closest('.mentions')):null
     const tm=match?plain(match.parentNode,'span').match(/\d+:\d+$/)?.[0]:''
     f.innerHTML='<a data-return="'+(isLabel?'bottle':'other')+'" href="#n'+origin+(specific?'?at=sake':'')+'">← 第'+origin+'回'+(specific?'の登場酒':'')+'に戻る'+(tm?'　'+tm:'')+'</a>'
    }
