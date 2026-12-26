@@ -1036,7 +1036,6 @@ summary:hover h3{color:var(--blue)}
 .redentry:hover strong,.bCompare:hover h3,.mapintro a:hover h3{color:var(--red)}
 .bookpair{display:grid;grid-template-columns:1fr 1fr;gap:6%}
 .sheetpair{display:flex}
-.sheetpair .studyproof{display:block;width:50%}
 .bCompare small{display:block;color:var(--grey);font-size:12px;margin:8px 0 20px}
 .bCompare h3,.mapintro h3{font-size:clamp(21px,2.05vw,36px);line-height:1.5}
 .bCompare p,.mapintro p{font-size:16px;margin:10px 0}
@@ -1063,45 +1062,29 @@ summary:hover h3{color:var(--blue)}
 #reader .ep-steps{display:flex}
 #reader .readon{margin-top:16px}
 .opinion .textblock .micro:after{content:"欄外";display:inline-block;color:var(--red);margin-left:13px;font-weight:bold;border:1px solid;padding:1px 4px;line-height:1.2;font-family:var(--min);rotate:-4deg}
-#asidesOnly,.preamble button,.djtest button,.rackmode button{font-size:14px;line-height:1.5;border:1px solid var(--ink);min-height:40px;padding:8px 15px}
+#asidesOnly,.preamble button,.djtest button{font-size:14px;line-height:1.5;border:1px solid var(--ink);min-height:40px;padding:8px 15px}
 #asidesOnly{color:var(--red);border-color:var(--red);font-weight:600;margin-block:5px 12px}
 #asidesOnly[aria-pressed=true],.preamble button[aria-pressed=true]{color:white;background:var(--red)}
 .djtest{border-block:1px solid;padding:20px 0;margin:34px 0;font-size:16px}
 .djtest strong{font:700 21px/1.6 var(--min)}
 .djtest button{margin:14px 8px 12px 0}
-.djtest button[aria-pressed=true],.rackmode button[aria-pressed=true]{color:white;background:var(--ink)}
+.djtest button[aria-pressed=true]{color:white;background:var(--ink)}
 .answerTrack{margin:5px 0 15px}
 .answerTrack b{display:block;font-size:14px;color:var(--red)}
 
 
 .poster{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:#ece9df}
-.scan{position:absolute;inset:0;overflow:hidden}
-.scan img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:translate(var(--x),var(--y)) scale(var(--z));transform-origin:center;opacity:0}
-.scan.loaded img{opacity:1}
-.scan.loaded .faint{display:none}
-[data-look=all] .scan img{transform:none}
-[data-look=type] .poster{display:none}
-.faint{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;color:var(--blue);text-align:center;padding:6%;line-height:1.4}
-.faint strong{font:700 clamp(14px,1.4vw,28px)/1.5 var(--min)}
-.faint small,.faint span{font-size:12px}
-.studyproof{display:block;aspect-ratio:1;background:url(proof.webp) 0 0/200% 200% no-repeat}
-.q1{background-position:100% 0}.q2{background-position:0 100%}.q3{background-position:100% 100%}
-.scan .studyproof{display:none;position:absolute;inset:0}
-.bArt[data-look=study] .studyproof{display:block}
 .attribution{font:400 12px/1.4 var(--sans);color:var(--grey);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
 .attribution:hover{color:var(--blue)}
-.rackmode{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
-.bArt .rackmode{justify-content:center}
 .variant,.bArt .caption b{color:var(--red)}
 .bArt .caption{font-size:15px;line-height:1.9;margin:12px auto}
 .bArt .poster{width:min(100%,530px);margin-inline:auto}
-.reference{margin:-12px 0 15px}
 .preamble{max-width:970px;margin:20px auto 26px}
 .preamble p{font:500 clamp(16px,1.35vw,21px)/2 var(--min);max-width:40em;margin:20px 0}
 #compare .example .poster{max-width:100%}
 .blind{display:none}
 #compare.covered .blind{display:block;border-block:1px solid var(--rule);font:700 58px/1.8 var(--min);text-align:center;color:var(--blue);margin:0 auto 18px}
-#compare.covered :is(.labelLink,.reference,.record b,.record .bar){display:none}
+#compare.covered :is(.labelLink,.record b,.record .bar){display:none}
 .cue{display:flex;flex-direction:column;justify-content:center;gap:12px;border-top:4px solid var(--blue);border-bottom:1px solid var(--blue);background:#e3e8e7;color:var(--blue);padding:5% 6%;min-height:120px;align-self:start;container-type:inline-size}
 .cue small{font:600 12px/1.6 var(--sans)}
 .cue>span{display:flex;align-items:center;justify-content:space-between;font:normal 12cqw/1.2 var(--roman);gap:1%;letter-spacing:-.055em}
@@ -1128,7 +1111,7 @@ summary:hover h3{color:var(--blue)}
 .palate>div:first-child,.palate b{font:700 clamp(12px,1.1vw,17px)/1.6 var(--sans);color:var(--grey)}
 .palate em{font-style:normal;border:1.6px solid;border-radius:50%;color:var(--red);transform:rotate(-6deg);letter-spacing:-.085em}
 @media(min-width:741px) and (max-width:980px){
- .turner{gap:6px}.turner .spine{padding-left:11px}.chair{font-size:14px}.spineFind .wordlinks{gap:5px 13px}.shortMix .tape{display:block}.shortMix .cue{width:75%;margin-bottom:14px}.rackmode button{font-size:13px;padding:6px 9px}
+ .turner{gap:6px}.turner .spine{padding-left:11px}.chair{font-size:14px}.spineFind .wordlinks{gap:5px 13px}.shortMix .tape{display:block}.shortMix .cue{width:75%;margin-bottom:14px}
 }
 @media(max-width:740px){
  .brand i{font-size:13px}.brand span{font-size:23px}.spread,.spineFind,.bookpair,.mapintro>a,.redentries{display:block}
@@ -1144,16 +1127,14 @@ summary:hover h3{color:var(--blue)}
  .mixFeature .cue{padding-block:7%;margin-bottom:24px}.sets .tape{padding-bottom:4px}
  .chapter h2{font-size:clamp(28px,7.3vw,41px)}.chapter{padding-top:25px}
  .myNote h2{font-size:16px}.myNote p{line-height:1.95}
- .attribution{font-size:11px}.bArt .caption{font-size:14px;text-align:left}.rackmode button{padding:8px 10px;font-size:13px}.rackmode{gap:6px}
+ .attribution{font-size:11px}.bArt .caption{font-size:14px;text-align:left}
  .palate>div{font-size:3.7vw}.palate em{font-size:3.4vw}.palate>div:first-child,.palate b{font-size:3.1vw}
 }
-@media(max-width:360px){.brand span{font-size:20px}.brand i{font-size:11px}.turner{gap:3px}.turner .spine{padding-left:9px;font-size:12px}.bio{font-size:11px}.bookline .ink{font-size:12px;gap:3px}.rackmode button{font-size:12px;padding:8px}.tape .cue small{font-size:10px}}
+@media(max-width:360px){.brand span{font-size:20px}.brand i{font-size:11px}.turner{gap:3px}.turner .spine{padding-left:9px;font-size:12px}.bio{font-size:11px}.bookline .ink{font-size:12px;gap:3px}.tape .cue small{font-size:10px}}
 
 
 .needle{font-size:12px}.needle b{font-size:20cqw;line-height:1.03}
 #homeRack{gap:5px}#homeRack .poster{width:50%;margin:0}
-.sourcePair{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px}
-.sourcePair a{font-size:11px}
 #compare.covered .pairInfo{display:none}
 #compare.covered:has(.blindGame) .preamble{display:flex;flex-direction:column;align-items:flex-start}
 #compare .guessButtons button{margin-right:6px;border:1px solid var(--blue);font-weight:600;color:var(--blue)}
@@ -1164,17 +1145,13 @@ summary:hover h3{color:var(--blue)}
 #compare .verdict:empty{display:none}
 #compare .blindGame p{margin-top:8px}
 #compare h2{font-weight:700}
-#sake .attribution{line-height:1.65}
-.scan.unavailable .faint{color:var(--grey)}
 @media(max-width:740px){
  #compare .preamble{margin-top:10px;margin-bottom:16px}
  #compare.covered .blind{font-size:40px}
  .bCompare small{margin-bottom:14px}
- .sourcePair a{font-size:10px}
 }
 
 .timeMemo{font:500 14px/1.7 var(--sans);margin:-4px 0 20px;color:var(--grey)}.shortMix .cue{flex-basis:40%}.shortMix .tape>div{min-width:0}#reader .myNote p:last-child{margin-bottom:0}
-.scan:has(img[data-source-key="b96-75"]),.scan:has(img[data-source-key="b23-19"]),.scan:has(img[data-source-key="b31-27"]){background:#fff}
 #compare .record p,#reader .myNote p{text-wrap:pretty}
 @media (prefers-reduced-motion:reduce){.jacket.turn{animation:none}.labelLink:hover .poster{transform:none}}
 
@@ -1227,11 +1204,6 @@ summary:hover h3{color:var(--blue)}
 #reader .ep-body .ep-reading .ink{font-size:14px}
 #reader .ep-step .ep-arrow{opacity:1}
 #reader .ep-actions :is(.ep-pin,.ep-listen){min-height:42px}
-#sake[data-look=auto] .autoProof .studyproof,#compare .autoProof .studyproof{display:block}
-#sake[data-look=auto] .autoProof :is(.faint,img),#compare .autoProof :is(.faint,img),.bArt[data-look=study] :is(.faint,img){visibility:hidden}
-.scan .studyproof{background-color:#f0ece8}
-#sake .rackmode{margin:14px 0 20px}
-#sake .rackmode button,.bArt .rackmode button{min-height:43px}
 @media(max-width:1000px){#reader .ep-body{gap:4%;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}#reader .ep-mentions{grid-template-columns:1fr}#reader .ep-mast{grid-template-columns:30% 1fr}#reader .ep-num{font-size:7.9vw}}
 @media(max-width:760px){
  #reader .ep-page{width:auto;margin-inline:var(--gutter)}
@@ -1253,8 +1225,6 @@ summary:hover h3{color:var(--blue)}
  #reader .ep-context{margin-top:35px}
  #reader .ep-words>div{gap:4px 20px}
  #reader .ep-words a{padding:6px 0 8px}
- #sake .rackmode{gap:4px}
- #sake .rackmode button{padding:8px clamp(5px,2.2vw,12px);font-size:13px}
  .bio{font-size:12px}
  .openinglink{gap:2px 18px}
  .openinglink a.ink{font-size:13px;gap:5px}
@@ -1262,7 +1232,6 @@ summary:hover h3{color:var(--blue)}
 @media(max-width:360px){
  #reader .ep-meta{font-size:10.5px;gap:6px;margin-left:72px}
  #reader .ep-num{font-size:20px}
- #sake .rackmode button{padding:8px 6px;font-size:12px}
  .openinglink a.ink{font-size:12px}
 }
 
@@ -1486,12 +1455,12 @@ body{color:var(--ink);background:white}
  #detail .essay{font-size:17px}
  .essay1 .proofwords:before{font-size:7.5vw}
 }
-/* 実物写真の壁と左右の比較 */
+/* ラベルの一覧と拡大 */
 #sake .chapter{display:grid;position:relative;margin-inline:calc(-1 * var(--gutter));padding:0;border:0;grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto 1fr;isolation:isolate}
 .wall{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;grid-area:1/1/6/2;position:relative;z-index:0}
 .wall a{display:block;aspect-ratio:1;filter:grayscale(1);transition:filter .25s,opacity .25s}
 .wall a:hover,.wall a:focus{filter:none}
-.wall .repro{height:100%}.wall span{display:none}
+.wall .repro{width:100%;height:100%}
 #sake .chapter .edno,#sake .chapter h2,#sake .chapter .intro,#sake .chapter .toPrint{position:relative;z-index:1;grid-column:1;justify-self:center;width:39.8%;text-align:center;background:white;max-width:none;align-self:end}
 #sake .chapter .edno{grid-row:2;justify-content:center;padding-top:2.3vw}
 #sake .chapter .edno span{font-size:13px;color:var(--ink)}
@@ -1501,18 +1470,17 @@ body{color:var(--ink);background:white}
 .toPrint{display:block;text-align:center;font:700 15px/1.5 var(--sans);text-decoration:underline;text-underline-offset:5px;margin:15px 0 24px}
 .toPrint:hover{color:#1135cf}
 #sake .catalog{gap:38px 1.7vw}
-#sake .attribution{font-size:11px}
 #sake .labelLink strong{font:700 clamp(16px,1.4vw,23px)/1.47 var(--sans);letter-spacing:-.04em}
 #sake .toolsRow button{border:0;border-bottom:1px solid;padding:.5em 0}
 #sake .toolsRow button:hover{background:var(--ink);color:#fff}
 #sake .poster{margin-bottom:12px;background:#eee}
-#sake .rackmode,#sake .searches{display:flex;gap:14px}
-#sake .rackmode button{border:0;border-bottom:1px solid;padding:3px 8px}
+#sake .searches{display:flex;gap:14px}
 #sake .caption{font-size:12px}
 #sake .number{color:#111}
 #labels{min-height:82vh}
-#paper{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 3vw;margin-top:24px}
-#paper.solo{display:block;max-width:920px;margin:22px auto}
+#paper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 3vw;margin-top:24px}
+@media(min-width:761px) and (max-width:1050px){#paper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#paper.solo{display:block;max-width:min(630px,max(430px,65dvh));margin:22px auto}
 .proofSteps,.proofFooter,.labFind{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .proofSteps{font:600 14px/1.5 var(--sans);padding:0 0 20px}
 .proofSteps a{padding:10px 0}
@@ -1522,8 +1490,7 @@ body{color:var(--ink);background:white}
 .proofRow{border-top:1px solid;padding:18px 0 0;align-self:start}
 .proofRow .mini{color:#444;margin:0 0 5px;font:500 13px/1.5 var(--sans)}
 .proofRow h3{font:700 clamp(20px,1.8vw,28px)/1.35 var(--sans);letter-spacing:-.04em;margin:0}
-.proofRow .matched{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:4px;position:relative;margin:16px 0 14px;cursor:zoom-in}
-.solo .proofRow .matched{cursor:pointer}
+.proofRow .matched{display:block;position:relative;margin:16px 0 14px;cursor:zoom-in}
 .proofRow .frame{position:relative;aspect-ratio:1;background:#eee}
 .repro{position:relative;display:block;aspect-ratio:1;background-repeat:no-repeat;background-color:#eee}
 .proofRow p{font:500 clamp(14px,1.1vw,17px)/1.85 var(--sans);margin:0;max-width:40em}
@@ -1541,8 +1508,7 @@ body{color:var(--ink);background:white}
  #sake .chapter .toPrint{padding:1vw 0 5vw;font-size:12px}
  #sake .catalog{gap:28px 3vw}
  #sake .toolsRow{gap:12px}
- #sake .rackmode,#sake .searches{gap:10px 3.2vw}
- #sake .rackmode button{padding-inline:4px}
+ #sake .searches{gap:10px 3.2vw}
  #paper{display:block}
  .proofRow{margin:0 0 32px}
  .proofRow .mini,.proofSteps{font-size:12px}
@@ -1606,10 +1572,8 @@ body{color:var(--ink);background:white}
 #sourceScore article{display:flex;gap:20px;font-size:14px;min-width:0;align-items:center}
 #sourceScore a{display:block;color:inherit;line-height:1.5;margin-block:.5em}
 #sourceScore .creditPicture{width:28%;flex-shrink:0}
-#sourceScore .attribution{color:#bdbdbb;font-size:11px}
 #sourceScore .listenLink{color:var(--lime)}
 #sourceScore .poster{margin:0}
-#sourceScore .repro span{display:none}
 .scoreHelp summary{cursor:pointer;list-style:disclosure-closed}
 .scoreHelp[open] summary{list-style:disclosure-open}
 .scoreHelp p{max-width:44em;margin-bottom:.85em;color:#eee;font:400 15px/1.9 var(--sans)}
@@ -1715,15 +1679,8 @@ body{color:var(--ink);background:white}
 #sake .wall a:focus-visible{z-index:2;position:relative;outline-offset:-4px}
 
 /* 絵とキャプションを分け、紙面を隅まで見せる */
-.scan .standby{position:absolute;inset:0}
-.scan.loaded .standby,.scan.unavailable img{display:none}
-.scan:not(.unavailable) .faint small{visibility:hidden}
-.bArt .rackmode{margin:14px auto 16px;gap:0;border-block:1px solid var(--ink)}
-.bArt .rackmode button{flex:1;padding:7px 0;border:0;font-size:13px}
-.bArt .rackmode>.attribution{align-self:center;padding-inline:6px}
-.bArt .rackmode button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -3px var(--ink);font-weight:700}
 .bArt .caption,.proofRow .marginal{font:500 clamp(16px,1.25vw,19px)/1.87 var(--min);letter-spacing:.015em;color:var(--ink);text-align:left}
-.bArt .caption{margin:0}
+.bArt .caption{margin:18px 0 0}.bArt .poster{cursor:zoom-in}
 .edition{margin:10px 0 0;color:#545454;font:500 13px/1.7 var(--sans)}
 .edition summary{cursor:pointer;padding-block:5px}
 .edition p,.proofRow .edition p{font:500 13px/1.8 var(--sans);padding-bottom:6px}
@@ -1731,25 +1688,16 @@ body{color:var(--ink);background:white}
 .bArt .toPrint{margin:0;font-size:13px;padding-block:9px}
 .bArt{align-self:start}
 .bCopy .micro{font-weight:600}
-#sake .rackmode{gap:0;margin:18px 0;border-bottom:1px solid var(--ink);flex-wrap:nowrap;width:fit-content}
-#sake .rackmode button{border:0;padding:5px 16px;background:transparent}
-#sake .rackmode button[aria-pressed=true]{font-weight:700;color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
 #sake .variant,.example .variant{font-weight:500;color:inherit}
 #sake .toolsRow{margin-top:2px}
-#sake .attribution{font-size:12px}
-.attribution .forPhoto,#sake[data-look=type] .attribution,#sake:not([data-look=auto]) .forDrawing{display:none}
-#sake:not([data-look=auto]) .forPhoto{display:inline}
 #labels .chap-label h2{letter-spacing:-.065em}
 #labels .chap-label .intro{max-width:30em}
 .labFind{flex-wrap:wrap;gap:12px}
 .inkwords{display:flex;gap:10px 24px;flex-wrap:wrap;flex-basis:100%}
 .inkwords button,.clearInk{color:var(--blue);font:500 14px/1.5 var(--sans);padding:7px 0;text-decoration:underline;text-underline-offset:5px}
 .inkwords button[aria-pressed=true]{font-weight:800;text-decoration-thickness:3px;color:var(--ink)}
-#paper .matched{gap:6px;margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
 #paper .frame{overflow:hidden}
-.leaf>span{display:block;color:#525252;font:500 12px/1.6 var(--sans);margin:5px 0;text-align:center;letter-spacing:.06em}
 #paper .marginal{max-width:38em}
-#paper.solo{max-width:900px}
 #paper.solo .matched{cursor:zoom-in;user-select:none;touch-action:pan-y;outline-offset:6px;margin-bottom:0}
 #paper.solo .matched:not([data-zoom="1"]){cursor:grab;touch-action:none}
 #paper.solo .matched:not([data-zoom="1"]):active{cursor:grabbing}
@@ -1768,10 +1716,7 @@ body{color:var(--ink);background:white}
 .toolsRow input{width:100%;font-size:16px;padding:7px;border:1px solid}
 #reader .myNote:focus{outline:none}
 @media(max-width:760px){
- #sake .rackmode{width:100%}
- #sake .rackmode button{flex:1;white-space:nowrap;padding:5px 2px;letter-spacing:-.025em;font-size:clamp(12px,3.3vw,15px)}
  .bArt{margin-bottom:28px}
- .bArt .rackmode{margin-top:8px}
  .bArt .printFoot{gap:0 10px;margin-top:7px}
  .bArt .attribution{font-size:11px}
  #labels .chap-label .intro{max-width:100%}
@@ -1782,13 +1727,12 @@ body{color:var(--ink);background:white}
  .inkwords{gap:6px 21px}
  .labFind{gap:8px}
  .bArt .caption,.proofRow .marginal{font-size:16px}
- #paper .leaf>span{margin-block:5px 0}
  #paper.solo .zoomBar{margin-top:12px}
 }
 @media(max-width:350px){.zoomBar button{min-width:39px}.zoomBar{padding:0;font-size:11px}.inkwords{gap:6px 17px}}
 
-#reader .ep-mentions .poster>.repro,.scan .standby>.repro,#sourceScore .poster>.repro{width:100%;height:100%;position:absolute;inset:0}
-.bArt[data-look=study] .standby,#compare .autoProof .standby,#sake[data-look=auto] .autoProof .standby{display:none}
+.poster>.repro,.frame>.repro{width:100%;height:100%;position:absolute;inset:0}
+#sourceScore .creditPicture>.repro{width:100%}
 
 /* 地理院タイルの写真と地図。どちらも同一範囲で表示 */
 .frontGeo>div,.geoField{position:relative;isolation:isolate;aspect-ratio:5/4;overflow:hidden;background:#edece8}
@@ -1874,3 +1818,4 @@ body{color:var(--ink);background:white}
 .rv-kin .rv-path span:last-child{color:var(--blue)}
 .rv-kin .rv-path .rv-to{color:#666;font-weight:400}
 
+@media(min-width:761px){#labels:has(#paper.solo) .trail{padding-block:10px;margin:0}#paper.solo{margin-top:8px;max-width:min(630px,max(430px,calc(100dvh - 350px)))}#paper.solo .proofSteps{padding-bottom:8px}#paper.solo .proofRow{padding-top:10px}}

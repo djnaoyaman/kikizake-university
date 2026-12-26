@@ -74,15 +74,23 @@ for attrs, i, body in episodes:
 materials = json.loads(pick(r"(?m)^const materials=(.+?);$", code) or "{}")
 bottles = re.findall(r'<article\b[^>]*\bid="(b\d+-\d+)"', page)
 check(len(bottles) >= 79 and len(bottles) == len(materials) and set(bottles) == set(materials),
-      "酒の項目と写真台帳のIDを照合する")
-check("pixels<360" in code and "描き起こし" in code and "実物写真" in code
-      and "参考版" in code and ".autoProof .studyproof" in css, "画像の表示条件と区別を確認")
-check("AI再現図" not in page + code and ".studyproof>span" not in css,
-      "画像に制作方法を示す帯を重ねない")
-check("生成AI" in page and "写真の出典" in page + code, "制作情報と出典を確認")
-check("r.compare" not in code and "r.observation" in code, "読者向けの文章と照合記録を分ける")
+      "酒の項目とラベル台帳のIDを照合する")
+# 参照写真と照合記録は台帳に残す。公開画面の画像には描き起こしだけを使う。
+ui = re.sub(r"(?m)^const materials=.+?;$", "", code)
+about = pick(r'<section\b[^>]*\bid="about"[^>]*>(.*?)</section>', page)
+check("生成AI" in about and "描き起こ" in about and "生成AI" not in page.replace(about, "") + ui,
+      "制作方法は「この大学について」にまとめる")
+check("参考版" in ui and ".src" in ui and ".variant" in ui, "参考版の説明と出典リンクを確認")
+check("printBlock(" in ui and ".repro" in css, "描き起こしの表示処理を確認")
+check(not re.search(r"sample\d*\.webp|data-source-key|\.img\b|printBlock\([^()]*,", ui + page),
+      "ラベルの元写真や写真用の表示処理を公開画面に残さない")
+check(not any(t in page + ui for t in ("写真のみ", "写真全体", "写真と描き起こし", "二枚を一緒に拡大",
+                                         "AI再現図", "描き起こしの元写真")),
+      "ラベルの比較用ボタン、制作方法の帯、旧版の説明が残っている")
+check("r.compare" not in ui and ".observation" in ui, "読者向けの文章と照合記録を分ける")
 observations = {v.get("observation", "").strip() for v in materials.values()}
 check("" not in observations and len(observations) == len(materials), "個々のラベルについて具体的に書く")
+check(not any("写真全体" in t for t in observations), "観察文を公開中の図柄に合わせる")
 check('class="mapprint"' not in page and page.count('class="geo"') == 6, "日本酒流域図の点数と形式を確認")
 for i in range(1, 7):
     area = pick(fr'<article id="w{i}"[^>]*>(.*?)</article>', page)
@@ -93,8 +101,7 @@ for i in range(1, 7):
         file = root / filename
         check(filename in area and file.is_file() and file.read_bytes()[8:12] == b"WEBP",
               f"流域図{i}の写真・地図を確認　{filename}")
-slots = set()
-low = 0
+slots, images = set(), set()
 for k, entry in materials.items():
     check(entry.get("src", "").startswith("https://") and entry.get("img")
           and entry.get("note") and type(entry.get("variant")) is bool, k + " 写真出典・版を確認")
@@ -106,32 +113,33 @@ for k, entry in materials.items():
         errors.append(k + " 寸法か切り出し範囲が不正")
         continue
     plate = entry.get("plate")
-    if px < 360:
-        low += 1
-        check(plate, k + " 低解像度のため再現図が必須")
-    if not plate:
-        continue
     if not (isinstance(plate, list) and len(plate) == 2 and all(type(x) is int for x in plate)):
-        errors.append(k + " 再現図の位置指定が不正")
+        errors.append(k + " 描き起こしの図版番号と位置が必要")
         continue
     num, slot = plate
-    check(num >= 0 and 0 <= slot < (6 if num else 4) and (num, slot) not in slots,
-          k + " 再現図の位置が重複または範囲外")
+    rows = 2 if num in (0, 13, 14) else 3
+    check(num >= 0 and 0 <= slot < 2 * rows and (num, slot) not in slots,
+          k + " 描き起こしの位置が重複または範囲外")
     slots.add((num, slot))
+    check(isinstance(entry.get("compare"), str) and entry["compare"].strip(),
+          k + " 実物との照合記録を確認")
     image = root / (f"plate{num}.webp" if num else "proof.webp")
-    check(image.is_file() and image.read_bytes()[8:12] == b"WEBP", k + " 再現図のファイルを確認")
-
-    check(entry.get("compare"), k + " 実物との照合記録を確認")
-    photo = root / f"sample{num}.webp"
-    check(photo.is_file() and photo.read_bytes()[8:12] == b"WEBP", k + " 比較用の実物写真を確認")
+    if image in images:
+        continue
+    images.add(image)
+    raw = image.read_bytes() if image.is_file() else b""
+    check(raw[:4] == b"RIFF" and raw[8:12] == b"WEBP"
+          and int.from_bytes(raw[4:8], "little") + 8 == len(raw),
+          image.name + " 描き起こしのファイルに欠落または破損がある")
+check(len(slots) == len(materials), "全銘柄に重複のない描き起こしを一枚ずつ割り当てる")
 
 score_ids = re.findall(r"\['(b\d+-\d+)',\[", pick(r"const scoreRows=\[(.*?)\n\]", code))
 check(len(set(score_ids)) == len(score_ids) == 10 and all(k in materials for k in score_ids),
       "味の譜面と銘柄の対応を確認")
-check('id="labels"' in page and 'id="taste"' in page, "ラベル比較と味の譜面のページを確認")
+check('id="labels"' in page and 'id="taste"' in page, "ラベルを読む、味の譜面のページを確認")
 
 print(f"{len(episodes)}回　知識{facts}項目　検索語延べ{terms}件　欄外{notes}本")
-print(f"酒{len(materials)}点　360px未満{low}点　再現図{len(slots)}点")
+print(f"酒{len(materials)}点　描き起こし{len(slots)}点　図版ファイル{len(images)}件")
 if errors:
     print("\n".join(errors), file=sys.stderr)
     raise SystemExit(1)

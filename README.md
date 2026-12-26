@@ -16,10 +16,11 @@
 GitHub Pages の main ブランチ直下に静的ファイルを配置します。ローカル確認はリポジトリ直下で `python3 -m http.server 8000` を実行してください。外部の解析タグは含めません。
 
 旧版の巻頭写真 [GreenApple.png](https://commons.wikimedia.org/wiki/File:GreenApple.png) © PiccoloNamek / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。Web向けに縮小・形式変換。同写真には同じライセンスが適用されます。
+
 ## 今回の特集
 
 - [味の譜面](https://djnaoyaman.github.io/kikizake-university/#taste)　香りからあと味まで、二本の言葉を並べる。図形は筆者による解釈で、音声や計測データに基づく波形ではありません。
-- [ラベルを読む](https://djnaoyaman.github.io/kikizake-university/#labels)　52点の写真と描き起こしを同時に拡大。写真の出典は各項目にあります。
+- [ラベルを読む](https://djnaoyaman.github.io/kikizake-university/#labels)　79点のラベルを一枚ずつ拡大できます。図書館から各回の挿図まで、同じ酒には同じ描き起こしを使っています。各銘柄に資料の出典を添え、制作方法は[この大学について](https://djnaoyaman.github.io/kikizake-university/#about)に記しました。
 
 ## 表紙と書体
 
