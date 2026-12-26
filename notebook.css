@@ -233,8 +233,6 @@ summary:hover h3{color:var(--blue)}
 .rv-entry h3{font-size:clamp(22px,2vw,34px);margin:16px 0;letter-spacing:-.02em}
 .rv-scheme{display:grid;align-content:center;gap:12px;background:#b4dfef;min-height:162px;padding:25px 3%;margin:12px 0 24px;position:relative;isolation:isolate;overflow:hidden}
 .rv-kin .rv-scheme{background:#e7e184}
-.rv-scheme:before{content:'';position:absolute;inset:0;background:repeating-radial-gradient(ellipse at 83% 115%,transparent 0% 2.9%,#387e8f26 3% 3.3%,transparent 3.4% 4.5%);z-index:-1}
-.rv-kin .rv-scheme:before{background:repeating-linear-gradient(67deg,transparent 0 16px,#b699382e 16px 17px)}
 .rv-path{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.9vw,16px);text-align:center;font-weight:700;font-size:clamp(14px,1.14vw,19px);line-height:1.5}
 .rv-path span{min-width:0;text-wrap:balance}
 .rv-to{flex:none}
@@ -964,38 +962,6 @@ summary:hover h3{color:var(--blue)}
 }
 @media(min-width:741px) and (max-width:820px){.storytext h2{font-size:5.05vw}}
 
-:is(#basins,#basinsPreview) .mapprint{margin:4px 0 22px;background:#f4f0e4;border:1px solid #aea58f;color:#24241f;line-height:1.35}
-:is(#basins,#basinsPreview) .mapprint svg{display:block;width:100%;height:auto;overflow:hidden}
-:is(#basins,#basinsPreview) .mapprint figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35em 1em;padding:9px 3%;border-top:1px solid #aea58f;font-size:clamp(11px,1vw,13px);letter-spacing:.01em}
-:is(#basins,#basinsPreview) .mapprint figcaption span:first-child{font-weight:600}
-:is(#basins,#basinsPreview) .mapprint figcaption span:last-child{font-weight:400;font-size:.9em;color:#655e50}
-:is(#basins,#basinsPreview) .mapprint svg text{font-family:var(--min,"Hiragino Mincho ProN","Yu Mincho",serif);font-weight:700;fill:#24241f;font-size:16px;paint-order:stroke;stroke:#f4f0e4;stroke-width:4;stroke-linejoin:round}
-:is(#basins,#basinsPreview) .mapprint svg .sm{font-size:14px;letter-spacing:.04em}
-:is(#basins,#basinsPreview) .mapprint svg .river{fill:#154a66}
-:is(#basins,#basinsPreview) .mapprint svg .note{fill:#a33424;letter-spacing:.02em}
-:is(#basins,#basinsPreview) .mapprint svg :is(.line,.fine,.ground,.light,.water,.glint,.flow,.sub,.lead,.spring,.pencil,.penmark){fill:none;stroke-linecap:round;stroke-linejoin:round}
-:is(#basins,#basinsPreview) .mapprint svg .line{stroke:#383635;stroke-width:1.2}
-:is(#basins,#basinsPreview) .mapprint svg .ground{stroke:#383635;stroke-width:1.7}
-:is(#basins,#basinsPreview) .mapprint svg .light{stroke:#97896c;stroke-width:.9}
-:is(#basins,#basinsPreview) .mapprint svg .fine{stroke:#585248;stroke-width:.95}
-:is(#basins,#basinsPreview) .mapprint svg .hair{stroke:#a49c83;stroke-width:.8}
-:is(#basins,#basinsPreview) .mapprint svg .water{stroke:#234f66}
-:is(#basins,#basinsPreview) .mapprint svg .glint{stroke:#b2d2dc}
-:is(#basins,#basinsPreview) .mapprint svg .flow{stroke:#184b66;stroke-width:1.65}
-:is(#basins,#basinsPreview) .mapprint svg .sub{stroke:#184b66;stroke-width:1.6;stroke-dasharray:5 5}
-:is(#basins,#basinsPreview) .mapprint svg .spring{stroke:#184b66;stroke-width:1.85}
-:is(#basins,#basinsPreview) .mapprint svg .lake{fill:#b3d4df;stroke:#164f6e;stroke-width:1.4}
-:is(#basins,#basinsPreview) .mapprint svg .pond{fill:#b3d4df;stroke:#164f6e;stroke-width:1.2}
-:is(#basins,#basinsPreview) .mapprint svg .aquifer{fill:#bfdbe0;stroke:#37697c;stroke-width:1;stroke-dasharray:4 3}
-:is(#basins,#basinsPreview) .mapprint svg .house{fill:#f4f0e4;stroke:#282921;stroke-width:1.4}
-:is(#basins,#basinsPreview) .mapprint svg .compass{fill:#273139;stroke:#273139;stroke-width:1}
-:is(#basins,#basinsPreview) .mapprint svg .dark{fill:#282921}
-:is(#basins,#basinsPreview) .mapprint svg .point{fill:#24241f;stroke:#f4f0e4;stroke-width:1.4}
-:is(#basins,#basinsPreview) .mapprint svg .lead{stroke:#ad392a;stroke-width:1.8}
-:is(#basins,#basinsPreview) .mapprint svg .pencil{stroke:#ad392a;stroke-width:1.4}
-:is(#basins,#basinsPreview) .mapprint svg .penmark{stroke:#ad392a;stroke-width:1.25}
-:is(#basins,#basinsPreview) .mapprint svg [id$="land"] path{stroke:#948267}
-:is(#basins,#basinsPreview) .mapprint svg [id$="land"]{opacity:.72}
 
 :root{--ink:#191b19;--blue:#193c63;--red:#b72b19;--rule:#bbb6a9;--grey:#615e55;--page:#f8f6ef;--roman:Georgia,"Times New Roman",var(--min)}
 #mast{background:var(--page)}
@@ -1122,8 +1088,6 @@ summary:hover h3{color:var(--blue)}
 .q1{background-position:100% 0}.q2{background-position:0 100%}.q3{background-position:100% 100%}
 .scan .studyproof{display:none;position:absolute;inset:0}
 .bArt[data-look=study] .studyproof{display:block}
-.diff{display:none}
-.bArt[data-look=study] .diff{display:block;margin-bottom:10px;color:var(--red);font-size:13px}
 .attribution{font:400 12px/1.4 var(--sans);color:var(--grey);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere;display:inline-block;padding:9px 0}
 .attribution:hover{color:var(--blue)}
 .rackmode{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}
@@ -1263,12 +1227,9 @@ summary:hover h3{color:var(--blue)}
 #reader .ep-body .ep-reading .ink{font-size:14px}
 #reader .ep-step .ep-arrow{opacity:1}
 #reader .ep-actions :is(.ep-pin,.ep-listen){min-height:42px}
-#sake[data-look=auto] .autoProof .studyproof,#reader .autoProof .studyproof,#compare .autoProof .studyproof{display:block}
-#sake[data-look=auto] .autoProof :is(.faint,img),#reader .autoProof :is(.faint,img),#compare .autoProof :is(.faint,img),.bArt[data-look=study] :is(.faint,img){visibility:hidden}
+#sake[data-look=auto] .autoProof .studyproof,#compare .autoProof .studyproof{display:block}
+#sake[data-look=auto] .autoProof :is(.faint,img),#compare .autoProof :is(.faint,img),.bArt[data-look=study] :is(.faint,img){visibility:hidden}
 .scan .studyproof{background-color:#f0ece8}
-.scan .studyproof>span,#reader .ep-mentions .studyproof>span{position:absolute;left:0;bottom:0;background:#182f45;color:#fff;font:600 11px/1.55 var(--sans);letter-spacing:.02em;padding:2px 7px}
-#reader .ep-mentions .studyproof>span{font-size:9px;padding:1px 4px}
-.bArt .diff{font-size:13px;line-height:1.8}
 #sake .rackmode{margin:14px 0 20px}
 #sake .rackmode button,.bArt .rackmode button{min-height:43px}
 @media(max-width:1000px){#reader .ep-body{gap:4%;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}#reader .ep-mentions{grid-template-columns:1fr}#reader .ep-mast{grid-template-columns:30% 1fr}#reader .ep-num{font-size:7.9vw}}
@@ -1565,8 +1526,6 @@ body{color:var(--ink);background:white}
 .solo .proofRow .matched{cursor:pointer}
 .proofRow .frame{position:relative;aspect-ratio:1;background:#eee}
 .repro{position:relative;display:block;aspect-ratio:1;background-repeat:no-repeat;background-color:#eee}
-.proofRow .repro span{position:absolute;bottom:0;left:0;padding:4px 7px;font:600 11px/1.3 var(--sans);color:#fff;background:#121212}
-.proofRow .frame+.frame .repro span{background:#1029bc}
 .proofRow p{font:500 clamp(14px,1.1vw,17px)/1.85 var(--sans);margin:0;max-width:40em}
 .proofRow .attribution,.proofFooter a{color:#151515;text-decoration:underline;font:500 12px/1.5 var(--sans);margin:0}
 .proofFooter{margin-top:16px;flex-wrap:wrap;gap:7px}
@@ -1587,7 +1546,6 @@ body{color:var(--ink);background:white}
  #paper{display:block}
  .proofRow{margin:0 0 32px}
  .proofRow .mini,.proofSteps{font-size:12px}
- .proofRow .repro span{font-size:10px}
  .proofRow .matched{margin-block:12px}
 }
 #labels .chap-label .edno span strong{font-weight:500}
@@ -1755,4 +1713,164 @@ body{color:var(--ink);background:white}
 #taste .scoreHelp>summary{list-style-type:none}
 #taste .twins .face .known a{line-height:1.7}
 #sake .wall a:focus-visible{z-index:2;position:relative;outline-offset:-4px}
+
+/* 絵とキャプションを分け、紙面を隅まで見せる */
+.scan .standby{position:absolute;inset:0}
+.scan.loaded .standby,.scan.unavailable img{display:none}
+.scan:not(.unavailable) .faint small{visibility:hidden}
+.bArt .rackmode{margin:14px auto 16px;gap:0;border-block:1px solid var(--ink)}
+.bArt .rackmode button{flex:1;padding:7px 0;border:0;font-size:13px}
+.bArt .rackmode>.attribution{align-self:center;padding-inline:6px}
+.bArt .rackmode button[aria-pressed=true]{background:none;color:var(--ink);box-shadow:inset 0 -3px var(--ink);font-weight:700}
+.bArt .caption,.proofRow .marginal{font:500 clamp(16px,1.25vw,19px)/1.87 var(--min);letter-spacing:.015em;color:var(--ink);text-align:left}
+.bArt .caption{margin:0}
+.edition{margin:10px 0 0;color:#545454;font:500 13px/1.7 var(--sans)}
+.edition summary{cursor:pointer;padding-block:5px}
+.edition p,.proofRow .edition p{font:500 13px/1.8 var(--sans);padding-bottom:6px}
+.printFoot{display:flex;flex-wrap:wrap;column-gap:16px;align-items:center;justify-content:space-between;margin:10px 0 0}
+.bArt .toPrint{margin:0;font-size:13px;padding-block:9px}
+.bArt{align-self:start}
+.bCopy .micro{font-weight:600}
+#sake .rackmode{gap:0;margin:18px 0;border-bottom:1px solid var(--ink);flex-wrap:nowrap;width:fit-content}
+#sake .rackmode button{border:0;padding:5px 16px;background:transparent}
+#sake .rackmode button[aria-pressed=true]{font-weight:700;color:var(--ink);box-shadow:inset 0 -3px var(--ink)}
+#sake .variant,.example .variant{font-weight:500;color:inherit}
+#sake .toolsRow{margin-top:2px}
+#sake .attribution{font-size:12px}
+.attribution .forPhoto,#sake[data-look=type] .attribution,#sake:not([data-look=auto]) .forDrawing{display:none}
+#sake:not([data-look=auto]) .forPhoto{display:inline}
+#labels .chap-label h2{letter-spacing:-.065em}
+#labels .chap-label .intro{max-width:30em}
+.labFind{flex-wrap:wrap;gap:12px}
+.inkwords{display:flex;gap:10px 24px;flex-wrap:wrap;flex-basis:100%}
+.inkwords button,.clearInk{color:var(--blue);font:500 14px/1.5 var(--sans);padding:7px 0;text-decoration:underline;text-underline-offset:5px}
+.inkwords button[aria-pressed=true]{font-weight:800;text-decoration-thickness:3px;color:var(--ink)}
+#paper .matched{gap:6px;margin-bottom:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#paper .frame{overflow:hidden}
+.leaf>span{display:block;color:#525252;font:500 12px/1.6 var(--sans);margin:5px 0;text-align:center;letter-spacing:.06em}
+#paper .marginal{max-width:38em}
+#paper.solo{max-width:900px}
+#paper.solo .matched{cursor:zoom-in;user-select:none;touch-action:pan-y;outline-offset:6px;margin-bottom:0}
+#paper.solo .matched:not([data-zoom="1"]){cursor:grab;touch-action:none}
+#paper.solo .matched:not([data-zoom="1"]):active{cursor:grabbing}
+#paper.solo .matched .repro{transform:scale(var(--zoom,1));transform-origin:var(--zx,50%) var(--zy,50%);pointer-events:none}
+.zoomBar,.zoomBar>div{display:flex;align-items:center;justify-content:space-between}
+.zoomBar{border-block:1px solid #cdcdcd;font:500 14px/1.5 var(--sans);margin:6px 0 20px;padding:0 0 0 4px}
+.zoomBar button{min-width:55px;min-height:44px;font-variant-numeric:tabular-nums}
+.zoomBar button[aria-pressed=true]{box-shadow:inset 0 -3px currentColor;font-weight:700}
+#labels :is(a,button,.matched):focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#paper .proofFooter .attribution{color:#595959}
+#paper .proofFooter a{padding-block:7px}
+#paper .proofFooter{margin-top:8px}
+.aboutText h3{margin:24px 0 10px}
+#about .editor h2{letter-spacing:-.045em}
+.toolsRow button[data-copy]{line-height:1.55}
+.toolsRow input{width:100%;font-size:16px;padding:7px;border:1px solid}
+#reader .myNote:focus{outline:none}
+@media(max-width:760px){
+ #sake .rackmode{width:100%}
+ #sake .rackmode button{flex:1;white-space:nowrap;padding:5px 2px;letter-spacing:-.025em;font-size:clamp(12px,3.3vw,15px)}
+ .bArt{margin-bottom:28px}
+ .bArt .rackmode{margin-top:8px}
+ .bArt .printFoot{gap:0 10px;margin-top:7px}
+ .bArt .attribution{font-size:11px}
+ #labels .chap-label .intro{max-width:100%}
+ #paper .proofFooter{gap:0 5px}
+ #paper .proofFooter a{font-size:12px}
+ .zoomBar{font-size:12px}
+ .zoomBar button{min-width:42px;font-size:13px}
+ .inkwords{gap:6px 21px}
+ .labFind{gap:8px}
+ .bArt .caption,.proofRow .marginal{font-size:16px}
+ #paper .leaf>span{margin-block:5px 0}
+ #paper.solo .zoomBar{margin-top:12px}
+}
+@media(max-width:350px){.zoomBar button{min-width:39px}.zoomBar{padding:0;font-size:11px}.inkwords{gap:6px 17px}}
+
+#reader .ep-mentions .poster>.repro,.scan .standby>.repro,#sourceScore .poster>.repro{width:100%;height:100%;position:absolute;inset:0}
+.bArt[data-look=study] .standby,#compare .autoProof .standby,#sake[data-look=auto] .autoProof .standby{display:none}
+
+/* 地理院タイルの写真と地図。どちらも同一範囲で表示 */
+.frontGeo>div,.geoField{position:relative;isolation:isolate;aspect-ratio:5/4;overflow:hidden;background:#edece8}
+.frontGeo>div{aspect-ratio:16/9;--crop:73%}
+.frontGeo img,.geoField img{display:block;object-fit:cover;width:100%;height:100%;inset:0;position:absolute}
+.frontGeo .topo,.geoField .topo{clip-path:inset(0 calc(100% - var(--crop)) 0 0);filter:contrast(1.16) saturate(1.13)}
+.frontGeo .topo{transition:clip-path .9s cubic-bezier(.24,.7,.26,1)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.mapintro>a:hover .frontGeo>div{--crop:40%}}
+.frontGeo figcaption,.survey{font:500 11px/1.65 var(--sans);color:#585957;margin-top:9px}
+.rv-water .rv-pairs{display:block}
+.rv-water .waterFeature{display:grid;grid-template-columns:57% minmax(0,1fr);column-gap:5%;align-content:start;margin:0 0 clamp(60px,7vw,110px);padding-top:26px}
+.rv-water .geo{grid-area:1/1/4/2;align-self:start}
+.rv-water .rv-over,.rv-water .waterFeature h3,.riverStory{grid-column:2}
+.rv-water .waterFeature h3{font:700 clamp(25px,2.3vw,44px)/1.42 var(--min);letter-spacing:-.04em;margin:22px 0 30px;text-wrap:pretty}
+.rv-water .rv-over{line-height:1.5}
+.rv-water .rv-over:before{color:var(--ink);font-size:18px}
+.riverStory{align-self:start}
+.riverStory p{font:500 clamp(15px,1.19vw,18px)/1.99 var(--sans);text-wrap:pretty}
+.riverStory p.rv-turn{margin:1em 0 1.5em}
+.flowLine{border-block:1px solid var(--ink);padding:12px 0 14px;margin:0 0 20px}
+.flowLine small{display:block;font:500 12px/1.5 var(--sans);margin-bottom:6px}
+.flowLine strong{font:700 clamp(15px,1.35vw,22px)/1.5 var(--sans);letter-spacing:-.035em}
+.flowLine i{font-style:normal;color:var(--blue);padding:0 .14em}
+.geo{margin:0;min-width:0;--glow:#e3ff60}
+.geoField{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.geoMark{position:absolute;inset:0;pointer-events:none}
+.pin,.placenames b{display:inline-grid;place-items:center;font:700 13px/1 var(--latin);width:22px;height:22px;border-radius:50%;color:#111;background:var(--glow)}
+.pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #0a0a0a;box-shadow:0 0 0 1px #fff6}
+.placenames b{margin-right:7px}
+.geoField input{position:absolute;display:block;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0;appearance:none;touch-action:pan-y;cursor:ew-resize}
+.geoField input::-webkit-slider-thumb{width:2px;height:100%;appearance:none}
+.geoField input::-moz-range-thumb{width:2px;height:100%;border:0}
+.geoField:focus-within{outline:2px solid var(--blue);outline-offset:3px}
+.geo .divider{position:absolute;top:0;left:var(--crop);width:2px;bottom:0;transform:translateX(-50%);background:white;box-shadow:0 0 2px #0005;pointer-events:none}
+.geo .divider i{display:grid;place-content:center;position:absolute;top:50%;left:1px;width:39px;height:39px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;color:black;box-shadow:0 2px 10px #0002}
+.geo .divider i:before,.geo .divider i:after{content:"";position:absolute;width:7px;height:7px;top:15px;border-top:2px solid;border-right:2px solid;transform:rotate(45deg);right:11px}
+.geo .divider i:after{transform:rotate(-135deg);left:11px}
+.geo.single .divider,.geo.noMark .pin{display:none}
+.geo figcaption,.placenames,.switchGeo,.survey,.wideHead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.placenames{gap:8px 1.6em;flex-wrap:wrap;justify-content:flex-start}
+.placenames span,.expandGeo{font:600 clamp(13px,1.07vw,17px)/1.5 var(--sans)}
+.geo figcaption{margin:3px 0 4px}
+.expandGeo{min-height:44px;white-space:nowrap}
+.switchGeo{gap:0;border-block:1px solid}
+.switchGeo button{flex:1;min-height:42px;font:500 14px/1.3 var(--sans)}
+.switchGeo button[aria-pressed=true]{background:#141413;color:white}
+.survey{margin-top:7px;font-size:12px;font-variant-numeric:tabular-nums}
+.survey a{text-decoration:underline}
+.zooming{overflow:hidden}
+#geoZoom{border:none;padding:0 3vw 18px;width:min(100vw,1260px);max-width:100vw;max-height:100dvh;overflow:auto;color:var(--ink)}
+#geoZoom::backdrop{background:#08090ae6}
+.wideHead{position:sticky;top:0;z-index:1;background:white;padding:8px 0;font-size:15px}
+.wideHead button{min-height:40px}
+.wideBody .geo{margin:auto;width:min(100%,max(700px,calc((100dvh - 215px) * 1.25)))}
+.wideBody{overscroll-behavior:contain}
+.wideFrame{overflow:auto;overscroll-behavior:contain}
+.wideBody .geoField{min-width:min(1280px,100%);touch-action:pinch-zoom}
+@media(max-width:959px){
+ .rv-water .waterFeature{display:block;max-width:760px;margin:0 auto 65px;padding-top:20px}
+ .rv-water .waterFeature h3{margin:16px 0 20px;font-size:clamp(21px,4.55vw,32px);letter-spacing:-.045em}
+ .rv-water .geo{margin-bottom:20px}
+ .rv-water .rv-over{font-size:14px}
+ .flowLine{border:0;padding:0;margin-bottom:14px}
+ .flowLine strong{font-size:clamp(15px,4.2vw,23px)}
+ .geo .divider i{width:34px;height:34px}
+ .geo .divider i:before,.geo .divider i:after{top:13px;right:9px;width:6px;height:6px}
+ .geo .divider i:after{left:9px}
+ .placenames{gap:8px 15px}
+ .pin,.placenames b{width:20px;height:20px;font-size:12px}
+ .geo figcaption{margin:1px 0 2px}
+ .geo .survey{font-size:11px}
+ .geo .switchGeo button{font-size:13px}
+ .riverStory p{font-size:16px;line-height:1.95}
+ #geoZoom .geoField{min-width:180%;touch-action:pan-x pan-y pinch-zoom}
+ #geoZoom .geoField input{pointer-events:none}
+ #geoZoom .wideFrame{max-height:62dvh}
+ #geoZoom .geo .divider i{pointer-events:auto;touch-action:none;cursor:ew-resize}
+ #geoZoom .geo .divider i::before,#geoZoom .geo .divider i::after{pointer-events:none}
+}
+@media(max-width:380px){.placenames{gap:6px}.placenames span,.expandGeo{font-size:12px}.geo .survey{font-size:10px}.rv-water .waterFeature h3{font-size:20px}.flowLine strong{font-size:14px}}
+.rv-kin .rv-scheme{background:none;padding:0;align-content:center;min-height:0;gap:0;border-top:1px solid;margin:8px 0 24px}
+.rv-kin .rv-path{font:600 clamp(14px,1.1vw,18px)/1.5 var(--sans);min-height:62px;border-bottom:1px solid var(--ink);justify-content:space-between;padding:10px 0}
+.rv-kin .rv-path span:last-child{color:var(--blue)}
+.rv-kin .rv-path .rv-to{color:#666;font-weight:400}
 

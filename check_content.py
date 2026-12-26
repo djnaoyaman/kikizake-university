@@ -75,8 +75,24 @@ materials = json.loads(pick(r"(?m)^const materials=(.+?);$", code) or "{}")
 bottles = re.findall(r'<article\b[^>]*\bid="(b\d+-\d+)"', page)
 check(len(bottles) >= 79 and len(bottles) == len(materials) and set(bottles) == set(materials),
       "酒の項目と写真台帳のIDを照合する")
-check("pixels<360" in code and "AI再現図" in code and "実物写真" in code
+check("pixels<360" in code and "描き起こし" in code and "実物写真" in code
       and "参考版" in code and ".autoProof .studyproof" in css, "画像の表示条件と区別を確認")
+check("AI再現図" not in page + code and ".studyproof>span" not in css,
+      "画像に制作方法を示す帯を重ねない")
+check("生成AI" in page and "写真の出典" in page + code, "制作情報と出典を確認")
+check("r.compare" not in code and "r.observation" in code, "読者向けの文章と照合記録を分ける")
+observations = {v.get("observation", "").strip() for v in materials.values()}
+check("" not in observations and len(observations) == len(materials), "個々のラベルについて具体的に書く")
+check('class="mapprint"' not in page and page.count('class="geo"') == 6, "日本酒流域図の点数と形式を確認")
+for i in range(1, 7):
+    area = pick(fr'<article id="w{i}"[^>]*>(.*?)</article>', page)
+    check("地理院地図で開く" in area and 'type="range"' in area and "図版出典" in area,
+          f"流域図{i}の地図リンク、操作部と出典を確認")
+    for kind in ("map", "photo"):
+        filename = f"river-{i}-{kind}.webp"
+        file = root / filename
+        check(filename in area and file.is_file() and file.read_bytes()[8:12] == b"WEBP",
+              f"流域図{i}の写真・地図を確認　{filename}")
 slots = set()
 low = 0
 for k, entry in materials.items():
