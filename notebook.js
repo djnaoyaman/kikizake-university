@@ -596,7 +596,7 @@ let current=1
 function turn(n){
  current=(n+3)%4+1;$('.press').dataset.issue=String(current)
  const active=document.activeElement
- all('.jacket').forEach((a,i)=>{a.hidden=i+1!==current;a.classList.toggle('turn',!a.hidden)})
+ all('.jackets .jacket').forEach((a,i)=>{a.hidden=i+1!==current;a.classList.toggle('turn',!a.hidden)})
  all('.spine').forEach((a,i)=>a.hidden=i+1===current)
  id('activeNo').textContent='0'+current
  if(active?.classList.contains('spine')&&active.hidden)id('nextCover').focus({preventScroll:true})
@@ -683,10 +683,12 @@ function begin(){
 function showExam(){exam.focus({preventScroll:true});exam.scrollIntoView({block:'start'})}
 function question(){
  const row=test[at],[q,choices,why,n]=row,field=subjects[Math.floor(bank.indexOf(row)/4)];
- exam.innerHTML='<div class="bar"><span class="mini">'+field+'　／　第'+(at+1)+'問　全'+test.length+'問</span><button class="exit">最初に戻る</button></div><h3>'+q+'</h3><div class="opts">'+shuffle(choices).map(v=>'<button>'+v+'</button>').join('')+'</div><div class="feedback"></div>';
+ exam.innerHTML='<div class="bar"><span class="mini">'+field+'　／　第'+(at+1)+'問　全'+test.length+'問</span><button class="exit">最初に戻る</button></div><div class="kyMeter" aria-hidden="true"><i style="--done:'+(at/test.length)+'"></i></div><h3>'+q+'</h3><div class="opts">'+shuffle(choices).map(v=>'<button>'+v+'</button>').join('')+'</div><div class="feedback"></div>';
  $('.exit',exam).onclick=()=>{begin();showExam()};
  all('.opts button',exam).forEach(b=>b.onclick=()=>{
   const ok=b.textContent===choices[0];
+  $('.kyMeter i',exam).style.setProperty('--done',String((at+1)/test.length))
+  if(ok)b.classList.add('kyCorrect')
   if(!ok){mistakes.push(row);b.classList.add('wrong')}
   all('.opts button',exam).forEach(n=>{n.disabled=true;if(n.textContent===choices[0])n.classList.add('right')});
   const fb=$('.feedback',exam);
@@ -714,7 +716,7 @@ function route(initial=false){
  if(['sake','mix','essays'].includes(o?.sec))sec=page
  id('sake').append(id('pick'))
  page.innerHTML=sec===page?detail(o):''
- if(sec===page){page.dataset.kind=o.sec;let dup=$('#reply',page);if(dup)dup.removeAttribute('id')}
+ if(sec===page){page.dataset.kind=o.sec;if(o.sec==='essays')showKikiSleeve(key,page);let dup=$('#reply',page);if(dup)dup.removeAttribute('id')}
  if(sec.id==='find'){scope=history.state?.category||'';id('seek').value=params.get('q')||'';search()}
  if(sec.id==='comparison'){drawCompare(params);comparisonNotes(params)}
  insertEditorial(o)
@@ -853,6 +855,69 @@ all('.rv-water .geo').forEach(geo=>mountGeo(geo))
 $('.backGeo',enlargement).onclick=()=>enlargement.close()
 enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody',enlargement).replaceChildren()}
 
+
+
+// 酒の余談。盤を出すと、ジャケットごとに違う短いライナーが読める。
+function kikiSleeveSetup(){
+ const notes={
+   e1:'封筒を一枚。宛先と差出人に、別々の「しわ」を書く。届いた返事は、ちょうどその裏返しになる。',
+   e2:'曲順に悩むと、よく二枚を床に並べる。一枚目を決めたつもりで、たいてい二枚目を先に決めている。',
+   e3:'急なカーブで、助手席から水の音がした。地図には載っていない川が、いま一つ、峠を越えた。'
+ }
+ const key='kiki.essay.records.v1'
+ const library=Object.keys(notes)
+ const owned=new Set()
+ try{for(const k of JSON.parse(localStorage.getItem(key)||'[]'))if(library.includes(k))owned.add(k)}catch{}
+ const badge=()=>owned.size===library.length?'全'+library.length+'枚、揃いました':'レコード棚　'+owned.size+' / '+library.length+'枚'
+ const entries=[...document.querySelectorAll('.essaydoor')]
+ for(const a of entries){
+  const art=a.querySelector('.essayPrint')
+  if(!art)continue
+  const stage=document.createElement('div')
+  stage.className='kyDeck'
+  art.replaceWith(stage)
+  stage.append(art)
+ }
+ function update(){
+  entries.forEach(a=>{
+   const k=KikiURL.hash(a).slice(1)
+   const line=a.querySelector('.folioLine')
+   if(!line||!owned.has(k)||line.querySelector('.kyMark'))return
+   const mark=document.createElement('small')
+   mark.className='kyMark'
+   mark.textContent='収集済'
+   line.append(mark)
+  })
+ }
+ update()
+ return function(k,page){
+  if(!Object.hasOwn(notes,k))return
+  const cover=page.querySelector('.essayOpening .essayPrint')
+  if(!cover)return
+  const deck=document.createElement('div')
+  deck.className='kyAlbum'
+  cover.replaceWith(deck)
+  deck.innerHTML='<button type="button" class="kyDeck" aria-label="レコードを取り出す" aria-expanded="false" aria-controls="kyLiner"></button><div class="kyHandles"><button type="button" class="kyPull" aria-expanded="false" aria-controls="kyLiner">盤を取り出す</button><span class="kyTally" role="status"></span></div><div id="kyLiner" hidden><b>ライナーノーツ</b><p></p></div>'
+  deck.firstChild.append(cover)
+  const tally=deck.querySelector('.kyTally'),liner=deck.querySelector('#kyLiner')
+  tally.textContent=badge()
+  liner.querySelector('p').textContent=notes[k]
+  const controls=deck.querySelectorAll('button')
+  for(const button of controls)button.onclick=()=>{
+    const open=deck.classList.toggle('kyOut')
+    liner.hidden=!open
+    for(const btn of controls)btn.setAttribute('aria-expanded',String(open))
+    controls[0].setAttribute('aria-label',open?'レコードを戻す':'レコードを取り出す')
+    controls[1].textContent=open?'盤を戻す':'盤を取り出す'
+    if(!open||owned.has(k))return
+    owned.add(k)
+    try{localStorage.setItem(key,JSON.stringify([...owned]))}catch{}
+    tally.textContent=badge()
+    update()
+  }
+ }
+}
+const showKikiSleeve=kikiSleeveSetup()
 
 KikiCast.mount()
 route(true)
