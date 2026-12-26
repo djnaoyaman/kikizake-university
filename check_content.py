@@ -105,6 +105,15 @@ for k, entry in materials.items():
     image = root / (f"plate{num}.webp" if num else "proof.webp")
     check(image.is_file() and image.read_bytes()[8:12] == b"WEBP", k + " 再現図のファイルを確認")
 
+    check(entry.get("compare"), k + " 実物との照合記録を確認")
+    photo = root / f"sample{num}.webp"
+    check(photo.is_file() and photo.read_bytes()[8:12] == b"WEBP", k + " 比較用の実物写真を確認")
+
+score_ids = re.findall(r"\['(b\d+-\d+)',\[", pick(r"const scoreRows=\[(.*?)\n\]", code))
+check(len(set(score_ids)) == len(score_ids) == 10 and all(k in materials for k in score_ids),
+      "味の譜面と銘柄の対応を確認")
+check('id="labels"' in page and 'id="taste"' in page, "ラベル比較と味の譜面のページを確認")
+
 print(f"{len(episodes)}回　知識{facts}項目　検索語延べ{terms}件　欄外{notes}本")
 print(f"酒{len(materials)}点　360px未満{low}点　再現図{len(slots)}点")
 if errors:

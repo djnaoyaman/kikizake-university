@@ -16,3 +16,12 @@
 GitHub Pages の main ブランチ直下に静的ファイルを配置します。ローカル確認はリポジトリ直下で `python3 -m http.server 8000` を実行してください。外部の解析タグは含めません。
 
 旧版の巻頭写真 [GreenApple.png](https://commons.wikimedia.org/wiki/File:GreenApple.png) © PiccoloNamek / [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)。Web向けに縮小・形式変換。同写真には同じライセンスが適用されます。
+## 今回の特集
+
+- [味の譜面](https://djnaoyaman.github.io/kikizake-university/#taste)　香りからあと味まで、二本の言葉を並べる。図形は筆者による解釈で、音声や計測データに基づく波形ではありません。
+- [ラベル比較](https://djnaoyaman.github.io/kikizake-university/#labels)　52点の実物写真とAI再現図。写真の出典は各項目にあります。
+
+## 表紙と書体
+
+- [国土地理院の地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html) から標準地図（std、ズーム14、x 14612〜14617、y 6228〜6231）と1974年〜1978年の空中写真（gazo1、ズーム16、x 58453〜58457、y 24913〜24918）を使用。タイルを接合、変換、トリミングし、背景の標準地図には着色を施しました。
+- 題字は [Dela Gothic One](https://github.com/syakuzen/DelaGothic) の文字を抜粋。ライセンスは [SIL Open Font License 1.1](kiki-OFL.txt)。
