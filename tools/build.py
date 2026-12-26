@@ -89,6 +89,12 @@ def page_contents(k):
    return ''.join(render(p) for p in source[k].xpath('.//h3|.//p'))
   return f'<p>{esc(r["description"])}</p><ul>'+''.join('<li>'+anchor(i)+'</li>' for i in index)+'</ul>'
  a=deepcopy(stories[k])
+ if sec=='sake':
+  intro=a.find('.//summary/p')
+  first=a.find('.//div[@class="record"]/p')
+  if intro is not None and first is not None and text(intro)==text(first):
+   intro.getparent().drop_tree()
+  for footer in a.xpath('.//footer[not(normalize-space(.)) and not(.//a)]'):footer.drop_tree()
  for el in a.xpath('.//button|.//input|.//h3[1][not(ancestor::section)]|.//script|.//svg|.//*[@data-lab]'):
   el.drop_tree()
  for el in a.xpath('.//details|.//summary'):el.tag='div'
@@ -99,7 +105,18 @@ def page_contents(k):
   u=el.get('href','')
   if u.startswith('#'):el.set('href',local(u))
  body=''.join(render(x) for x in a)
- if sec=='sake':body+='<p>'+esc(data[k]['observation'])+'</p>'
+ if sec=='sake':
+  # 画面版の printBlock と同じ版と位置。外部の資料写真は読み込まない。
+  item=data[k]
+  plate,i=item['plate']
+  rows=2 if plate in (0,13,14) else 3
+  file=f'plate{plate}.webp' if plate else 'proof.webp'
+  label=esc(r['name'])+'のラベル'+('（参考版）' if item['variant'] else '')
+  pos=f'{(i%2)*100}% {(i//2)*100//(rows-1)}%'
+  assert item['src'].startswith('https://')
+  art=f'<span class="repro" role="img" aria-label="{label}" style="width:min(100%,360px);margin-bottom:1em;background-image:url({file}?v=6);background-size:200% {rows*100}%;background-position:{pos}"></span>'
+  note='参考版　'+esc(item['note']) if item['variant'] else ''
+  body=art+f'<p>{esc(item["observation"])}</p>'+body+f'<p>{note} <a rel="noopener noreferrer" href="{esc(item["src"])}">ラベルの参考資料</a></p>'
  if sec=='notes':
   episode=cast[int(k[1:])]
   body+='<p>配信原題　'+esc(episode['orig'])+'　'+episode['mmss']+'</p>'
@@ -175,9 +192,11 @@ for k,r in routes.items():
  if k in stories:
   node=H.fromstring('<div>'+body+'</div>')
   for e in node.xpath('.//nav|.//footer'):e.drop_tree()
-  for e in node.xpath('.//p|.//h2|.//dt|.//dd|.//li|.//div|.//a'):e.tail='\n'+(e.tail or '')
+  for e in node.xpath('.//p|.//h2|.//dt|.//dd|.//li|.//div|.//a|.//b|.//time'):e.tail='\n'+(e.tail or '')
+  for e in node.xpath('.//span[starts-with(text(),"第") and contains(text(),"回")]'):e.tail='　'+(e.tail or '')
   full.append('\n'.join(s.strip() for s in node.text_content().splitlines() if s.strip()))
   full.extend(f'- [{text(a)}]({a.get("href")})' for a in stories[k].xpath('.//a[starts-with(@href,"https://")]') if text(a))
+  if r['section']=='sake':full.append(f'- [ラベルの参考資料]({data[k]["src"]})')
  else:full.append(r['description'])
 emit('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(urls)+'\n</urlset>\n')
 emit('robots.txt','User-agent: *\nAllow: /kikizake-university/\nSitemap: '+BASE+'sitemap.xml\n')
