@@ -204,3 +204,18 @@
 #reader .ep-meta{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start}
 #page #reader .keepNote,#page #reader .castBy{justify-content:space-between}
 #page #reader .keepNote>span{display:inline;color:var(--whisper);font-weight:400}
+
+/* 章の件数・放送番号。等幅数字の字間は詰めない。 */
+@font-face{font-family:"Kiki Numerals";src:url("fonts/BarlowSemiCondensed-Medium.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap;unicode-range:U+0030-0039}
+.indexTitle .edno strong,.chap-label .edno span strong,#reader .ep-num,.castEntry>b,#notes .entryLink em,.mixFeature .mixpic em,.sets .mixpic em{
+ font-family:"Kiki Numerals",var(--latin);
+ font-weight:500;font-variant-numeric:lining-nums tabular-nums;
+ font-kerning:none;letter-spacing:.018em;line-height:1;white-space:nowrap
+}
+#reader .ep-num{margin-inline:0}
+.indexTitle .edno span{gap:clamp(6px,.85vw,14px)}
+@media(max-width:760px){
+ .indexTitle .edno strong,.chap-label .edno span strong{font-size:clamp(32px,11vw,70px)}
+ .indexTitle h2,.chap-label h2{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:380px){.castEntry>b{font-size:27px}}
