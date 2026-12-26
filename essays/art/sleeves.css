@@ -20,8 +20,12 @@
 [data-sleeve=b] .jacket img{z-index:1;clip-path:circle(19% at 67% 66%);filter:grayscale(1);mix-blend-mode:luminosity}
 [data-sleeve=b] .j1 img{clip-path:circle(22% at 36% 49%)}
 [data-sleeve=b] .j2 img{clip-path:circle(22% at 65% 71%)}
-[data-sleeve=c] .sleeveType{background:none}
-[data-sleeve=c] .sleeveType em{position:absolute;display:block;writing-mode:vertical-rl;top:0;bottom:0;left:5%;width:17%;background:var(--tone);color:var(--deep);font:900 8.7cqw/1.95 var(--min);padding-top:6%;letter-spacing:.06em;box-shadow:1px 0 3px #0004}
-[data-sleeve=c] .sleeveType strong{left:26%;top:auto;bottom:5%;font-size:5cqw;text-shadow:0 1px 4px #000}
-[data-sleeve=c] .sleeveType small{left:auto;right:4%;background:#fff9e8;color:#111;padding:1.6cqw}
+[data-sleeve=c] .sleeveType{background:linear-gradient(0deg,#0007,transparent 25%);color:#faf6e9}
+[data-sleeve=c] .sleeveType em{position:absolute;display:block;writing-mode:vertical-rl;inset:0 auto 0 0;width:11%;background:#f6f2e6;color:#142137;font:400 5.5cqw/2 var(--min);padding-top:17cqw;letter-spacing:.16em;white-space:nowrap}
+[data-sleeve=c] .sleeveType em:before{content:"";position:absolute;top:4cqw;left:2.25cqw;width:6.5cqw;height:6.5cqw;background:url("../../mon-i.svg") center/contain no-repeat}
+[data-sleeve=c] .sleeveType strong{left:15%;top:auto;bottom:4%;font-size:5.4cqw;line-height:.91;letter-spacing:-.048em}
+[data-sleeve=c] .sleeveType small{display:none}
+.sleeveType .serial{display:none}
+[data-sleeve=c] .sleeveType .serial{display:block;position:absolute;bottom:4cqw;left:0;width:11%;writing-mode:vertical-rl;font:600 2.65cqw/11cqw Arial,sans-serif;letter-spacing:.12em;color:#142137}
+[data-sleeve=c] .serial:before{content:"";display:inline-block;height:6cqw;width:1px;margin-bottom:2.5cqw;vertical-align:middle;background:#aa3925}
 @media(max-width:760px){[data-sleeve] .essaydoors{grid-template-columns:1fr;gap:36px;max-width:420px;margin:auto}.sleeveNav{position:sticky;top:var(--bar);z-index:4;background:white;padding:8px 0;justify-content:center}.sleeveNav button{padding:9px 12px}[data-sleeve] .essaydoors h3{font-size:23px}}
