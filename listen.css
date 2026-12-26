@@ -219,3 +219,5 @@
  .indexTitle h2,.chap-label h2{min-width:0;overflow-wrap:anywhere}
 }
 @media(max-width:380px){.castEntry>b{font-size:27px}}
+
+@media(max-width:389px){#notes .chapter.indexTitle h2{font-size:6.35vw;letter-spacing:-.04em}}
