@@ -44,10 +44,6 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
 
 
     const footer = inside.querySelector('footer');
-    const audio = footer.querySelector('a').cloneNode(true);
-    audio.classList.add('ep-listen');
-    audio.setAttribute('aria-label', `第${number}回をPodyで聴く（別タブで開く）`);
-    audio.innerHTML = '<span class="ep-play" aria-hidden="true"></span><span>Podyで聴く</span><span class="ep-external-mark" aria-hidden="true">↗</span>';
     const pin = footer.querySelector('button').cloneNode(true);
     pin.type = 'button';
     pin.classList.add('ep-pin');
@@ -102,7 +98,7 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
 
     return `<div class="ep-page" data-episode-cat="${escapeText(el.dataset.cat)}">
       <nav class="ep-toolbar" aria-label="各回の学びを移動">
-        <a class="ep-back" href="#notes">${arrow}<span>各回の学び</span></a>
+        <a class="ep-back" href="${KikiCast.listLink()}">${arrow}<span>全話と各回の学び</span></a>
         <div class="ep-steps">${before.top}${after.top}</div>
       </nav>
       <article class="ep-article" aria-labelledby="episode-title">
@@ -114,12 +110,12 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
           </div>
           <div class="ep-head">
             <div class="ep-meta"><span class="ep-category">${escapeText(category)}</span>${date.outerHTML}</div>
-            <h1 id="episode-title" class="ep-title" tabindex="-1">${title.innerHTML}</h1>
-            <div class="ep-actions">${audio.outerHTML}${pin.outerHTML}</div>
+            ${KikiCast.reader(number, pin.outerHTML)}
           </div>
         </header>
         <div class="ep-body">
           <div class="ep-reading">
+            <div class="studyTitle"><span>大学のノート</span><h2>${title.innerHTML}</h2></div>
             <section class="synopsis"><h2>概要</h2>${lead.outerHTML}</section>
             ${plan.outerHTML}
             ${primary.length ? `<div class="ep-tasting">${primary.join('')}</div>` : ''}
@@ -345,6 +341,7 @@ function renderScore(){
   Array.from(choice.options).forEach((op,j)=>op.disabled=j===pair[1-i])
  })
  id('sourceScore').innerHTML=sources.join('')
+ if(showNames)KikiCast.score()
  scorePaint()
 }
 function scoreChange(next){
@@ -452,7 +449,7 @@ function drawSheets(params){
   if(!list.length)$('.clearInk',panel).onclick=()=>{q.value='';q.oninput();q.focus()}
   all('[data-ink]').forEach(b=>b.setAttribute('aria-pressed',String(q.value===b.dataset.ink)))
  }
- q.oninput=()=>{filter();history.replaceState(null,'','#labels'+(q.value?'?q='+encodeURIComponent(q.value):''))}
+ q.oninput=()=>{filter();history.replaceState({fromPod:history.state?.fromPod},'','#labels'+(q.value?'?q='+encodeURIComponent(q.value):''))}
  all('[data-ink]').forEach(b=>b.onclick=()=>{q.value=q.value===b.dataset.ink?'':b.dataset.ink;q.oninput()})
  filter()
 }
@@ -536,7 +533,7 @@ for(const el of lists){
  if(sec.id==='notes')numbers=[Number(el.dataset.i)]
  const sub=sec.id==='notes'?'第'+el.dataset.i+'回':line
  let content=(el.dataset.find||Array.from(el.querySelectorAll('h3,summary p,.learn p,dt,dd,.ep-words a,.myNote p,.mentions a,.mentions span,.tags a[href^="#f"],.tags a[href^="#t"],.tags a[href^="#k"]')).map(t=>t.textContent).join(' ')||el.textContent)+' '+(el.dataset.extra||'')+' '+(materials[key]?.note||'')+' '+(materials[key]?.observation||'')+' '+(materials[key]?.motif||'')
- if(sec.id==='notes')content+=' '+plain(el,'.row')
+ if(sec.id==='notes')content+=' '+plain(el,'.row')+' '+(window.KIKI_EPISODES[Number(el.dataset.i)]?.orig||'')
  shelf.set(key,{key,el,title,sec:sec.id,label,numbers,sub,priority:norm(title+' '+sub),search:norm(title+' '+content)})
 }
 const fits=(o,terms)=>terms.every(w=>/^#?\d+$/.test(w)?o.numbers.includes(Number(w.replace('#',''))):w==='しわ'?/しわ|紫波|志和/.test(o.search):o.search.includes(w))
@@ -564,8 +561,6 @@ for(const [k,o] of shelf){
  const el=o.el
  if(o.sec==='notes'){
  if($('.myNote',el))el.classList.add('opinion')
- const info=$('summary .row',el),cat=info.childNodes[1]?.textContent||''
- el.insertAdjacentHTML('afterbegin','<a class="entryLink" href="#'+k+'"><em>'+pad(el.dataset.i)+'</em><div class="textblock"><div class="micro">'+cat+'</div><strong>'+o.title+'</strong></div><time>'+plain(el,'time')+'</time>'+up+'</a>')
  }else if(o.sec==='sake'){
  el.insertAdjacentHTML('afterbegin',rack(k)+'<div class="toolsRow">'+cmpBtn(k)+pinBtn(k)+'</div>')
  }else if(el.matches('.item')){
@@ -577,7 +572,7 @@ for(const [k,o] of shelf){
  $('.inside',el).insertAdjacentHTML('beforeend','<div class="toolsRow"><button data-copy="'+k+'">この項目のURLをコピー</button>'+pinBtn(k)+'</div>')
  }
 }
-for(const tab of all('.chapterview').filter(x=>$('.filters',x))){
+for(const tab of all('.chapterview').filter(x=>x.id!=='notes'&&$('.filters',x))){
  const q=$('input',tab),cat=$('select',tab),a=all('.item',tab),list=$('.catalog',tab)
  let desc=false,marginOnly=false
  const redraw=()=>{
@@ -587,8 +582,7 @@ for(const tab of all('.chapterview').filter(x=>$('.filters',x))){
  }
  $('.number',tab).textContent=nn?nn+'件 ／ 全'+a.length+'件':'該当なし。言葉を変えるか、絞り込みをリセットしてください。'
  }
- if(tab.id==='notes')id('asidesOnly').onclick=()=>{marginOnly=!marginOnly;id('asidesOnly').setAttribute('aria-pressed',marginOnly);redraw()}
- const reset=()=>{q.value='';cat.value='';marginOnly=false;if(tab.id==='notes')id('asidesOnly').setAttribute('aria-pressed','false');redraw()}
+ const reset=()=>{q.value='';cat.value='';marginOnly=false;redraw()}
  filters[tab.id]=reset;q.oninput=redraw;cat.onchange=redraw;$('.reset',tab).onclick=()=>{reset();q.focus()}
  const sort=$('.order',tab)
  if(sort)sort.onclick=()=>{desc=!desc;sort.textContent=desc?'古い順へ':'新しい順へ';[...a].sort((x,y)=>(desc?-1:1)*(Number(x.dataset.i)-Number(y.dataset.i))).forEach(el=>list.append(el))}
@@ -623,7 +617,7 @@ function search(){
  id('resultCount').textContent=!parts.length?'気になる一語を選ぶか、思い出した言葉を入れてください。':res.length?res.length+'件の記録':'「'+q.trim()+'」は見つかりませんでした。銘柄の一部や、食べ物の名前でも探せます。'
  id('result').innerHTML=res.map(o=>resultRow(o)).join('')
 }
-id('seek').oninput=()=>{scope='';search();history.replaceState(null,'','#find?q='+encodeURIComponent(id('seek').value))}
+id('seek').oninput=()=>{scope='';search();history.replaceState({fromPod:history.state?.fromPod},'','#find?q='+encodeURIComponent(id('seek').value))}
 id('resetQ').onclick=()=>{id('seek').value='';id('seek').oninput();id('seek').focus()}
 all('.termJump').forEach(a=>{let t=tokens(a.textContent);a.insertAdjacentHTML('beforeend','<sup>'+[...shelf.values()].filter(o=>fits(o,t)).length+'</sup>')})
 function renderPick(){
@@ -736,10 +730,12 @@ function route(initial=false){
  all('#mast a').forEach(a=>{if(a.hash==='#'+(o?.sec||sec.id))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})
  document.title=(sec.id==='top'?'日本酒豆知識『ききざけラジオ』大学｜非公式副読本':(o?.title||(sec.id==='labels'&&id('paper').classList.contains('solo')?plain(id('paper'),'h3'):sec.dataset.label))+' ｜ ききざけ大学')
  pins();renderPick()
+ KikiCast.route(sec.id,key,params,prior,initial)
  if(!initial)id('page').focus({preventScroll:true})
  const backToList=!o&&shelf.get(prior)?.sec===sec.id
  if(o&&o.sec===sec.id&&history.state?.position==null){o.el.scrollIntoView({block:'start'})}
  else window.scrollTo(0,history.state?.position??(backToList?memory.get(sec.id)||0:0))
+ if(sec===reader&&params.get('at')==='sake'&&history.state?.position==null) $('.ep-tasting',reader)?.scrollIntoView({block:'start'})
  if(sec===reader&&params.get('at')==='note'&&history.state?.position==null){
   const note=$('.myNote',reader)
   if(note){note.tabIndex=-1;note.focus({preventScroll:true});note.scrollIntoView({block:'start'})}
@@ -775,7 +771,7 @@ document.addEventListener('click',e=>{
   if(!shelf.has(k))return
   if(fav.has(k))fav.delete(k);else fav.add(k)
   try{localStorage.setItem(storeKey,JSON.stringify([...fav]));persist=true}catch{persist=false}
-  pins();return
+  pins();KikiCast.updateButtons();return
  }
  if(t.matches('[data-compare]')){
   const key=t.dataset.compare
@@ -785,7 +781,7 @@ document.addEventListener('click',e=>{
  }
  if(!t.matches('a[href^="#"]')||e.metaKey||e.ctrlKey)return
  clickedAt=window.scrollY
- history.replaceState({position:clickedAt,category:activeSec==='find'?scope:''},'')
+ history.replaceState({...history.state,position:clickedAt,category:activeSec==='find'?scope:''},'')
  if(t.matches('.openMenu')&&activeSec==='contents'){
   e.preventDefault()
   if(menuFrom)location.hash=menuFrom;else location.hash='top'
@@ -797,7 +793,7 @@ document.addEventListener('click',e=>{
 let menuFrom=''
 document.addEventListener('keydown',e=>{
  if(['INPUT','BUTTON','SELECT','TEXTAREA'].includes(document.activeElement.tagName)&&e.key!=='Escape')return
- if(activeSec==='top'&&scrollY<150&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowRight'?1:-1))}
+ if(activeSec==='top'&&$('.press').getBoundingClientRect().top<innerHeight*.67&&$('.press').getBoundingClientRect().bottom>0&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();turn(current+(e.key==='ArrowRight'?1:-1))}
  if(e.key==='Escape'&&['contents','find'].includes(activeSec))location.hash=(activeSec==='contents'?menuFrom:'')||'top'
 })
 function setCut(box,value){
@@ -849,4 +845,5 @@ $('.backGeo',enlargement).onclick=()=>enlargement.close()
 enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody',enlargement).replaceChildren()}
 
 
+KikiCast.mount()
 route(true)

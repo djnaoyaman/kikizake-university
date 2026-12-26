@@ -1,4 +1,4 @@
-# ききざけ大学
+# 日本酒豆知識『ききざけラジオ』大学
 
 『ききざけラジオ』の非公式副読本。番組の編集は番組制作者が担い、スポンサーは関与しません。
 
@@ -7,9 +7,15 @@
 
 放送回と番組での紹介酒を軸に、辞典、名鑑、流域と系譜、食卓、検定、選集、随筆を編集しています。本文は番組や出典へのリンクと一緒にお読みください。
 
+## ポッドキャストを聴く
+
+- [全話と各回の学び](https://djnaoyaman.github.io/kikizake-university/#notes) は原題、回番号、大学の見出し、蔵名、銘柄などから検索できます。[15分以内](https://djnaoyaman.github.io/kikizake-university/#notes?f=short) と [お酒の登場回](https://djnaoyaman.github.io/kikizake-university/#notes?f=drink) は併用できます。
+- 各回の原題と長さは[配信RSS](https://anchor.fm/s/fefd76dc/podcast/rss)、登場章はPodyの記事に基づきます。章の時刻は再生位置を合わせる目安です。Apple Podcasts、Spotify、Podyで該当回を開けます。Spotifyの埋め込みは「プレーヤー」を押すと読み込まれ、環境により試聴になる場合があります。
+- [あとで聴く・記事のしおり](https://djnaoyaman.github.io/kikizake-university/#saved) はブラウザに保存します。配信先やプレーヤーを開いた回数、ラベルからの戻り、同じページを開いている間に複数の回を選んだ割合も端末内の記録です。再生履歴や完聴率は取得しません。
+
 ## 制作と検査
 
-原稿、画面、ラベルを更新する前に [制作・再制作ルール](AGENTS.md) を読んでください。`python3 check_content.py` と `node --check notebook.js` を実行し、番組の公開記事および実物写真と照合します。
+原稿、画面、ラベルを更新する前に [制作・再制作ルール](AGENTS.md) を読んでください。`python3 check_content.py` 、`python3 sync_episodes.py --check` と各JSの `node --check` を実行し、番組の公開記事および実物写真と照合します。
 
 ## 公開方法
 
@@ -24,8 +30,10 @@ GitHub Pages の main ブランチ直下に静的ファイルを配置します�
 
 ## 表紙と書体
 
+- A「三つ稲の正紋」が正式ロゴ、F「稲穂と電波」が幅800px以下のヘッダー、I「盃の丸印」がフッターの校印です。校印の中心の紋をブラウザのアイコンに使います。ロゴの文字は Zen Old Mincho と Kaisei Tokumin をもとに輪郭化しました。
+
 - [国土地理院の地理院タイル一覧](https://maps.gsi.go.jp/development/ichiran.html) から標準地図（std、ズーム14、x 14612〜14617、y 6228〜6231）と1974年〜1978年の空中写真（gazo1、ズーム16、x 58453〜58457、y 24913〜24918）を使用。タイルを接合、変換、トリミングし、背景の標準地図には着色を施しました。
-- 題字は [Dela Gothic One](https://github.com/syakuzen/DelaGothic) の文字を抜粋。ライセンスは [SIL Open Font License 1.1](kiki-OFL.txt)。
+- 旧題字などに用いる書体は [Dela Gothic One](https://github.com/syakuzen/DelaGothic) の文字を抜粋。ライセンスは [SIL Open Font License 1.1](kiki-OFL.txt)。
 
 ## 日本酒流域図
 
