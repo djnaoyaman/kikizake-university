@@ -938,6 +938,147 @@ function kikiPrintRoom(shelfView,filter){
  return opener
 }
 
+
+// レコード棚はタッチ、トラックパッドともブラウザ標準の横スクロールを使う。
+function recordBrowser(track,where){
+ const home=where==='home'
+ const links=[...track.querySelectorAll('.essaydoor')]
+ if(!links.length)return ()=>{}
+ const rail=document.createElement('div')
+ rail.className='kyRail'
+ track.before(rail)
+ rail.append(track)
+ rail.setAttribute('role','region')
+ rail.setAttribute('aria-roledescription','カルーセル')
+ rail.setAttribute('aria-label',home?'酒の余談　巻頭のおすすめから':'酒の余談　ジャケット一覧')
+ track.id='kySlides-'+where
+ track.tabIndex=0
+ track.setAttribute('aria-label','左右の矢印キーでジャケットを送る')
+ const nav=document.createElement('div')
+ nav.className='kyTransport'
+ const arrow='<svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h23m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.45"/></svg>'
+ nav.innerHTML='<button type="button" aria-label="前のジャケット">'+arrow+'</button><div class="kyProgress" aria-hidden="true"><i></i></div><span role="status" aria-atomic="true"></span><button type="button" aria-label="次のジャケット">'+arrow+'</button>'
+ rail.prepend(nav)
+ const [back,forward]=nav.querySelectorAll('button')
+ const counter=nav.querySelector('span'),line=nav.querySelector('i')
+ for(const b of [back,forward])b.setAttribute('aria-controls',track.id)
+ for(const a of links){
+  a.draggable=false
+  const img=a.querySelector('img')
+  img.draggable=false
+  img.sizes='(max-width:760px) 91vw, (max-width:1490px) 29vw, 430px'
+ }
+ let visible=[],index=0,cols=1,step=1,limit=0,frame=0,drag=null,blockClick=false
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
+ const clamp=n=>Math.max(0,Math.min(limit,n))
+ const serial=n=>String(n).padStart(2,'0')
+ function paint(){
+  if(!track.clientWidth||!visible.length)return
+  index=clamp(Math.round(track.scrollLeft/step))
+  const last=Math.min(visible.length,index+cols)
+  const label=serial(index+1)+(last===index+1?'':' – '+serial(last))+' / '+serial(visible.length)
+  if(counter.textContent!==label)counter.textContent=label
+  line.style.width=(last-index)*100/visible.length+'%'
+  line.style.transform='translateX('+(100*index/(last-index))+'%)'
+  back.disabled=index===0
+  forward.disabled=index===limit
+ }
+ function refresh(reset=false){
+  visible=links.filter(a=>!a.hidden)
+  if(reset)index=0
+  if(goal!==null)stop()
+  if(!visible.length||!track.clientWidth)return
+  const gap=parseFloat(getComputedStyle(track).columnGap)||0
+  step=visible[0].getBoundingClientRect().width+gap
+  cols=Math.max(1,Math.round((track.clientWidth+gap)/step))
+  limit=Math.max(0,visible.length-cols)
+  nav.hidden=limit===0
+  index=clamp(index)
+  if(!drag)track.scrollLeft=index*step
+  paint()
+ }
+ let move=0,goal=null
+ function stop(){
+  cancelAnimationFrame(move)
+  goal=null
+  track.classList.remove('kyMoving')
+ }
+ function go(to){
+  cancelAnimationFrame(move)
+  goal=clamp(to)
+  const from=track.scrollLeft,dx=goal*step-from,start=performance.now()
+  const duration=motion.matches?0:Math.min(400,250+Math.abs(dx)*.15)
+  track.classList.add('kyMoving')
+  function slide(now){
+   const progress=duration?Math.min(1,Math.max(0,(now-start)/duration)):1
+   track.scrollLeft=from+dx*(1-(1-progress)**3)
+   if(progress<1)move=requestAnimationFrame(slide)
+   else{stop();paint()}
+  }
+  slide(start)
+ }
+ track.addEventListener('wheel',()=>{if(goal!==null)stop()},{passive:true})
+ back.onclick=()=>go((goal??index)-1)
+ forward.onclick=()=>go((goal??index)+1)
+ rail.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return
+  const target={ArrowLeft:(goal??index)-1,ArrowRight:(goal??index)+1,Home:0,End:limit}[e.key]
+  if(target===undefined)return
+  e.stopPropagation()
+  e.preventDefault()
+  if(e.target.closest('a')){
+   const at=visible.indexOf(e.target.closest('a'))
+   const next=e.key==='End'?visible.length-1:e.key==='Home'?0:at+(e.key==='ArrowRight'?1:-1)
+   if(!visible[next])return
+   visible[next].focus({preventScroll:true})
+   if(next<index||next>=index+cols)go(next<index?next:next-cols+1)
+  }else go(target)
+ })
+ track.addEventListener('scroll',()=>{
+  if(!frame)frame=requestAnimationFrame(()=>{frame=0;paint()})
+ },{passive:true})
+ // マウスでつかんで動かしたときだけ、直後のリンク移動を抑える。
+ track.addEventListener('pointerdown',e=>{
+  if(goal!==null)stop()
+  blockClick=false
+  if(e.pointerType!=='mouse'||e.button!==0||!limit||e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,origin:track.scrollLeft,from:index,active:false}
+ })
+ track.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  if(!(e.buttons&1)){finish(e);return}
+  const dx=drag.x-e.clientX
+  if(!drag.active){
+   if(Math.abs(dx)<7)return
+   if(Math.abs(dx)<Math.abs(drag.y-e.clientY)){drag=null;return}
+   drag.active=true
+   track.setPointerCapture(e.pointerId)
+   track.classList.add('kyDragging')
+  }
+  track.scrollLeft=drag.origin+dx
+ })
+ function finish(e){
+  if(!drag||e.pointerId!==drag.id)return
+  const last=drag
+  drag=null
+  if(!last.active)return
+  blockClick=true
+  const distance=track.scrollLeft-last.origin
+  const delta=Math.abs(distance)>Math.min(step*.17,50)?Math.sign(distance)*Math.max(1,Math.round(Math.abs(distance)/step)):0
+  track.classList.remove('kyDragging')
+  go(last.from+delta)
+ }
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])track.addEventListener(evt,finish)
+ track.addEventListener('pointerleave',()=>{if(!drag?.active)drag=null})
+ track.addEventListener('click',e=>{
+  if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}
+ },true)
+ if(window.ResizeObserver)new ResizeObserver(()=>refresh()).observe(track)
+ else window.addEventListener('resize',()=>refresh(),{passive:true})
+ refresh()
+ return refresh
+}
+
 function kikiSleeveSetup(){
  const notes={
    "e4":"初めて聞く人が一人いると、知っていた人まで、その話をもう一度、初めから聞ける。","e5":"一本目を開けるには、口実が要る。二日目からは、開けちゃったから、で済む。","e6":"贈り主の欄を切りとったら、同じ人の一年が、二つの土地の名産品に分かれた。","e7":"書き出しに困った晩は、原稿用紙の右上にコップを置く。丸が、ひとつ書けた。","e8":"創業百年のお祝いに、先輩の蔵から、これからが楽しみだ、と書いた葉書が来る。","e9":"席を立つとき、徳利の口を人のほうへ向けて、ちょっと頭を下げさせてみる。","e10":"聞き取り用紙に一欄、足しておきたい。出なくなって、困ったことはありますか。","e11":"空になった容器を重ね、テーブルを戻す。あと一駅ぶん、窓がこんなに近かったかと思う。","e12":"四つの猪口の前で、わかるぞ、と初めて思った。試験のほうでは、まだ例題であった。","e13":"地図をひろげすぎて、畳み方がわからなくなった。とりあえず、紫波のところを表にしておく。",
@@ -950,6 +1091,14 @@ function kikiSleeveSetup(){
  const owned=new Set()
  try{for(const k of JSON.parse(localStorage.getItem(key)||'[]'))if(library.includes(k))owned.add(k)}catch{}
  const badge=()=>owned.size===library.length?'全'+library.length+'枚、揃いました':'レコード棚　'+owned.size+' / '+library.length+'枚'
+
+ const front=document.querySelector('.esshome .essaydoors')
+ if(front){
+  const selection=new Set([...front.querySelectorAll('.essaydoor')].map(a=>KikiURL.hash(a)))
+  for(const a of document.querySelectorAll('#essays .essaydoor')){
+   if(!selection.has(KikiURL.hash(a)))front.append(a.cloneNode(true))
+  }
+ }
  const entries=[...document.querySelectorAll('.essaydoor')]
  for(const a of entries){
   const art=a.querySelector('.essayPrint')
@@ -962,12 +1111,14 @@ function kikiSleeveSetup(){
  const shelfView=document.querySelector('#essays .essaydoors')
  const filter=document.createElement('div')
  filter.className='kyShelf'
- filter.innerHTML='<span role="status"></span><button type="button" aria-pressed="false">まだ盤を出していない篇</button>'
+ filter.innerHTML='<span role="status"></span><button type="button" aria-pressed="false">未収集のみ</button>'
  shelfView.before(filter)
  const filterButton=filter.querySelector('button')
  const openPrint=kikiPrintRoom(shelfView,filter)
+ const refreshRack=recordBrowser(shelfView,'essays')
+ if(front)recordBrowser(front,'home')
  let unseen=false
- filterButton.onclick=()=>{unseen=!unseen;update()}
+ filterButton.onclick=()=>{unseen=!unseen;update();refreshRack(true)}
  function update(){
   if(owned.size===library.length)unseen=false
   filterButton.disabled=owned.size===library.length
@@ -983,6 +1134,7 @@ function kikiSleeveSetup(){
    mark.textContent='収集済'
    line.append(mark)
   })
+  refreshRack()
  }
  update()
  return function(k,page){

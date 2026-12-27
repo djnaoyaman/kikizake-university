@@ -1959,16 +1959,16 @@ body{color:var(--ink);background:white}
 #essays .essaydoor .folioLine{gap:8px;letter-spacing:.02em;flex-wrap:wrap}
 #essays .essaydoor .folioLine b:after{width:18px}
 @media(min-width:1000px){
- #essays .essaydoors{grid-template-columns:repeat(4,minmax(0,1fr));gap:42px clamp(18px,2.5vw,38px)}
+
  #essays .essaydoor h3{font-size:clamp(20px,1.62vw,25px)}
- #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child{grid-column:span 2;grid-row:span 2}
- #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child h3{font-size:clamp(25px,2.35vw,37px)}
+
+
 }
 @media(max-width:760px){
- #essays .essaydoors{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;max-width:600px}
- #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child{grid-column:1/-1;width:min(100%,360px);margin:auto}
+
+
  #essays .essaydoors h3{font-size:clamp(16px,4.6vw,21px);line-height:1.5}
- #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child h3{font-size:clamp(21px,6vw,27px)}
+
  #essays .essaydoor .folioLine{font:500 11px/1.4 var(--sans);gap:4px;letter-spacing:0;margin:10px 0 6px}
  #essays .folioLine b{gap:4px;font-size:16px}
  #essays .essaydoor .folioLine b:after{width:10px}
@@ -2021,7 +2021,7 @@ body{color:var(--ink);background:white}
 html:has(#kyRoom[open]){overflow:hidden}
 #kyRoom{position:fixed;inset:0;margin:auto;border:0;color:#f5f2e9;background:none;padding:0;overflow:auto;width:fit-content;max-width:100%;max-height:100%;overscroll-behavior:contain}
 #kyRoom:not([open]){display:none}
-#kyRoom::backdrop{background:#0c0e11f9}
+#kyRoom::backdrop{background:#0c0e11}
 .kyFrame{width:min(94vw,calc(100vh - 134px),1120px);width:min(94vw,calc(100dvh - 134px),1120px);min-width:min(94vw,252px);margin:auto}
 .kyMat{aspect-ratio:1;touch-action:pan-y pinch-zoom;background:#141519;overflow:hidden}
 .kyMat img{display:block;width:100%;height:100%;object-fit:contain}
@@ -2045,4 +2045,69 @@ html:has(#kyRoom[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  .kyMat img{animation:kyExpose .32s ease-out}
  @keyframes kyExpose{from{opacity:.38}to{opacity:1}}
+}
+
+#kyRoom .kyBrowse button:focus-visible{outline:1px solid #918f88;outline-offset:-2px}
+#kyRoom button:focus:not(:focus-visible),#detail .kyView:focus:not(:focus-visible),.kyShelf .kyView:focus:not(:focus-visible){outline:none}
+
+/* 番組のオープニング */
+html.radioOpening{overflow:hidden;overscroll-behavior:none}
+@media screen{html.radioOpening body>:not(#radioEntrance){visibility:hidden!important}}
+#radioEntrance{position:fixed;inset:0;z-index:2147483646;display:grid;place-content:center;justify-items:center;align-content:center;background:#fff;color:#10244a;gap:clamp(22px,4vh,44px);padding-bottom:2vh;touch-action:none;opacity:1;transition:opacity .26s ease-out}
+#radioEntrance img{display:block;width:min(79vw,510px,110vh);height:auto;aspect-ratio:1032/480}
+#radioEntrance b{font:600 clamp(20px,5vw,40px)/1.45 var(--min)}
+#radioEntrance span{position:relative;height:26px;display:flex;align-items:center;gap:4px}
+#radioEntrance i{display:block;background:#13294c;border-radius:2px;width:2px;height:var(--height);transform:scaleY(.28)}
+#radioEntrance span:after{content:'';background:#c8361b;border-radius:50%;width:7px;height:7px;margin-left:5px}
+#radioEntrance.radioPlay i{animation:radioWave 1.06s ease-in-out var(--delay) 2}
+@keyframes radioWave{0%,100%{transform:scaleY(.28)}42%{transform:scaleY(1)}67%{transform:scaleY(.55)}}
+#radioEntrance.radioFade{opacity:0}
+@media(prefers-reduced-motion:reduce){#radioEntrance{transition:none}#radioEntrance.radioPlay i{animation:none;transform:none}}
+@media print{#radioEntrance{display:none!important}html.radioOpening{overflow:visible}}
+
+/* 酒の余談。ジャケットの横送り */
+.kyRail{position:relative;min-width:0;width:100%;color:var(--navy);--kyGap:clamp(18px,2.6vw,38px)}
+.kyTransport{display:flex;align-items:center;gap:clamp(10px,1.7vw,24px);margin:12px 0 14px}
+.kyTransport button{display:grid;place-items:center;flex:0 0 46px;height:46px;color:var(--navy);border:1px solid currentColor;border-radius:50%;background:none;padding:0}
+.kyTransport button:disabled{opacity:.29}
+.kyTransport button:first-child svg{transform:rotate(180deg)}
+.kyTransport span{font:600 13px/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.045em;white-space:nowrap}
+.kyProgress{position:relative;flex:1;height:2px;background:#e1e3e6;overflow:hidden}
+.kyProgress i{display:block;background:#cd3924;width:0;height:2px;transition:transform .2s ease-out}
+:root :is(#essays,.esshome) .kyRail .essaydoors{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-template-rows:auto;grid-auto-columns:calc((100% - 2 * var(--kyGap)) / 3);gap:var(--kyGap);margin:0;max-width:none;width:100%;padding:3px 0 12px;overflow:auto hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:start;scroll-padding:0;user-select:none;-webkit-user-select:none}
+.kyRail .essaydoors::-webkit-scrollbar{display:none}
+:root :is(#essays,.esshome) .kyRail .essaydoor{grid-area:auto;margin:0;scroll-snap-align:start;scroll-snap-stop:always;max-width:none;width:100%;padding:0 0 5px}
+.kyRail .essaydoor img{-webkit-user-drag:none}
+.kyRail .essaydoor:focus-visible,.kyRail .essaydoors:focus-visible{outline-offset:-2px}
+:root :is(#essays,.esshome) .kyRail .essaydoor h3{font-size:clamp(20px,1.92vw,29px);line-height:1.5}
+.kyRail .essaydoor h3 span{display:inline}
+:root :is(#essays,.esshome) .kyRail .kyDragging{scroll-snap-type:none;cursor:grabbing}
+.kyRail .kyDragging .essaydoor{pointer-events:none}
+@media(hover:hover){
+ .kyTransport button:not(:disabled):hover{color:white;background:var(--navy);border-color:var(--navy)}
+ .kyRail .essaydoor:hover .kyDeck .essayPrint{transform:scale(.84)}
+}
+@media(max-width:760px){
+ .kyRail{--kyGap:18px;max-width:490px;margin-inline:auto}
+ :root :is(#essays,.esshome) .kyRail .essaydoors{grid-auto-columns:100%}
+ :root :is(#essays,.esshome) .kyRail .essaydoor h3{font-size:clamp(20px,5.7vw,26px)}
+ #essays .kyRail .essaydoor .folioLine{margin:14px 0 7px;font:500 13px/1.5 var(--sans);gap:7px}
+ .kyTransport{margin:6px 0 9px;gap:14px}
+ .kyTransport button{flex-basis:44px;height:44px}
+ #essays .kyShelf{gap:2px 8px;padding-block:3px}
+ #essays .kyShelf>button[aria-pressed]{width:auto;border:0}
+ #essays .kyShelf button{padding-inline:0}
+ #essays .kyShelf .kyView{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.kyProgress i{transition:none}}
+@media print{
+ .kyTransport,.kyShelf{display:none!important}
+ :root :is(#essays,.esshome) .kyRail .essaydoors{overflow:visible;grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+:root :is(#essays,.esshome) .kyRail .kyMoving{scroll-snap-type:none}
+@media(max-width:359px){
+ #essays .kyShelf{gap:2px 4px}
+ #essays .kyShelf span,#essays .kyShelf button{font-size:11px;letter-spacing:0}
+ #essays .kyShelf button:before{margin-inline-end:4px}
 }
