@@ -1932,3 +1932,80 @@ body{color:var(--ink);background:white}
 @keyframes kyInk{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes kyStamp{45%{transform:scale(.975)}}
 @media(prefers-reduced-motion:reduce){.kyDeck *,.kyDeck:before,.essaydoor img,.jacket.turn,#exam *{animation:none!important;transition:none!important}}
+
+/* 放送回を行き来するレコード棚 */
+.kyShelf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:9px 0;border-block:1px solid var(--rule);font:600 14px/1.6 var(--sans);color:var(--navy)}
+.kyShelf button{background:none;color:inherit;border:none;font:inherit;min-height:44px;padding:7px 3px;cursor:pointer}
+.kyShelf button:before{content:"";display:inline-block;width:12px;height:12px;border:1px solid currentColor;border-radius:50%;margin-right:.6em;vertical-align:-1px}
+.kyShelf button[aria-pressed=true]:before{background:currentColor;box-shadow:inset 0 0 0 3px #fff}
+.kyShelf button:disabled{opacity:.5;cursor:default}
+#essays .essaydoors{align-items:start;margin-top:28px}
+#essays .essaydoor[hidden]{display:none!important}
+#essays .essaydoor h3,.esshome .essaydoor h3,#detail .essayTitle h2{line-break:strict;text-wrap:pretty;overflow-wrap:anywhere}
+.essayOpening .essayTitle{min-width:0}
+#detail .nextEssay span{line-height:1.8}
+#detail .nextEssay strong{min-width:0}
+:root .j3 .sleeveType strong{font-size:4.9cqw}
+:root :is(.j4,.j5,.j6,.j7,.j10,.j12) .sleeveType{background:linear-gradient(0deg,#060910ac,transparent 25%)}
+:root .j11 .sleeveType{color:#152817;background:none}
+.kyDeck:has(:is(.j3,.j8,.j10)){--kyLabel:#db4a2b}
+.kyDeck:has(:is(.j4,.j9,.j11)){--kyLabel:#e0b435}
+.kyDeck:has(:is(.j5,.j6,.j7)){--kyLabel:#3e6154}
+.kyAside{max-width:680px;margin:32px auto;border-top:1px solid var(--rule);color:var(--navy);padding:18px 0}
+.kyAside small{font:600 13px/1.6 var(--sans);color:var(--lacquer)}
+#reader .kyAside a{display:flex;align-items:center;justify-content:space-between;gap:1em;padding:10px 0;font:700 clamp(18px,2.1vw,26px)/1.6 var(--min)}
+.kyAside .ic{flex-shrink:0}
+#essays .essaydoor h3 span{display:inline}
+#essays .essaydoor .folioLine{gap:8px;letter-spacing:.02em;flex-wrap:wrap}
+#essays .essaydoor .folioLine b:after{width:18px}
+@media(min-width:1000px){
+ #essays .essaydoors{grid-template-columns:repeat(4,minmax(0,1fr));gap:42px clamp(18px,2.5vw,38px)}
+ #essays .essaydoor h3{font-size:clamp(20px,1.62vw,25px)}
+ #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child{grid-column:span 2;grid-row:span 2}
+ #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child h3{font-size:clamp(25px,2.35vw,37px)}
+}
+@media(max-width:760px){
+ #essays .essaydoors{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px;max-width:600px}
+ #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child{grid-column:1/-1;width:min(100%,360px);margin:auto}
+ #essays .essaydoors h3{font-size:clamp(16px,4.6vw,21px);line-height:1.5}
+ #essays .essaydoors:not(:has([hidden]))>.essaydoor:first-child h3{font-size:clamp(21px,6vw,27px)}
+ #essays .essaydoor .folioLine{font:500 11px/1.4 var(--sans);gap:4px;letter-spacing:0;margin:10px 0 6px}
+ #essays .folioLine b{gap:4px;font-size:16px}
+ #essays .essaydoor .folioLine b:after{width:10px}
+ #essays .kyMark{font-size:0;gap:0}
+ #essays .kyMark:before{font-size:11px}
+ .kyShelf,.kyShelf button{font-size:12px}
+}
+@media(max-width:359px){#essays .essaydoor .folioLine b:after{display:none}#pick{flex-wrap:wrap}}
+
+/* 銘柄を選び、並べる */
+.kyPairs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.kyPairs li>span{grid-column:1}
+.kyPairs button{grid-column:2;grid-row:1/3;align-self:start;min-height:44px;padding:8px 10px;background:none;color:var(--navy);font:500 13px/1.5 var(--sans);border:none;border-bottom:1px solid;cursor:pointer}
+.kyPairs button[aria-pressed=true]{color:white;background:var(--navy);border-color:var(--navy)}
+.kyPairs button:disabled{opacity:.42;cursor:default}
+#flavor .item:has([data-compare]),#kura .item:has([data-compare]){scroll-margin-bottom:110px}
+@media(max-width:500px){.kyPairs li{display:block}.kyPairs button{margin-top:5px;padding-inline:5px}#pick #notice{overflow-wrap:anywhere;line-height:1.45}}
+#detail .mixFeature .cue>span>a{display:block;font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
+#detail .mixFeature .cue>span>a.kyCue,#detail .mixText ol a.kyCue{color:var(--lacquer);text-decoration:underline;text-underline-offset:.15em}
+.rv-kin .rv-path:is(:hover,:focus-within){background:#f1eddf}
+@media(prefers-reduced-motion:no-preference){
+ .geo.kyGlide .topo{transition:clip-path .29s cubic-bezier(.35,.04,.16,1)}
+ .geo.kyGlide .divider{display:block;transition:left .29s cubic-bezier(.35,.04,.16,1)}
+ @keyframes kyOpen{from{opacity:.55;transform:translateY(-5px)}to{opacity:1;transform:none}}
+ @keyframes kyStep{0%,100%{transform:translateX(0)}40%{transform:translateX(.26em);color:var(--lacquer)}}
+ @keyframes kyIn{from{transform:translateX(var(--from));opacity:.6}to{transform:none;opacity:1}}
+ @keyframes kyRule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ :is(#terms,#flavor,#kura,#dinner) details[open]>.inside,#pick:not([hidden]),.kyPairs button[aria-pressed=true],#kiki-player .kp-links{animation:kyOpen .21s ease-out}
+ #compare .example>div:first-child{--from:-10px;animation:kyIn .32s ease-out}
+ #compare .example>div:nth-child(2){--from:10px;animation:kyIn .32s ease-out}
+ .tape:is(:hover,:focus-visible) .cue i,.rv-kin .rv-path:is(:hover,:focus-within) .rv-to,.kyAside a:is(:hover,:focus-visible) svg,.nextEssay:is(:hover,:focus-visible) svg{animation:kyStep .43s ease-out}
+ .tape:is(:hover,:focus-visible) .cue i:nth-of-type(2){animation-delay:.13s}
+ .tape:is(:hover,:focus-visible) .cue i:nth-of-type(3){animation-delay:.26s}
+ .mixFeature .cue>span>a,.rv-kin .rv-path{transition:color .14s,background-color .15s}
+ #doubleFeature .listening .feedName{position:relative;display:block}
+ #doubleFeature .listening:is(:focus-within,:hover) .feedName:after{content:"";position:absolute;bottom:-2px;inset-inline:0;height:1px;background:currentColor;transform-origin:left;animation:kyRule .32s ease-out}
+ #reader .ep-next:is(:hover,:focus-visible) svg{animation:kyStep .43s ease-out}
+ #dinner details[open] summary p strong{background-image:linear-gradient(#fae1ad,#fae1ad);background-repeat:no-repeat;background-size:100% .32em;background-position:left 94%}
+}
+@media(prefers-reduced-motion:reduce){.frontGeo .topo,.geoField .topo,.geo .divider,.rv-kin .rv-path,.tape,.cue *,.kyAside *{transition:none!important;animation:none!important}}

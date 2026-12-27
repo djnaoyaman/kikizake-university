@@ -535,6 +535,7 @@ for(const el of lists){
  if(sec.id==='notes')numbers=[Number(el.dataset.i)]
  const sub=sec.id==='notes'?'第'+el.dataset.i+'回':line
  let content=(el.dataset.find||Array.from(el.querySelectorAll('h3,summary p,.learn p,.readingPiece,dt,dd,.ep-words a,.myNote p,.mentions a,.mentions span,.tags a[href^="#f"],.tags a[href^="#t"],.tags a[href^="#k"]')).map(t=>t.textContent).join(' ')||el.textContent)+' '+(el.dataset.extra||'')+' '+(materials[key]?.note||'')+' '+(materials[key]?.observation||'')+' '+(materials[key]?.motif||'')
+ if(sec.id==='essays')content+=' '+el.textContent
  if(sec.id==='notes')content+=' '+plain(el,'.row')+' '+(window.KIKI_EPISODES[Number(el.dataset.i)]?.orig||'')
  shelf.set(key,{key,el,title,sec:sec.id,label,numbers,sub,priority:norm(title+' '+sub),search:norm(title+' '+content)})
 }
@@ -624,20 +625,25 @@ id('resetQ').onclick=()=>{id('seek').value='';id('seek').oninput();id('seek').fo
 all('.termJump').forEach(a=>{let t=tokens(a.textContent);a.insertAdjacentHTML('beforeend','<sup>'+[...shelf.values()].filter(o=>fits(o,t)).length+'</sup>')})
 function renderPick(){
  let pick=id('pick')
- pick.hidden=!chosen.length||(!['sake','detail'].includes(activeSec)||activeSec==='detail'&&!shelf.get(activeKey)?.key.startsWith('b'))
+ pick.hidden=!chosen.length||(!['sake','detail','flavor','kura'].includes(activeSec)||activeSec==='detail'&&!shelf.get(activeKey)?.key.startsWith('b'))
  if(!pick.hidden)id(activeSec).append(pick)
  id('notice').textContent=chosen.length===1?shelf.get(chosen[0]).title+' を選択中。あと一本。':'二本を選択中'
  id('showCompare').disabled=chosen.length!==2
- all('[data-compare]').forEach(b=>{let on=chosen.includes(b.dataset.compare);b.textContent=on?'比較から外す':'比較に加える';b.setAttribute('aria-pressed',on);b.disabled=!on&&chosen.length===2})
+ all('[data-compare]').forEach(b=>{let on=chosen.includes(b.dataset.compare);b.textContent=on?'比較から外す':'比較に加える';b.setAttribute('aria-pressed',on);if(b.hasAttribute('aria-label'))b.setAttribute('aria-label',shelf.get(b.dataset.compare).title+'を'+b.textContent);b.disabled=!on&&chosen.length===2})
 }
-const compare=()=>{if(chosen.length===2)KikiURL.visit('comparison?ids='+chosen.join(','))}
+const compare=()=>{
+ if(chosen.length!==2)return
+ history.replaceState({...history.state,position:window.scrollY},'',location.href)
+ KikiURL.visit('comparison?ids='+chosen.join(','))
+ history.replaceState({...history.state,fromPick:true},'',location.href)
+}
 function drawCompare(params){
  let keys=(params.get('ids')||'').split(',').filter(k=>shelf.get(k)?.sec==='sake')
  if(keys.length===2&&keys[0]!==keys[1])chosen=keys
  $('#compare .example').innerHTML=chosen.length===2?chosen.map(k=>{const t=id(k);return '<div>'+rack(k)+all('.record',t).map(x=>x.outerHTML).join('')+'</div>'}).join(''):'<a href="#sake">図書館から二本を選ぶ</a>'
 }
 id('unpick').onclick=()=>{chosen=[];renderPick()};id('showCompare').onclick=compare
-id('closeCompare').onclick=()=>KikiURL.visit('sake')
+id('closeCompare').onclick=()=>history.state?.fromPick&&history.length>1?history.back():KikiURL.visit('sake')
 id('sample').onclick=()=>{chosen=['b95-74','b97-76'];filters.sake();renderPick();compare()}
 function trail(o){
  return '<div class="trail"><a href="#'+o.sec+'">'+prev+o.label+'</a>'+pinBtn(o.key)+'</div>'
@@ -654,15 +660,16 @@ function detail(o){
  const vinyl=$('.sets .tape:nth-child('+(j+1)+') .cue').outerHTML
  return trail(o)+'<div class="mixFeature">'+vinyl+'<div class="mixText">'+t.innerHTML+'</div></div>'
  }
- const door=$('#essays .essaydoor:nth-child('+j+')')
+ const door=all('#essays .essaydoor').find(a=>KikiURL.hash(a)==='#'+k)
  const clone=t.cloneNode(true),head=$('h3',clone),tag=$('.mini',clone)
  const art=$('.essayPrint',door).cloneNode(true)
- $('img',art).loading='eager'
+ $('img',art).loading='eager';$('img',art).sizes='460px'
  const heading=$('h3',door)
  const before='<header class="essayOpening" data-number="'+j+'">'+art.outerHTML+'<div class="essayTitle">'+$('.folioLine',door).outerHTML+'<h2>'+heading.innerHTML+'</h2></div></header>'
  head.remove();tag.remove()
- const more=shelf.get('e'+(j%3+1))
- return trail(o)+before+'<article class="essay">'+clone.innerHTML+'</article><a class="nextEssay" href="#'+more.key+'"><span>次の一篇</span><strong>'+more.title+'</strong>'+next+'</a>'
+ const [to,lead]={"1":[6,"二つの「しわ」から、二つの土地で働く人へ。"],"2":[9,"順番を替えたら、今度は温度を替えてみる。"],"3":[11,"水を載せた車から、酒を載せた新幹線へ。"],"4":[12,"初心者にも、全員正解できそうな一問がある。"],"5":[7,"火曜日に開けた一本を、金曜日に話す人。"],"6":[3,"北海道へ渡る人と、峠を越えて帰る水。"],"7":[4,"紹介する人の席が空いた。では、驚く人の席は。"],"8":[13,"蔵の百年を聞いたあとで、自分の持ち時間を計算する。"],"9":[5,"武士の次は、平日に開けるのをためらうほどおめでたい一本。"],"10":[8,"何かが棲みつくには、百年もあれば足りるだろうか。"],"11":[2,"一杯の長さが決まったら、次は曲順だ。"],"12":[10,"目には見えない。さて、鼻でわかるか。"],"13":[1,"町まで来たところで、住所をもう一度。"]}[j]
+ const more=shelf.get('e'+to)
+ return trail(o)+before+'<article class="essay">'+clone.innerHTML+'</article><a class="nextEssay" href="#'+more.key+'"><span>'+lead+'</span><strong>'+more.title+'</strong>'+next+'</a>'
 }
 
 const spell=all('.spelling button'),answers=['今の町名です。昭和30年に日詰町と八つの村が合併しました。','旧村名です。志和公民館の名にも残っています。','昭和37年の町の広報には、志波、斯波、斯和の字も登場します。'];
@@ -716,10 +723,11 @@ function route(initial=false){
  if(['sake','mix','essays'].includes(o?.sec))sec=page
  id('sake').append(id('pick'))
  page.innerHTML=sec===page?detail(o):''
- if(sec===page){page.dataset.kind=o.sec;if(o.sec==='essays')showKikiSleeve(key,page);let dup=$('#reply',page);if(dup)dup.removeAttribute('id')}
+ if(sec===page){page.dataset.kind=o.sec;if(o.sec==='essays')showKikiSleeve(key,page);if(o.sec==='mix')cueLinks(page);let dup=$('#reply',page);if(dup)dup.removeAttribute('id')}
  if(sec.id==='find'){scope=history.state?.category||'';id('seek').value=params.get('q')||'';search()}
  if(sec.id==='comparison'){drawCompare(params);comparisonNotes(params)}
  insertEditorial(o)
+ if(sec===reader&&o)essayCrosslinks(reader,Number(key.slice(1)))
  if(sec.id==='contents')$('.openMenu').setAttribute('aria-label','目次を閉じる')
  else $('.openMenu').setAttribute('aria-label','総目次')
  const prior=activeKey
@@ -818,8 +826,14 @@ function setCut(box,value){
 const enlargement=id('geoZoom')
 function mountGeo(geo,large=false){
  const handle=$('input',geo)
- handle.oninput=()=>setCut(geo,+handle.value)
- all('[data-part]',geo).forEach(btn=>btn.onclick=()=>setCut(geo,btn.dataset.part))
+ let endGlide
+ const stopGlide=()=>{clearTimeout(endGlide);geo.classList.remove('kyGlide')}
+ stopGlide()
+ handle.oninput=()=>{stopGlide();setCut(geo,+handle.value)}
+ all('[data-part]',geo).forEach(btn=>btn.onclick=()=>{
+  clearTimeout(endGlide);geo.classList.add('kyGlide');setCut(geo,btn.dataset.part)
+  endGlide=setTimeout(stopGlide,320)
+ })
  setCut(geo,handle.value)
  const open=$('.expandGeo',geo)
  if(large){
@@ -828,7 +842,7 @@ function mountGeo(geo,large=false){
   field.before(frame)
   frame.append(field)
   const grip=$('.divider i',geo)
-  grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);e.preventDefault()}
+  grip.onpointerdown=e=>{stopGlide();grip.setPointerCapture(e.pointerId);e.preventDefault()}
   grip.onpointermove=e=>{
    if(!grip.hasPointerCapture(e.pointerId))return
    const rect=field.getBoundingClientRect()
@@ -860,6 +874,7 @@ enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody'
 // 酒の余談。盤を出すと、ジャケットごとに違う短いライナーが読める。
 function kikiSleeveSetup(){
  const notes={
+   "e4":"初めて聞く人が一人いると、知っていた人まで、その話をもう一度、初めから聞ける。","e5":"一本目を開けるには、口実が要る。二日目からは、開けちゃったから、で済む。","e6":"贈り主の欄を切りとったら、同じ人の一年が、二つの土地の名産品に分かれた。","e7":"書き出しに困った晩は、原稿用紙の右上にコップを置く。丸が、ひとつ書けた。","e8":"創業百年のお祝いに、先輩の蔵から、これからが楽しみだ、と書いた葉書が来る。","e9":"席を立つとき、徳利の口を人のほうへ向けて、ちょっと頭を下げさせてみる。","e10":"聞き取り用紙に一欄、足しておきたい。出なくなって、困ったことはありますか。","e11":"空になった容器を重ね、テーブルを戻す。あと一駅ぶん、窓がこんなに近かったかと思う。","e12":"四つの猪口の前で、わかるぞ、と初めて思った。試験のほうでは、まだ例題であった。","e13":"地図をひろげすぎて、畳み方がわからなくなった。とりあえず、紫波のところを表にしておく。",
    e1:'封筒を一枚。宛先と差出人に、別々の「しわ」を書く。届いた返事は、ちょうどその裏返しになる。',
    e2:'曲順に悩むと、よく二枚を床に並べる。一枚目を決めたつもりで、たいてい二枚目を先に決めている。',
    e3:'急なカーブで、助手席から水の音がした。地図には載っていない川が、いま一つ、峠を越えた。'
@@ -878,9 +893,22 @@ function kikiSleeveSetup(){
   art.replaceWith(stage)
   stage.append(art)
  }
+ const shelfView=document.querySelector('#essays .essaydoors')
+ const filter=document.createElement('div')
+ filter.className='kyShelf'
+ filter.innerHTML='<span role="status"></span><button type="button" aria-pressed="false">まだ盤を出していない篇</button>'
+ shelfView.before(filter)
+ const filterButton=filter.querySelector('button')
+ let unseen=false
+ filterButton.onclick=()=>{unseen=!unseen;update()}
  function update(){
+  if(owned.size===library.length)unseen=false
+  filterButton.disabled=owned.size===library.length
+  filterButton.setAttribute('aria-pressed',String(unseen))
+  filter.querySelector('span').textContent=unseen?'残り '+(library.length-owned.size)+'枚':badge()
   entries.forEach(a=>{
    const k=KikiURL.hash(a).slice(1)
+   if(shelfView.contains(a))a.hidden=unseen&&owned.has(k)
    const line=a.querySelector('.folioLine')
    if(!line||!owned.has(k)||line.querySelector('.kyMark'))return
    const mark=document.createElement('small')
@@ -917,6 +945,58 @@ function kikiSleeveSetup(){
   }
  }
 }
+
+// 選集の曲順を一つずつ放送回と照らし合わせる。
+function cueLinks(page){
+ const numbers=$('.mixFeature .cue>span',page)
+ if(!numbers)return
+ const links=all('.mixText ol li a',page)
+ for(const node of [...numbers.childNodes]){
+  if(node.nodeType!==3||!/^\d+$/.test(node.textContent.trim()))continue
+  const no=node.textContent.trim()
+  const row=links.find(a=>KikiURL.hash(a).split('?')[0]==='#n'+no)
+  if(!row)continue
+  const link=document.createElement('a')
+  link.href=row.getAttribute('href')
+  link.textContent=no
+  link.setAttribute('aria-label',row.textContent)
+  node.replaceWith(link)
+  for(const el of [row,link]){
+   const set=on=>{link.classList.toggle('kyCue',on);row.classList.toggle('kyCue',on)}
+   el.onfocus=el.onpointerenter=()=>set(true)
+   el.onblur=el.onpointerleave=el.onpointercancel=()=>set(false)
+  }
+ }
+}
+// 同じ味・同じ蔵の中から、異なる二本を選べる場合に限る。
+function addPairs(){
+ for(const list of all('#flavor .mentions,#kura .mentions')){
+  const candidates=new Map()
+  for(const a of all('li a',list)){
+   const k=KikiURL.hash(a).slice(1)
+   if(shelf.get(k)?.sec==='sake')candidates.set(k,a.closest('li'))
+  }
+  if(candidates.size<2)continue
+  list.classList.add('kyPairs')
+  for(const [k,row] of candidates){
+   row.insertAdjacentHTML('beforeend',cmpBtn(k))
+   row.lastElementChild.setAttribute('aria-label',shelf.get(k).title+'を比較に加える')
+  }
+ }
+}
+// 番組と随筆の行き来
+function essayCrosslinks(reader,episode){
+ const matches=[...shelf.values()].filter(o=>o.sec==='essays'&&o.numbers.includes(episode))
+ if(!matches.length)return
+ const box=document.createElement('aside')
+ box.className='kyAside'
+ box.innerHTML='<small>この回から生まれた、酒の余談</small>'+matches.map(o=>'<a href="#'+o.key+'">'+o.title+next+'</a>').join('')
+ const end=$('.ep-pagination',reader)
+ if(end)end.before(box)
+ else reader.append(box)
+}
+addPairs()
+
 const showKikiSleeve=kikiSleeveSetup()
 
 KikiCast.mount()

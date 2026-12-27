@@ -61,7 +61,7 @@ window.KikiURL=(()=>{
    ['saved','find','comparison','quiz','taste','apple'].includes(key)?'WebPage':
    !story?'CollectionPage':['terms','flavor'].includes(r.section)?'DefinedTerm':'Article'
   const x={'@context':'https://schema.org','@type':kind,url,'@id':url+'#main',name:r.name,
-   description:r.description,inLanguage:'ja',image:{'@type':'ImageObject',url:image,width:1200,height:630,caption:r.name}}
+   description:r.description,inLanguage:'ja',image:{'@type':'ImageObject',url:image,width:r.dim||1200,height:r.dim||630,caption:r.name}}
   if(key!=='top')x.isPartOf={'@type':'WebSite','@id':base+'#main',name:map.top.name,url:base}
   if(kind==='Article')Object.assign(x,{headline:r.name,mainEntityOfPage:url})
   if(story&&r.section==='notes'){
@@ -77,12 +77,13 @@ window.KikiURL=(()=>{
   const r=map[key];if(!r)return
   if(location.hash||location.pathname!==root+r.path)replace(current())
   document.title=r.title
-  const url=base+r.path, image=base+'cards/'+key+'.jpg'
+  const url=base+r.path, image=base+(r.card||'cards/'+key+'.jpg')
   if(keyNow!==key){
    one('link[rel="canonical"]').href=url
    one('#routeTitle').textContent=r.name
    meta('description',r.description)
    meta('robots',r.index?'index,follow,max-image-preview:large':'noindex,follow')
+   meta('og:image:width',r.dim||1200);meta('og:image:height',r.dim||630);meta('og:image:type',r.card?.endsWith('.png')?'image/png':'image/jpeg')
    meta('og:url',url);meta('og:type',key===r.section?'website':'article')
    for(const p of ['og:','twitter:']){
     meta(p+'title',r.title);meta(p+'description',r.description);meta(p+'image',image)
