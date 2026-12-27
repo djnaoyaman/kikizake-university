@@ -30,3 +30,5 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 @media(orientation:landscape){body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 @media print{.pageEnd,.install,#skipPage{display:none!important}}
+
+.last .minaPrivacy a{color:inherit;text-decoration:underline;text-underline-offset:.25em}.last .minaPrivacy button{color:inherit;min-height:44px;padding:8px 16px;border:1px solid currentColor;border-radius:24px;font:inherit;margin:0 12px 12px 0}.last .minaPrivacy button:disabled{opacity:.52}.last .minaPrivacy button:not(:disabled):hover{background:white;color:#152137}
