@@ -705,6 +705,7 @@ function question(){
  });showExam();
 }
 function finish(){
+ window.KikiMina?.event('game_complete')
  exam.innerHTML='<p class="mini">今回の成績</p><h3>'+test.length+'問中、'+(test.length-mistakes.length)+'問正解。</h3><div class="controls">'+(mistakes.length?'<button id="retry" class="primary">間違えた'+mistakes.length+'問を解き直す</button>':'')+'<button id="again">もう一度選ぶ</button></div><p class="mini">問題を振り返る</p>'+test.map(([q,c,d,n],i)=>'<div class="review"><b>'+(mistakes.includes(test[i])?'復習':'正解')+'　'+q+'</b><p>'+c[0]+'　／　'+d+'</p><a href="#n'+n+'">第'+n+'回を読む</a></div>').join('');
  id('again').onclick=()=>{begin();showExam()};if(id('retry'))id('retry').onclick=()=>startTest(mistakes);showExam()
 }
