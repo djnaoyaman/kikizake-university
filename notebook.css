@@ -2009,3 +2009,40 @@ body{color:var(--ink);background:white}
  #dinner details[open] summary p strong{background-image:linear-gradient(#fae1ad,#fae1ad);background-repeat:no-repeat;background-size:100% .32em;background-position:left 94%}
 }
 @media(prefers-reduced-motion:reduce){.frontGeo .topo,.geoField .topo,.geo .divider,.rv-kin .rv-path,.tape,.cue *,.kyAside *{transition:none!important;animation:none!important}}
+
+/* 酒の余談・原画 */
+:root .j11 .sleeveType strong{top:5%;bottom:auto}
+.kyShelf .kyView:before,#detail .kyView:before{content:"";display:inline-block;width:.88em;height:.88em;border:1px solid currentColor;border-radius:0;box-shadow:inset 0 0 0 2px var(--paper,#fff);background:currentColor;vertical-align:-.05em;margin-right:.55em}
+#detail .kyView{background:transparent;border:0;padding:8px 2px;min-height:44px;font:600 14px/1.5 var(--sans);color:var(--navy);cursor:pointer}
+#detail .kyView:hover,.kyShelf .kyView:hover{text-decoration:underline;text-underline-offset:4px}
+.kyHandles .kyTally{order:3}
+.kyShelf .kyView{margin-inline-start:auto}
+.kyShelf>button[aria-pressed]{order:3}
+html:has(#kyRoom[open]){overflow:hidden}
+#kyRoom{position:fixed;inset:0;margin:auto;border:0;color:#f5f2e9;background:none;padding:0;overflow:auto;width:fit-content;max-width:100%;max-height:100%;overscroll-behavior:contain}
+#kyRoom:not([open]){display:none}
+#kyRoom::backdrop{background:#0c0e11f9}
+.kyFrame{width:min(94vw,calc(100vh - 134px),1120px);width:min(94vw,calc(100dvh - 134px),1120px);min-width:min(94vw,252px);margin:auto}
+.kyMat{aspect-ratio:1;touch-action:pan-y pinch-zoom;background:#141519;overflow:hidden}
+.kyMat img{display:block;width:100%;height:100%;object-fit:contain}
+.kyCaption{display:flex;align-items:baseline;gap:1em;justify-content:center;margin:15px 0 6px;font:500 15px/1.6 var(--min);letter-spacing:.04em}
+.kyCaption small{font:500 11px/1.4 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#ccc8bc;white-space:nowrap}
+.kyBrowse{display:flex;align-items:center;justify-content:space-between}
+#kyRoom .kyBrowse button{font:500 14px/1.5 var(--sans);color:inherit;background:none;border:0;padding:8px 4px;min-height:44px;cursor:pointer}
+#kyRoom .kyBrowse button:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:5px}
+@media(max-width:600px){
+ .kyShelf{gap:0 10px}
+ .kyShelf>button[aria-pressed]{width:100%;text-align:right;border-top:1px solid var(--rule)}
+ .kyHandles{gap:0 10px}
+ .kyHandles .kyTally{width:100%;margin-top:5px}
+ .kyCaption{font-size:13px;gap:.6em}
+}
+@media(orientation:landscape) and (max-height:480px){
+ .kyFrame{width:94vw;display:grid;grid-template-columns:min(92dvh,58vw) minmax(0,1fr);gap:12px;align-items:center}
+ .kyMat{grid-row:span 2}
+ .kyCaption,.kyBrowse{flex-direction:column;text-align:center;align-items:center;margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ .kyMat img{animation:kyExpose .32s ease-out}
+ @keyframes kyExpose{from{opacity:.38}to{opacity:1}}
+}

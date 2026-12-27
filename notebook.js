@@ -715,6 +715,7 @@ begin();
 let clickedAt=null,activeSec='top',activeKey='',memory=new Map()
 history.scrollRestoration='manual'
 function route(initial=false){
+ if(id('kyRoom')?.open)id('kyRoom').close()
  if(id('geoZoom').open)id('geoZoom').close()
  const [hash,query]=KikiURL.current().slice(1).split('?'),o=shelf.get(hash),params=new URLSearchParams(query)
  let key=hash||'top',dest=id(key),sec=chapters.includes(dest)?dest:id('top')
@@ -873,6 +874,70 @@ enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody'
 
 
 // 酒の余談。盤を出すと、ジャケットごとに違う短いライナーが読める。
+
+// 額縁の外に操作を置き、作品そのものは一枚ずつ原寸用の画像から読む。
+function kikiPrintRoom(shelfView,filter){
+ const prints=[...shelfView.querySelectorAll('.essaydoor')].map(a=>({
+   a, key:KikiURL.hash(a).slice(1), img:a.querySelector('.essayPrint img'), title:a.querySelector('h3').textContent
+ }))
+ const room=document.createElement('dialog')
+ if(!room.showModal||!prints.length)return ()=>{}
+ room.id='kyRoom'
+ room.setAttribute('aria-label','酒の余談　ジャケット原画')
+ room.innerHTML='<div class="kyFrame"><div class="kyMat"></div><div class="kyCaption" aria-live="polite" aria-atomic="true"><small></small><span></span></div><div class="kyBrowse"><button type="button">← 前の一枚</button><button type="button" autofocus>閉じる</button><button type="button">次の一枚 →</button></div></div>'
+ document.body.append(room)
+ const mat=room.querySelector('.kyMat'),cap=room.querySelector('.kyCaption')
+ const [prev,exit,next]=room.querySelectorAll('button')
+ let n=0, start
+ function draw(at){
+  n=(at+prints.length)%prints.length
+  const p=prints[n]
+  const img=new Image()
+  img.alt=p.img.alt
+  img.decoding='async'
+  img.onerror=()=>{
+   if(p.img.currentSrc&&p.img.currentSrc!==img.src){img.onerror=null;img.src=p.img.currentSrc}
+  }
+  img.src=p.img.src
+  mat.replaceChildren(img)
+  cap.querySelector('small').textContent='KY–'+p.key.slice(1).padStart(3,'0')
+  cap.querySelector('span').textContent=p.title
+ }
+ prev.onclick=()=>draw(n-1)
+ next.onclick=()=>draw(n+1)
+ exit.onclick=()=>room.close()
+ room.onclick=e=>{if(e.target===room)room.close()}
+ room.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.ctrlKey||e.metaKey||e.altKey)return
+  e.preventDefault()
+  draw(n+(e.key==='ArrowRight'?1:-1))
+ }
+ mat.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+ mat.ontouchcancel=()=>{start=null}
+ mat.ontouchend=e=>{
+  if(!start||e.touches.length||window.visualViewport?.scale>1.01)return
+  const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY
+  start=null
+  if(Math.abs(dx)>46&&Math.abs(dx)>1.6*Math.abs(dy))draw(n+(dx<0?1:-1))
+ }
+ function opener(host,k){
+  const b=document.createElement('button')
+  b.type='button'
+  b.className='kyView'
+  b.setAttribute('aria-haspopup','dialog')
+  b.setAttribute('aria-controls','kyRoom')
+  b.textContent='原画を見る'
+  b.onclick=()=>{
+   const first=k||prints.find(p=>!p.a.hidden)?.key
+   draw(Math.max(0,prints.findIndex(p=>p.key===first)))
+   room.showModal()
+  }
+  host.append(b)
+ }
+ opener(filter)
+ return opener
+}
+
 function kikiSleeveSetup(){
  const notes={
    "e4":"初めて聞く人が一人いると、知っていた人まで、その話をもう一度、初めから聞ける。","e5":"一本目を開けるには、口実が要る。二日目からは、開けちゃったから、で済む。","e6":"贈り主の欄を切りとったら、同じ人の一年が、二つの土地の名産品に分かれた。","e7":"書き出しに困った晩は、原稿用紙の右上にコップを置く。丸が、ひとつ書けた。","e8":"創業百年のお祝いに、先輩の蔵から、これからが楽しみだ、と書いた葉書が来る。","e9":"席を立つとき、徳利の口を人のほうへ向けて、ちょっと頭を下げさせてみる。","e10":"聞き取り用紙に一欄、足しておきたい。出なくなって、困ったことはありますか。","e11":"空になった容器を重ね、テーブルを戻す。あと一駅ぶん、窓がこんなに近かったかと思う。","e12":"四つの猪口の前で、わかるぞ、と初めて思った。試験のほうでは、まだ例題であった。","e13":"地図をひろげすぎて、畳み方がわからなくなった。とりあえず、紫波のところを表にしておく。",
@@ -900,6 +965,7 @@ function kikiSleeveSetup(){
  filter.innerHTML='<span role="status"></span><button type="button" aria-pressed="false">まだ盤を出していない篇</button>'
  shelfView.before(filter)
  const filterButton=filter.querySelector('button')
+ const openPrint=kikiPrintRoom(shelfView,filter)
  let unseen=false
  filterButton.onclick=()=>{unseen=!unseen;update()}
  function update(){
@@ -931,7 +997,8 @@ function kikiSleeveSetup(){
   const tally=deck.querySelector('.kyTally'),liner=deck.querySelector('#kyLiner')
   tally.textContent=badge()
   liner.querySelector('p').textContent=notes[k]
-  const controls=deck.querySelectorAll('button')
+  const controls=deck.querySelectorAll('button[aria-controls=kyLiner]')
+  openPrint(deck.querySelector('.kyHandles'),k)
   for(const button of controls)button.onclick=()=>{
     const open=deck.classList.toggle('kyOut')
     liner.hidden=!open
