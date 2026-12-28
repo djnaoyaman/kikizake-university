@@ -72,6 +72,11 @@ def test(b,engine):
          .filter(e=>{const r=e.getBoundingClientRect();return r.left < -1 || r.right>innerWidth+1}).map(e=>e.outerHTML.slice(0,52))""")
         assert not bad and p.evaluate('document.body.scrollWidth<=innerWidth+1'),(width,bad)
     for width in [390,1366]:
+        # 画面幅ごとに閲覧履歴とプレーヤーの状態を独立させる。
+        if width==1366:
+            p.close()
+            p=open_page(b)
+            sec=p.locator("#radio")
         p.set_viewport_size({"width":width,"height":844})
         for k,link in [('top','.onAir'),('contents','#contents .idxList'),('about','#about .editor'),('notes','#notes')]:
             visit(k)
