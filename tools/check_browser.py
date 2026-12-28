@@ -22,12 +22,12 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or None,args=['--no-sandbox'])
  for w,h in [(390,844),(1366,900),(320,640),(768,1024),(844,390),(1024,768)]:
   p=b.new_page(viewport={'width':w,'height':h},is_mobile=w<=844,has_touch=w<=1024)
-  p.set_default_timeout(3600)
+  p.set_default_timeout(15000)
   errs=[];ext=[]
   p.on('pageerror',lambda e:errs.append(str(e)))
   p.on('console',lambda m:errs.append(m.text[:200]) if 'Content Security Policy' in m.text else None)
   p.route('**/*',intercept);ev=p.evaluate
-  p.goto(base+'#n35?at=eye');p.wait_for_timeout(180)
+  p.goto(base+'#n35?at=eye');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000);p.wait_for_timeout(180)
   print(w,p.url,errs[:4],ext[:3],flush=True)
   def click(t):p.locator(t).first.click()
   def txt(t):return p.locator(t).first.inner_text()
@@ -38,7 +38,7 @@ with sync_playwright() as pw:
    click('#reader .labBar button:nth-child(2)');click('#reader .sideBy')
    check('comparison?ids=b35-32,b35-34');assert '月桂冠' in txt('#comparison')
    p.go_back();check('n35?at=eye');p.go_forward();check('comparison?ids=b35-32,b35-34')
-   p.goto(base+'episodes/097/');check('n97')
+   p.goto(base+'episodes/097/');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000);check('n97')
    assert '青リンゴ' in txt('#reader .part-B')
    click('#copyPage');p.wait_for_timeout(200);assert ev('document.querySelector("#manualCopy").value.includes("/episodes/097/") || document.querySelector("#copyStatus").textContent.includes("コピーしました")')
    click('#toStart');assert ev("scrollY<2")
@@ -60,7 +60,7 @@ with sync_playwright() as pw:
    click('#paper [data-mag="2"]');assert shown('.matched[data-zoom="2"]')
    assert p.locator('#paper .castOptions').count()==2
    click('#backPod a');check('n35?at=sake')
-   visit('saved');p.reload();p.wait_for_timeout(120)
+   visit('saved');p.reload();p.locator('#radioEntrance').wait_for(state='detached',timeout=20000);p.wait_for_timeout(120)
    assert shown('#listenLater [data-later="35"]') and shown('#bookmarks [data-remove="n35"]')
    click('#listenLater [data-later="35"]');click('#bookmarks [data-remove="n35"]');assert not shown('#pinDot')
    visit('top');click('#doubleFeature [data-inline="6"]')
@@ -82,14 +82,14 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errs.append(str(e)))
  p.on('console',lambda m:errs.append(m.text[:160]) if 'Content Security Policy' in m.text else None)
  p.route('**/*',intercept);ev=p.evaluate
- p.goto(base)
+ p.goto(base);p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
  from lxml import html
  expected={k:json.loads(html.parse(str(root/v['path']/'index.html'),html.HTMLParser(encoding='utf-8')).xpath('//script[@type="application/ld+json"]/text()')[0]) for k,v in table.items()}
  for w,h in [(390,844),(1366,900),(320,640),(768,1024)]:
   p.set_viewport_size({'width':w,'height':h})
   if w in (390,1366):
    for k in ('top','n35','about','contents','b35-34','m0','n97','taste','t0'):
-    p.goto(base+table[k]['path'])
+    p.goto(base+table[k]['path']);p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
     assert ev("activeKey")==k
     p.wait_for_timeout(75)
   p.evaluate("obj=>{window.testSchema=obj}",expected)
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':390,'height':844})
  p.route('**/*',intercept)
  p.add_init_script("""window.log=[];Object.defineProperty(navigator,'share',{value:async x=>window.log.push(x)});Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>window.log.push({url})}})""")
- p.goto(base+'#n35?at=eye')
+ p.goto(base+'#n35?at=eye');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
  v=p.evaluate("""async()=>{let test=0,bad=[]
  for(const [k,r] of Object.entries(KikiDirectory)){
   KikiURL.visit('#'+k)
@@ -153,7 +153,7 @@ with sync_playwright() as pw:
  return {test,bad}}""")
  print('Share tests',v)
  assert not v['bad'] and v['test']==len(table)
- p.goto(base+'taste/')
+ p.goto(base+'taste/');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
  p.click('#sameSet')
  t=p.evaluate('log.at(-1).url')
  print('taste',t)

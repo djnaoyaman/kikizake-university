@@ -6,7 +6,7 @@
  const panel=document.createElement('div')
  panel.id='radioEntrance'
  panel.setAttribute('role','status')
- panel.setAttribute('aria-label','ききざけラジオ大学　読み込み中')
+ panel.setAttribute('aria-label','『ききざけラジオ』大学　読み込み中')
  const mark=new Image(1032,480)
  mark.alt='日本酒豆知識『ききざけラジオ』大学'
  mark.fetchPriority='high'

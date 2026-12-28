@@ -21,7 +21,8 @@
       if(['mina_internal','mina_analytics_disabled','mina.kpp.internal','kpp_internal'].some(k=>localStorage.getItem(k)==='1'))return false
       if(localStorage.getItem('analytics_consent')==='denied' ||
          /(?:^|;\s*)(?:(?:mina_internal|mina_analytics_disabled|kpp_internal)=1|analytics_consent=denied)(?:;|$)/.test(document.cookie))return false
-      return !Array.from(new URLSearchParams(location.search).keys()).some(k=>/^(?:mina_internal|preview|mina_preview|gtm_debug|test|gtm_preview|gtm_auth)$/i.test(k))
+      const params=[new URLSearchParams(location.search),new URLSearchParams(location.hash.includes('?')?location.hash.split('?').slice(1).join('?'):'')]
+      return !params.some(q=>Array.from(q.keys()).some(k=>/^(?:mina_internal|preview|mina_preview|gtm_debug|test|gtm_preview|gtm_auth)$/i.test(k)))
     }catch{return false}
   }
   function consent(){
@@ -51,7 +52,7 @@
     if(!events.has(event)||!allowed(p.site_id,p.page_location))return false
     const route=publicPage.get(p.page_location)
     if(route.key!==p.content_id||route.group!==p.content_group)return false
-    const fields={page_location:p.page_location,page_referrer:'',page_title:'ききざけラジオ大学 / '+route.key,
+    const fields={page_location:p.page_location,page_referrer:'',page_title:'『ききざけラジオ』大学 / '+route.key,
       site_id:id,site_category:'culture',content_id:route.key,content_group:route.group}
     if(!boot({...fields}))return false
     if(event==='page_view')tag('set',fields)
@@ -118,9 +119,9 @@
   // 内部確認用URLから通常のページに移動しても、そのタブでは送信を再開しない。
   function flagInternal() {
     try {
-      const params = new URLSearchParams(location.search)
+      const params = [new URLSearchParams(location.search),new URLSearchParams(location.hash.includes('?')?location.hash.split('?').slice(1).join('?'):'')]
       const key = 'mina.kikizake.internal'
-      if (['mina_internal','preview','mina_preview','gtm_debug','test'].some(k => params.has(k))) {
+      if (params.some(q=>Array.from(q.keys()).some(k=>/^(?:mina_internal|preview|mina_preview|gtm_debug|test|gtm_preview|gtm_auth)$/i.test(k)))) {
         blocked = true
         sessionStorage.setItem(key, '1')
       } else if (sessionStorage.getItem(key) === '1') blocked = true
