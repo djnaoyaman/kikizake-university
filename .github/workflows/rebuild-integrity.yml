@@ -5,41 +5,90 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  group: kiki-publication-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 jobs:
   publication-integrity:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    env:
+      BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Classify the complete change and enforce common invariants
+        id: risk
+        run: python3 .mina/risk.py --base "$BASE_SHA" --profile kikizake
+      - name: Verify routing and failure cases in disposable repositories
+        if: steps.risk.outputs.level == '4'
+        run: python3 .mina/test_risk.py
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install lxml playwright==1.62.0
-      - run: |
-          sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
-          python -m playwright install --with-deps chromium webkit
-      - name: Rebuild guard and publication manifest
+      - run: python -m pip install lxml Pillow playwright==1.62.0
+      - name: Compare release ledgers and check official credits and media
+        id: scope
+        env:
+          LEVEL: ${{ steps.risk.outputs.level }}
+        run: python .mina/check_kiki.py --base "$BASE_SHA" --level "$LEVEL" --report "$RUNNER_TEMP/kiki-plan.json"
+      - name: Rebuild all modes, inject a deleted essay and verify the full publication
         run: |
           python tools/check_rebuild.py
-          python tools/verify_launch.py
+          python tools/verify_launch.py --report "$RUNNER_TEMP/kiki-publication.json"
           python check_content.py
           python sync_episodes.py --check
           for f in *.js; do node --check "$f"; done
           node tools/test_mina.js
-      - name: Full reading and layout regression
+      - name: Install both browser engines
         run: |
-          python tools/check_browser.py
-          python tools/check_layout.py
+          sudo apt-get update
+          sudo apt-get install -y fonts-noto-cjk
+          python -m playwright install --with-deps chromium webkit
+      - name: Verify layout in WebKit and Chromium
+        env:
+          KIKI_LAYOUT_WIDTHS: ${{ steps.scope.outputs.widths }}
+        run: python tools/check_layout.py
+      - name: Verify each affected route directly
+        if: steps.scope.outputs.full_browser == 'false'
+        run: python .mina/check_kiki.py --focus "$RUNNER_TEMP/kiki-plan.json"
+      - name: Full reading and interaction regression
+        if: steps.scope.outputs.full_browser == 'true'
+        run: python tools/check_browser.py
       - name: Radio page regression
+        if: steps.scope.outputs.radio == 'true'
         run: |
           python tools/check_radio.py
           python tools/check_radio_design.py
       - name: Square editorial cards are preserved by generation
+        if: steps.scope.outputs.cards == 'true'
         run: |
           work=$(mktemp -d)
           python tools/cards.py --only-cards --out "$work" e4 e5 e6 e7 e8 e9 e10 e11 e12 e13
           for key in e4 e5 e6 e7 e8 e9 e10 e11 e12 e13; do cmp "cards/$key.jpg" "$work/$key.jpg"; done
+      - name: Save publication evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kiki-publication
+          path: |
+            ${{ runner.temp }}/mina-risk.json
+            ${{ runner.temp }}/kiki-plan.json
+            ${{ runner.temp }}/kiki-publication.json
+          if-no-files-found: warn
+          retention-days: 30
+  verify-public:
+    name: Compare public files after push
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 .mina/live.py
