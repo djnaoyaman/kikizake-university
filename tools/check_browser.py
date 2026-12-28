@@ -60,7 +60,7 @@ with sync_playwright() as pw:
    click('#paper [data-mag="2"]');assert shown('.matched[data-zoom="2"]')
    assert p.locator('#paper .castOptions').count()==2
    click('#backPod a');check('n35?at=sake')
-   visit('saved');p.reload();p.wait_for_timeout(120)
+   visit('saved');p.reload();p.locator('#radioEntrance').wait_for(state='detached',timeout=20000);p.wait_for_timeout(120)
    assert shown('#listenLater [data-later="35"]') and shown('#bookmarks [data-remove="n35"]')
    click('#listenLater [data-later="35"]');click('#bookmarks [data-remove="n35"]');assert not shown('#pinDot')
    visit('top');click('#doubleFeature [data-inline="6"]')
@@ -89,7 +89,7 @@ with sync_playwright() as pw:
   p.set_viewport_size({'width':w,'height':h})
   if w in (390,1366):
    for k in ('top','n35','about','contents','b35-34','m0','n97','taste','t0'):
-    p.goto(base+table[k]['path'])
+    p.goto(base+table[k]['path']);p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
     assert ev("activeKey")==k
     p.wait_for_timeout(75)
   p.evaluate("obj=>{window.testSchema=obj}",expected)
@@ -140,7 +140,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':390,'height':844})
  p.route('**/*',intercept)
  p.add_init_script("""window.log=[];Object.defineProperty(navigator,'share',{value:async x=>window.log.push(x)});Object.defineProperty(navigator,'clipboard',{value:{writeText:async url=>window.log.push({url})}})""")
- p.goto(base+'#n35?at=eye')
+ p.goto(base+'#n35?at=eye');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
  v=p.evaluate("""async()=>{let test=0,bad=[]
  for(const [k,r] of Object.entries(KikiDirectory)){
   KikiURL.visit('#'+k)
@@ -153,7 +153,7 @@ with sync_playwright() as pw:
  return {test,bad}}""")
  print('Share tests',v)
  assert not v['bad'] and v['test']==len(table)
- p.goto(base+'taste/')
+ p.goto(base+'taste/');p.locator('#radioEntrance').wait_for(state='detached',timeout=20000)
  p.click('#sameSet')
  t=p.evaluate('log.at(-1).url')
  print('taste',t)
