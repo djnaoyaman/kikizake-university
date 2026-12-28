@@ -65,7 +65,11 @@ def check_partners(page, selector):
     assert partners.locator("img").count() == 2
     assert partners.locator('a[href="https://note.com/shiwa_kingyo"]').count() == 1
     assert partners.locator('a[href="https://lypo-c.shop/collections/mineralion"]').count() == 1
-    assert "Roots&Hoofs" in partners.inner_text()
+    expected_names = ["紫波金魚", "MINERALion", "Roofs&Hoofs"]
+    expected_companies = ["（株式会社フライング・ブレイン）", "（株式会社スピック）", "（株式会社吉田ファーム）"]
+    assert partners.locator(".airPartnerName").all_inner_texts() == expected_names
+    assert partners.locator(".airPartnerCompany").all_inner_texts() == expected_companies
+    assert all(partners.locator(".airPartnerName").nth(i).is_visible() for i in range(3))
 
 
 def check_media(page, prefix):

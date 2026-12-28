@@ -335,8 +335,9 @@
 .airPartnerShiwa{width:152px}
 .airPartnerMineral{width:min(100%,200px)}
 .airPartnerMark b{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.035em}
-.airPartnerName{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.airPartnerCompany{font-size:14px;color:var(--whisper);overflow-wrap:anywhere;text-wrap:balance;align-self:start}
+.airPartnerCaption{display:flex;flex-direction:column;gap:3px;min-width:0;align-self:start}
+.airPartnerName{display:block;font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.airPartnerCompany{font-size:14px;color:var(--whisper);overflow-wrap:anywhere;text-wrap:balance;align-self:stretch}
 #radio .airPartners a[target]:after{position:absolute;right:0;top:0;margin:0}
 #originalPage main .airPartners a+a{margin-left:0}
 #originalPage .airPartners a{text-decoration:none}
@@ -353,7 +354,8 @@
  .airPartners{grid-template-columns:1fr;gap:0}
  .airPartners>*{grid-template-columns:minmax(0,146px) minmax(0,1fr);grid-template-rows:auto;min-height:136px;gap:clamp(12px,3.5vw,26px);padding:14px 10px 14px 0;text-align:left}
  .airPartners>*+*{border-top:1px solid var(--rule)}
- .airPartnerCompany{align-self:center}
+ .airPartnerCaption{align-self:center}
+ .airPartnerCompany{align-self:auto}
  .airPartnerMark{min-height:104px}
  .airPartnerShiwa{width:min(100%,130px)}
  .airPartnerMineral{width:min(100%,146px)}
