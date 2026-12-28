@@ -70,6 +70,14 @@ def check_partners(page, selector):
     assert partners.locator(".airPartnerName").all_inner_texts() == expected_names
     assert partners.locator(".airPartnerCompany").all_inner_texts() == expected_companies
     assert all(partners.locator(".airPartnerName").nth(i).is_visible() for i in range(3))
+    # 会社名の途中改行・クリッピングを生じさせない。生HTML/JS描画の両方でチェック。
+    bad_companies = partners.locator(".airPartnerCompany").evaluate_all("""els =>
+        els.filter(e => {
+            const r = e.getBoundingClientRect(), line = parseFloat(getComputedStyle(e).lineHeight);
+            return r.height > line + 1 || e.scrollWidth > e.clientWidth + 1
+                || r.left < -1 || r.right > innerWidth + 1;
+        }).map(e => e.textContent)""")
+    assert not bad_companies, (page.viewport_size, bad_companies)
 
 
 def check_media(page, prefix):
@@ -225,7 +233,7 @@ def run(browser, mobile):
     check_partners(raw_page, "#originalPage .airPartners")
     check_media(raw_page, "#originalPage")
     raw.close()
-    for width in ((320, 402, 390) if mobile else (768, 1024, 1366)):
+    for width in ((320, 360, 375, 390, 402, 430) if mobile else (768, 1024, 1121, 1366)):
         check_layout(page, width, 844)
     check_routes(page, card)
     check_player(page, embeds)
