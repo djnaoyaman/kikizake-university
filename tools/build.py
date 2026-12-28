@@ -43,6 +43,7 @@ chapters={
  'saved':'あとで聴きたい回と、しおりを挟んだ記事をこのブラウザに保存できます。前に開いた番組にもここから戻れます。',
  'contents':'『ききざけラジオ』の各回の学び、お酒の図書館、酒蔵名鑑、流域図、聴き比べ選集など、副読本の全体を見渡す目次。',
  'comparison':'お酒の図書館から二本を選び、ラベルに書かれたことや、番組での味の表現を隣り合わせで読めます。',
+ 'radio':'岩手県紫波町から届く日本酒豆知識『ききざけラジオ』。語り手の須川翔太、池田寛人、中畑友歌、石川紋萌と、番組の配信先、制作陣、パートナーを紹介します。',
  'about':'ポッドキャスト『ききざけラジオ』と非公式副読本の関係、記事の読み方、ラベルの描き起こし、地図の資料と出典について。',
  'taste':'銘柄を伏せた二本の酒を、香り、口に含んだ瞬間、あと味の順で聴き比べる。指で譜面をなぞると、番組の言葉が現れます。'}
 paths={'notes':'episodes','kura':'breweries','flavor':'flavors','find':'search','mix':'playlists','dinner':'table'}
@@ -114,6 +115,11 @@ def page_contents(k):
   if k=='labels':index=list(data)
   if k in ('taste','apple','comparison'):index=['n95','n97','b95-74','b97-76','sake']
   if k=='quiz':index=['terms','flavor','lineage','notes']
+  if k=='radio':
+   profile=deepcopy(source[k])
+   for el in profile.xpath('.//button|./div[@class="trail"]'):el.drop_tree()
+   for a in profile.xpath('.//a[starts-with(@href,"#")]'):a.set('href',local(a.get('href')))
+   return ''.join(render(el) for el in profile)
   if k=='about':
    return ''.join(render(p) for p in source[k].xpath('.//h3|.//p'))
   return f'<p>{esc(r["description"])}</p><ul>'+''.join('<li>'+anchor(i)+'</li>' for i in index)+'</ul>'
@@ -164,7 +170,7 @@ def ld(k):
  r=routes[k];u=absolute(k);sec=r['section']
  kind='Article' if k in stories else 'CollectionPage'
  if k=='top':kind='WebSite'
- elif k=='about':kind='AboutPage'
+ elif k in ('about','radio'):kind='AboutPage'
  elif k in ('saved','find','comparison','quiz','taste','apple'):kind='WebPage'
  elif k in stories and sec in ('terms','flavor'):kind='DefinedTerm'
  x={'@context':'https://schema.org','@type':kind,'url':u,'@id':u+'#main','name':r['name'],'description':r['description'],'inLanguage':'ja','image':{'@type':'ImageObject','url':BASE+'cards/'+k+'.jpg','width':1200,'height':630,'caption':r['name']}}
@@ -218,6 +224,7 @@ urls=[]; brief=['# '+SITE,'','> '+chapters['top'],'','番組とは独立した�
 for k,r in routes.items():
  body=page_contents(k)
  nav=anchor(r['section']) if k!=r['section'] else anchor('top','巻頭')
+ if k in ('top','contents','about','notes','find'):nav+='　'+anchor('radio','番組紹介')
  article=f'<main class="paperText"><nav>{nav}</nav><h1>{esc(r["name"])}</h1>{body}</main>'
  markup=article_head(k)+styles+scripts+'</head><body><div id="originalPage">'+intro+article+f'<footer>{anchor("top","巻頭")}　{anchor("notes")}　{anchor("sake")}　{anchor("about")}</footer></div></body></html>\n'
  emit(r['path']+'index.html',markup)

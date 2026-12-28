@@ -161,7 +161,7 @@ def compose(key, row, refs, plates):
             labels={"sake":["b35-34","b35-31","b23-19","b35-32"],"labels":["b95-74","b8-5","b29-25","b16-13"],
                     "kura":["b2-0","b35-34","b98-77","b3-1"],
                     "notes":["b6-4","b95-74","b35-32","b96-75"]}[key]
-        elif key in ("terms","taste","about","essays","contents"):kind="dark"
+        elif key in ("terms","taste","about","radio","essays","contents"):kind="dark"
     else:
         heading=art.find('.//h3').text_content()
         text=lambda x:next((y.text_content().strip() for y in art.xpath(x)),"")

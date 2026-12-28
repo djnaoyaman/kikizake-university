@@ -221,3 +221,115 @@
 @media(max-width:380px){.castEntry>b{font-size:27px}}
 
 @media(max-width:389px){#notes .chapter.indexTitle h2{font-size:6.35vw;letter-spacing:-.04em}}
+
+/* 番組紹介。学内の紺と朱、利き猪口の蛇の目を欧文の O に。 */
+.radioDoor{color:var(--lacquer);font:700 14px/1.6 var(--sans);display:inline-flex;align-items:center;gap:.5em;min-height:42px}
+.radioDoor:after,.airNotes>a:after,.airSample a:after{content:"→";font-family:var(--sans)}
+.radioDoor:hover,.onAir .radioDoor:hover{color:var(--navy);text-decoration:underline}
+.onAir span{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.onAir .radioDoor{margin-left:12px;font-size:inherit;padding:0}
+#radio{color:var(--navy);padding-bottom:clamp(40px,6vw,96px)}
+#radio .trail{border-color:var(--navy);padding-block:7px;font-size:14px}
+.airCover{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6%;align-items:center;padding-block:clamp(35px,5vw,78px)}
+.airArt img{display:block;width:100%;height:auto}
+.airTitle .airLocation{font:700 13px/1.5 var(--sans);letter-spacing:.055em;color:var(--lacquer)}
+.airTitle h2{font:700 clamp(37px,4.15vw,63px)/1.25 var(--min);letter-spacing:-.05em;margin:22px 0}
+.airTitle h2 small{display:block;font-size:.32em;letter-spacing:.14em;margin-bottom:4px}
+.airTitle h2+p{font:700 clamp(17px,1.6vw,23px)/1.62 var(--min);letter-spacing:.025em}
+.airTitle p:last-child{font-size:clamp(14px,1.09vw,16px);line-height:1.95;color:var(--ink);margin-top:16px}
+.airSample,.airPlatforms{display:flex;align-items:center;gap:clamp(12px,2.5vw,44px);border-top:1px solid var(--navy);padding:18px 0}
+.airSample button{display:flex;align-items:center;justify-content:center;gap:15px;padding:14px 24px;font:700 16px/1.55 var(--sans);background:var(--lacquer);color:white}
+.airSample i{border-block:8px solid transparent;border-left:13px solid}
+.airSample button:hover{background:var(--navy)}
+.airSample div{font:700 clamp(17px,1.6vw,23px)/1.6 var(--min)}
+.airSample b,.airSample time{font:700 14px/1.35 var(--sans);margin-inline-end:10px}
+.airSample time{font-weight:400;color:var(--whisper);margin-inline:12px 0;font-variant-numeric:tabular-nums}
+.airSample a,.airNotes>a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-left:auto;font-size:15px;font-weight:700}
+.airSample a:after,.airNotes>a:after{color:var(--lacquer)}
+.airPlatforms{justify-content:space-between;padding:12px 0}
+.airPlatforms strong{font-size:14px}
+.airPlatforms a{font:700 clamp(18px,1.65vw,25px)/1.4 var(--latin);letter-spacing:-.04em;padding:11px 0}
+#radio a[target]:after{content:"↗";display:inline-block;margin-left:.42em;font:500 .84em/1.2 var(--sans);color:var(--lacquer);vertical-align:top}
+.airRow{display:grid;grid-template-columns:25% minmax(0,1fr);gap:4%;padding:clamp(34px,4.4vw,78px) 0;border-top:1px solid var(--navy)}
+.airRow h3{font-size:clamp(24px,2.4vw,36px);line-height:1.45;letter-spacing:.015em}
+.airCast{display:grid;grid-template-columns:1fr 1fr;gap:28px 6%}
+.airCast>div:nth-child(n+3){border-top:1px solid var(--rule);padding-top:30px}
+.airCast h4{font:700 clamp(25px,2.5vw,39px)/1.4 var(--min);letter-spacing:.06em}
+.airCast p,.airPost p{color:var(--whisper);line-height:1.7;font-size:15px;margin-top:10px}
+.airCast a{display:inline-block;font:700 15px/1.3 var(--latin);padding:14px 0 8px}
+.airNotes p{font:500 clamp(17px,1.45vw,21px)/2 var(--min);max-width:35em;margin-bottom:26px;color:var(--ink)}
+.airNotes p a,.airFoot a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--lacquer)}
+.airNotes>a{padding:14px 0;border-top:1px solid var(--rule);font-size:17px}
+.airLinks a,.airRow dl>div{display:flex;align-items:baseline;padding:19px 0;border-top:1px solid var(--rule);gap:12px}
+.airLinks a:first-child,.airRow dl>div:first-child{border:0;padding-top:3px}
+.airLinks b{font-size:17px}
+.airLinks span{margin-left:auto;font:700 17px/1.2 var(--latin);letter-spacing:-.02em}
+#radio .airLinks a:after{margin-left:0;font-size:15px}
+.airRow dl,.airRow dd{margin:0}
+.airRow dt{font-size:14px;color:var(--whisper);min-width:max(38%,13em)}
+.airRow dd{font-size:18px;font-weight:700}
+.airPartners{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.airPartners>*{display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;line-height:1.6}
+.airPartners b{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.035em}
+.airPartners span{order:2;flex-basis:100%;margin-top:9px;font-size:14px;color:var(--whisper)}
+.airPost p{margin:0 0 8px}
+.airPost a{font:700 clamp(18px,3.3vw,48px)/1.4 var(--latin);letter-spacing:-.04em}
+.airFoot{border-top:1px solid var(--navy);padding-top:20px;font-size:13px;color:var(--whisper)}
+.airFoot a{margin-left:1em;display:inline-block}
+#radio a:hover{color:var(--lacquer)}
+@media(max-width:960px){
+ .onAir span{padding-top:0;gap:0}
+ .airCover{grid-template-columns:1.1fr 1fr;gap:5%}
+ .airRow{grid-template-columns:21% minmax(0,1fr)}
+ .airSample button{font-size:14px;padding:12px 16px}
+ .airSample a{font-size:14px;gap:6px}
+ .airPartners{grid-template-columns:1fr;gap:25px}
+ .airPartners span{margin-top:0}
+}
+@media(max-width:760px){
+ .airCover{display:block;padding:28px 0}
+ .airArt{max-width:460px;margin:0 auto 28px}
+ .airTitle h2{font-size:clamp(36px,11.3vw,51px);margin:18px 0 14px}
+ .airTitle h2 small{font-size:15px}
+ .airTitle .airLocation{font-size:12px}
+ .airTitle h2+p{font-size:clamp(16px,4.8vw,22px)}
+ .airTitle p:last-child{font-size:15px;line-height:1.86;margin-top:12px}
+ .airSample{display:grid;grid-template-columns:auto 1fr;gap:12px 8px}
+ .airSample div{grid-column:1/-1;grid-row:1;font-size:clamp(15px,4vw,18px)}
+ .airSample time{float:right;line-height:2;margin:0}
+ .airSample b,.airSample time{font-size:12px;margin-right:0}
+ .airSample button{padding:12px 14px;gap:8px}
+ .airSample a{font-size:13px;gap:4px}
+ .airPlatforms{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
+ .airPlatforms strong{grid-column:1/-1;margin-bottom:3px;color:var(--whisper);font-size:13px}
+ .airPlatforms a{font-size:clamp(16px,4.45vw,20px)}
+ .airRow{display:block;padding:26px 0 34px}
+ .airRow h3{font-size:20px;margin-bottom:24px;color:var(--lacquer)}
+ .airCast{display:block}
+ .airCast>div{position:relative}
+ .airCast>div+div,.airCast>div:nth-child(n+3){border-top:1px solid var(--rule);margin-top:21px;padding-top:21px}
+ .airCast a{position:absolute;right:0;top:-4px;min-width:44px;text-align:right}
+ .airCast>div+div a{top:17px}
+ .airCast p{font-size:14px;margin-top:6px}
+ .airNotes>a{font-size:15px}
+ .airLinks a,.airRow dl>div{gap:6px;padding:16px 0}
+ .airLinks b,.airLinks span{font-size:14px}
+ .airLinks span{white-space:nowrap}
+ .airRow dl>div{display:block}
+ .airRow dt{font-size:13px}
+ .airRow dd{font-size:17px}
+ .airPartners b{font-size:22px}
+ .airPost p{font-size:14px}
+ .airPost a{font-size:clamp(18px,5.7vw,33px)}
+ .airFoot a{display:block;margin:10px 0 0}
+}
+@media(max-width:370px){
+ .onAir .radioDoor{margin-left:0}
+ .airSample a{font-size:12px}
+ .airSample button{padding-inline:9px;font-size:13px}
+ .airLinks a{display:grid;grid-template-columns:1fr auto 1fr;gap:0 6px}
+ .airLinks b{grid-column:1/-1}
+ .airLinks span{margin:0}
+}
+.airNotes p a{white-space:nowrap}
+.airNotes p{text-wrap:pretty}

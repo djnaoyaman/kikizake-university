@@ -608,11 +608,19 @@ id('nextCover').onclick=()=>turn(current+1)
 let tx,ty
 $('.jackets').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true})
 $('.jackets').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))turn(current+(dx<0?1:-1))},{passive:true})
+const program=id('radio')
+const programIndex=program&&{
+ key:'radio',sec:'radio',title:program.dataset.label,label:'番組紹介',sub:'語り手と配信先',numbers:[],
+ priority:norm('番組紹介 語り手 配信先 '+all('.airCast h4',program).map(e=>e.textContent.replace(/\s/g,'')).join(' ')),
+ search:norm('番組紹介 ポッドキャスト '+program.textContent+' '+program.textContent.replace(/\s/g,''))
+}
 let scope=''
 function search(){
  const q=id('seek').value,parts=tokens(q),pool=[...shelf.values()]
+ // 「OFFICE SCENE 8」の数字は社名の一部。回番号だけの検索には番組紹介を混ぜない。
+ if(programIndex&&parts.some(w=>!/^#?\d+$/.test(w))&&parts.every(w=>programIndex.search.includes(w)))pool.unshift(programIndex)
  const rank=o=>o.priority===norm(q)?4:parts.some(w=>o.priority.includes(w))?2:1
- const hits=parts.length?pool.filter(o=>fits(o,parts)).sort((a,b)=>rank(b)-rank(a)):[]
+ const hits=parts.length?pool.filter(o=>o===programIndex||fits(o,parts)).sort((a,b)=>rank(b)-rank(a)):[]
  const cats=[...new Set(hits.map(o=>o.sec))]
  if(!cats.includes(scope))scope=''
  id('resultTabs').innerHTML=!parts.length||!hits.length?'':['',...cats].map(k=>'<button data-scope="'+k+'" aria-pressed="'+(scope===k)+'">'+(k?id(k).dataset.label:'すべて')+' <small>'+(k?hits.filter(o=>o.sec===k).length:hits.length)+'</small></button>').join('')

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4283 1490" fill="#10244a">
+ <title>KIKIZAKE RADIO</title>
+ <g>
+    <defs>
+     <path id="K" d="M0 0H166V294L429 0H638L361 294L652 700H445L247 416L166 500V700H0Z"/>
+     <path id="I" d="M0 0H163V700H0Z"/>
+     <path id="A" fill-rule="evenodd" d="M0 700L248 0H445L694 700H517L475 568H213L171 700ZM254 437H434L344 152Z"/>
+    </defs>
+    <use href="#K"/><use href="#I" x="680"/><use href="#K" x="894"/><use href="#I" x="1574"/>
+    <path d="M1776 0H2348V130L1989 559H2348V700H1769V570L2127 141H1776Z"/>
+    <use href="#A" x="2356"/><use href="#K" x="3070"/>
+    <path d="M3750 0H4278V138H3913V276H4249V408H3913V562H4283V700H3750Z"/>
+   </g>
+ <g transform="translate(0 780)">
+     <path fill-rule="evenodd" d="M0 0H332C501 0 602 82 602 226Q602 374 475 428L638 700H449L311 459H166V700H0ZM166 135V328H316Q435 328 435 230Q435 135 316 135Z"/>
+     <use href="#A" x="645"/>
+     <path fill-rule="evenodd" d="M1359 0H1640C1860 0 2001 128 2001 350S1860 700 1640 700H1359ZM1524 143V557H1631Q1831 557 1831 350T1631 143Z"/>
+     <use href="#I" x="2040"/>
+
+  <g transform="translate(2607 350)">
+   <circle r="357"/><circle r="226" fill="white"/><circle r="174"/><circle r="110" fill="white"/><circle r="59" fill="#b32a15"/>
+  </g>
+  <g fill="#b32a15"><rect x="3113" y="298" width="36" height="104" rx="18"/><rect x="3194" y="256" width="36" height="188" rx="18"/><rect x="3275" y="135" width="36" height="430" rx="18"/><rect x="3356" y="224" width="36" height="252" rx="18"/><rect x="3437" y="70" width="36" height="560" rx="18"/><rect x="3518" y="-2" width="36" height="704" rx="18"/><rect x="3599" y="140" width="36" height="420" rx="18"/><rect x="3680" y="263" width="36" height="174" rx="18"/><rect x="3761" y="171" width="36" height="358" rx="18"/><rect x="3842" y="86" width="36" height="528" rx="18"/><rect x="3923" y="214" width="36" height="272" rx="18"/><rect x="4004" y="280" width="36" height="140" rx="18"/><rect x="4085" y="227" width="36" height="246" rx="18"/><rect x="4166" y="286" width="36" height="128" rx="18"/><rect x="4247" y="318" width="36" height="64" rx="18"/></g>
+ </g>
+</svg>

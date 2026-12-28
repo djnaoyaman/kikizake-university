@@ -57,7 +57,7 @@ window.KikiURL=(()=>{
  function metadata(key,r,url,image){
   if(initial.url===url)return initial
   const story=key!==r.section
-  const kind=key==='top'?'WebSite':key==='about'?'AboutPage':
+  const kind=key==='top'?'WebSite':(key==='about'||key==='radio')?'AboutPage':
    ['saved','find','comparison','quiz','taste','apple'].includes(key)?'WebPage':
    !story?'CollectionPage':['terms','flavor'].includes(r.section)?'DefinedTerm':'Article'
   const x={'@context':'https://schema.org','@type':kind,url,'@id':url+'#main',name:r.name,
