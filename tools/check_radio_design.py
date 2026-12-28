@@ -80,6 +80,26 @@ def check_partners(page, selector):
     assert not bad_companies, (page.viewport_size, bad_companies)
 
 
+def check_prose(page, prefix):
+    paragraphs = page.locator(prefix + " :is(.airNotes, .airCast > div) > p")
+    assert paragraphs.count() == 8
+    # スマホでは本文の枠を使い切れること。短い語句はまとめて折り返す。
+    errors = paragraphs.evaluate_all("""items => items.flatMap(p => {
+        const style = getComputedStyle(p), box = p.getBoundingClientRect();
+        const parent = p.parentElement.getBoundingClientRect();
+        if (/pretty|balance|nowrap/.test(style.textWrapStyle || style.textWrap) ||
+            p.scrollWidth > p.clientWidth + 1 ||
+            (innerWidth <= 760 && (box.width < parent.width - 1 ||
+             [...p.querySelectorAll('br')].some(br => getComputedStyle(br).display !== 'none'))))
+            return [p.textContent];
+        for (const word of p.querySelectorAll('.airKeep')) {
+            if (word.getClientRects().length > 1) return [word.textContent];
+        }
+        return [];
+    })""")
+    assert not errors, (page.viewport_size, errors)
+
+
 def check_media(page, prefix):
     platforms = page.locator(prefix + " .airPlatforms")
     cover = page.locator(prefix + " .airCover")
@@ -120,6 +140,7 @@ def check_layout(page, width, height):
         }).map(el => el.outerHTML.slice(0, 100))""")
     assert not bad and page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, bad)
     check_partners(page, "#radio .airPartners")
+    check_prose(page, "#radio")
     check_media(page, "#radio")
     if width in (390, 1366):
         button = page.locator('#radio [data-inline="2"]').bounding_box()
@@ -231,6 +252,7 @@ def run(browser, mobile):
     raw_page = raw.new_page()
     raw_page.goto(LOCAL + "radio/")
     check_partners(raw_page, "#originalPage .airPartners")
+    check_prose(raw_page, "#originalPage")
     check_media(raw_page, "#originalPage")
     raw.close()
     for width in ((320, 360, 375, 390, 402, 430) if mobile else (768, 1024, 1121, 1366)):
