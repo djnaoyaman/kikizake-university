@@ -273,9 +273,21 @@
 .airSample time{margin-left:auto;font:400 .95em/1 var(--latin);letter-spacing:.05em;font-variant-numeric:tabular-nums}
 .airSample a{display:flex;align-items:center;justify-content:flex-end;gap:12px;font:600 14px/1.5 var(--sans);min-height:44px;width:fit-content;margin-left:auto}
 .airSample a:after,.airNotes>a:after{color:var(--lacquer)}
-.airPlatforms{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--navy);padding:10px 0}
-.airPlatforms strong{font-size:14px}
-.airPlatforms a{font:700 clamp(17px,1.7vw,25px)/1.4 var(--latin);letter-spacing:-.035em;padding:12px 0}
+.airPlatforms,.airSocial{display:grid;align-items:center;border-block:1px solid var(--navy);gap:0 12px;padding:7px 0}
+.airPlatforms{grid-template-columns:auto repeat(4,minmax(0,1fr));margin-bottom:8px}
+.airPlatforms strong,.airSocial strong{font:700 13px/1.4 var(--sans);white-space:nowrap}
+.airPlatforms a,.airSocial a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:5px 3px;text-decoration:none}
+.airPlatforms a{font:700 clamp(13px,1.35vw,19px)/1.2 var(--latin);letter-spacing:-.025em}
+.airPlatforms img,.airSocial img{flex:none;display:block;width:24px;height:24px;object-fit:contain}
+.airPlatforms .airAmazon img{width:min(100%,110px);height:auto;max-height:34px}
+.airPlatforms a:hover,.airPlatforms a:focus-visible,.airSocial a:hover,.airSocial a:focus-visible{background:#10244a0a;text-decoration:underline;text-underline-offset:4px}
+.airSocial{grid-template-columns:auto 1fr 1.4fr;border-bottom:0;padding-block:10px;margin-bottom:0}
+.airSocial a{justify-content:flex-start;gap:10px}
+.airSocial a span{min-width:0}
+.airSocial b,.airSocial small{display:block}
+.airSocial b{font:700 14px/1.5 var(--sans)}
+.airSocial small{font:500 12px/1.45 var(--latin);color:var(--whisper);overflow-wrap:anywhere}
+#radio .airPlatforms a[target]:after,#radio .airSocial a[target]:after{margin-left:0;flex:none;font-size:12px}
 #radio a[target]:after{content:"↗";display:inline-block;margin-left:.42em;font:500 .84em/1.2 var(--sans);color:var(--lacquer);vertical-align:top}
 .airRow{display:grid;grid-template-columns:24% minmax(0,1fr);gap:4%;padding:clamp(34px,4.4vw,72px) 0;border-top:1px solid var(--navy)}
 .airRow h3{font-size:clamp(24px,2.35vw,36px);line-height:1.45;letter-spacing:.01em}
@@ -350,15 +362,18 @@
 @media(max-width:760px){
  #radio .trail{padding-block:0;font-size:13px}
  .airCover{display:block;padding:6px 0 8px}
- .airCover .airArt{width:min(73vw,355px);margin:0 auto clamp(18px,5vw,27px)}
+ .airCover .airArt{width:clamp(228px,64vw,325px);margin:0 auto clamp(12px,3vw,22px)}
  .airTitle h2{font-size:clamp(32px,10.5vw,56px);text-align:center}
  .airTitle>p{text-align:center;font-size:clamp(12px,3.45vw,16px);letter-spacing:0}
  .airSample p{font-size:clamp(16px,4.8vw,23px);letter-spacing:0}
  .airSample button,#originalPage .airSample .airExternal{padding:12px 17px}
  .airSample a{font-size:13px}
- .airPlatforms{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}
- .airPlatforms strong{grid-column:1/-1;color:var(--whisper);font-size:13px}
- .airPlatforms a{font-size:clamp(16px,4.45vw,20px)}
+ .airPlatforms,.airSocial{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px;padding:5px 0}
+ .airPlatforms strong,.airSocial strong{grid-column:1/-1;color:var(--whisper);font-size:12px}
+ .airPlatforms a{justify-content:flex-start;font-size:clamp(13px,3.6vw,16px);gap:6px;padding-block:4px}
+ .airPlatforms img,.airSocial img{width:22px;height:22px}
+ .airSocial{grid-template-columns:1fr;padding-block:10px}
+ .airSocial a{min-height:52px}
  .airRow{display:block;padding:28px 0 33px}
  .airRow h3{font-size:20px;margin-bottom:24px;color:var(--lacquer)}
  .airCast>div:not(.airNotes){column-gap:8px;padding-bottom:21px}
@@ -399,9 +414,9 @@
 }
 /* JavaScript なしの本文でもジャケットと二本の位置を保つ。 */
 #originalPage .airCover div,#originalPage .airRow div{margin:0}
-#originalPage main :is(.airPair,.airPlatforms,.airNotes) a+a{margin-left:0}
+#originalPage main :is(.airPair,.airPlatforms,.airSocial,.airNotes) a+a{margin-left:0}
 #originalPage .airPair .repro{margin:0!important}
-#originalPage .airPlatforms,#originalPage .airRow{font-family:var(--sans)}
+#originalPage .airPlatforms,#originalPage .airSocial,#originalPage .airRow{font-family:var(--sans)}
 #originalPage .airCast .airCue{text-decoration:none}
 #originalPage .airSample a{margin-left:auto}
 #originalPage .airSample .airExternal:after{content:none}

@@ -68,6 +68,35 @@ def check_partners(page, selector):
     assert "Roots&Hoofs" in partners.inner_text()
 
 
+def check_media(page, prefix):
+    platforms = page.locator(prefix + " .airPlatforms")
+    cover = page.locator(prefix + " .airCover")
+    assert platforms.bounding_box()["y"] < cover.bounding_box()["y"]
+    expected = {
+        "spotify.svg": "https://open.spotify.com/show/6XcYMkKE9wljxYx8F1yobD",
+        "applepodcasts.svg": "https://podcasts.apple.com/jp/podcast/id1790570706",
+        "amazonmusic.png": "https://music.amazon.co.jp/podcasts/f66bd558-4e13-4ddc-bb85-df0dbf434a34/",
+        "youtube.svg": "https://www.youtube.com/@hajimari_sakagura",
+    }
+    assert platforms.locator("a").count() == 4
+    for file, url in expected.items():
+        link = platforms.locator(f'a[href="{url}"]')
+        img = link.locator(f'img[src="radio/media/{file}"]')
+        assert img.count() == 1 and img.evaluate("async i => {await i.decode(); return i.naturalWidth > 0}")
+        rect = link.bounding_box()
+        assert rect and rect["height"] >= 44
+    social = page.locator(prefix + " .airSocial")
+    assert social.bounding_box()["y"] >= cover.bounding_box()["y"] + cover.bounding_box()["height"] - 1
+    assert social.locator("a").count() == 2
+    for account in ("kikisake_hajimari", "hajimarino_gakko"):
+        link = social.locator(f'a[href="https://www.instagram.com/{account}/"]')
+        assert link.count() == 1 and "@" + account in link.inner_text()
+        assert link.locator('img[src="radio/media/instagram.svg"]').evaluate("async i => {await i.decode(); return i.naturalWidth > 0}")
+        assert link.bounding_box()["height"] >= 44
+        assert page.locator(prefix + f' a[href="https://www.instagram.com/{account}/"]').count() == 1
+    assert platforms.evaluate("e => [...e.querySelectorAll('a')].every(a => a.scrollWidth <= a.clientWidth + 1)")
+
+
 def check_layout(page, width, height):
     page.set_viewport_size({"width": width, "height": height})
     page.evaluate("document.fonts.ready")
@@ -79,6 +108,7 @@ def check_layout(page, width, height):
         }).map(el => el.outerHTML.slice(0, 100))""")
     assert not bad and page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, bad)
     check_partners(page, "#radio .airPartners")
+    check_media(page, "#radio")
     if width in (390, 1366):
         button = page.locator('#radio [data-inline="2"]').bounding_box()
         assert button and button["height"] >= 44 and button["y"] + button["height"] <= height, button
@@ -189,6 +219,7 @@ def run(browser, mobile):
     raw_page = raw.new_page()
     raw_page.goto(LOCAL + "radio/")
     check_partners(raw_page, "#originalPage .airPartners")
+    check_media(raw_page, "#originalPage")
     raw.close()
     for width in ((320, 402, 390) if mobile else (768, 1024, 1366)):
         check_layout(page, width, 844)
