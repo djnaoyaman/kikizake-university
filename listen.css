@@ -305,7 +305,9 @@
 .airCue time:after,.airPair a>span:last-child:after{content:"↗";margin-left:.75em;font-family:var(--sans)}
 .airCue:is(:hover,:focus-visible) span{color:var(--navy)}
 .airCast .airNotes{padding-top:26px}
-.airNotes p{font:500 clamp(17px,1.44vw,21px)/1.95 var(--min);max-width:35em;margin:0 0 1em;color:var(--ink);text-wrap:pretty}
+.airNotes p{font:500 clamp(17px,1.44vw,21px)/1.95 var(--min);max-width:35em;margin:0 0 1em;color:var(--ink)}
+.airNotes p,.airCast>div:not(.airNotes)>p{text-wrap:wrap}
+.airRow .airKeep{white-space:nowrap}
 .airNotes h4{font:700 clamp(25px,3.2vw,47px)/1.4 var(--min);letter-spacing:-.055em;margin:0 0 .6em -.42em}
 .airNotes>a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px;border-top:1px solid var(--rule);padding:14px 0;font:700 17px/1.55 var(--sans)}
 .airPair{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--navy)}
@@ -393,16 +395,16 @@
  .airCast>div:not(.airNotes){column-gap:8px;padding-bottom:21px}
  .airCast>div+div:not(.airNotes){padding-top:21px}
  .airCast small{font-size:12px;margin-top:4px}
- .airCast>div:not(.airNotes)>p{max-width:24em;text-wrap:pretty}
  .airCast h4{font-size:25px}
- .airCast>div:not(.airNotes)>p{grid-column:1/-1;font-size:16px;line-height:1.74}
+ .airCast>div:not(.airNotes)>p{grid-column:1/-1;line-height:1.74}
+ .airCast>div:not(.airNotes)>p br{display:none}
  .airCast>div>a[target]{font-size:14px}
  .airCue{grid-row:1/3;min-height:70px}
  .airCue span{font-size:12px}
  .airCue b{font-size:clamp(43px,12.4vw,61px)}
  .airCue time{font-size:13px}
  .airNotes h4{font-size:clamp(21px,6.1vw,32px)}
- .airNotes p{font-size:16px}
+ .airNotes p,.airCast>div:not(.airNotes)>p{max-width:none;font-size:16px;font-feature-settings:"palt";letter-spacing:.02em}
  .airNotes>a{font-size:15px}
  .airPair a{padding:12px 4% 21px}
  .airPair b{font-size:clamp(14px,3.92vw,20px);letter-spacing:-.035em}
