@@ -162,7 +162,7 @@ def compose(key, row, refs, plates):
                     "kura":["b2-0","b35-34","b98-77","b3-1"],
                     "notes":["b6-4","b95-74","b35-32","b96-75"]}[key]
         elif key=="radio":
-            kind="radio";heading="ききざけラジオ";over="番組紹介";under="岩手県紫波町発　毎週金曜 17:00 配信"
+            kind="radio";heading="ききざけラジオ";rubric="番組紹介";over="岩手県紫波町発";under="金曜の夕方、日本酒の話を。";cap=72
         elif key in ("terms","taste","about","essays","contents"):kind="dark"
     else:
         heading=art.find('.//h3').text_content()
@@ -229,6 +229,12 @@ def cards(page):
     for count,key in enumerate(args.keys or routes,1):
         assert re.fullmatch("[a-zA-Z0-9_-]+",key)
         meta=compose(key,routes[key],refs,plates)
+        if key=="radio":
+            # 番組紹介と同じ組版を使い、カード専用のロゴや盤は作らない。
+            sleeve,=doc.xpath('//*[@id="radio"]//div[@class="airArt"]')
+            meta["sleeve"]=html.tostring(sleeve,encoding="unicode",with_tail=False)
+            css=(ROOT/"listen.css").read_text("utf8")
+            meta["sleeveCss"]=css[css.index(".airArt{"):css.index("/* 番組名と最初の一話 */")].replace("url(mon-i.svg)","url(../mon-i.svg)")
         try:
             result=page.evaluate("data=>compose(data)",meta)
             sizes.append((result.get("size",100),key))

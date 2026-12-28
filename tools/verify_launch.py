@@ -227,8 +227,13 @@ class Audit:
         self.check(og['image:alt'] == card['image:alt'] == alt, key, '共有画像の代替テキスト')
         jpg = 'cards/' + key + '.jpg'
         self.check(og['url'] == url, key, 'og:urlの不一致')
-        self.check(og['image'] == card['image'] == BASE + jpg, key, 'OG・X画像URLの不一致')
-        self.check((og['image:width'], og['image:height']) == ('1200', '630'), key, 'OG画像寸法の指定')
+        share = BASE + jpg
+        if key == 'radio':
+            share += '?v=' + hashlib.sha256((ROOT / jpg).read_bytes()).hexdigest()[:10]
+        self.check(og['image'] == card['image'] == share, key, 'OG・X画像URLの不一致')
+        # 酒の余談の正方形ジャケットには公開台帳の辺長を使う。
+        size = (row['dim'], row['dim']) if row['section']=='essays' and row.get('dim') else (1200, 630)
+        self.check((og['image:width'], og['image:height']) == tuple(map(str, size)), key, 'OG画像寸法の指定')
         self.check(card['card'] == 'summary_large_image', key, 'Xカード種別の指定')
         for field, value in (('title', title), ('h1', h1), ('description', desc), ('canonical', canonical),
                              ('og:title', og['title']), ('og:description', og['description']),
@@ -237,7 +242,7 @@ class Audit:
             self.unique(key, field, value)
         if self.add(BASE + jpg, jpg):
             raw = (ROOT / jpg).read_bytes()
-            self.check(jpeg_size(raw) == (1200, 630), key, 'JPEGの実寸または形式')
+            self.check(jpeg_size(raw) == size, key, 'JPEGの実寸または形式')
             self.unique(key, 'JPEG', hashlib.sha256(raw).digest())
             self.count['cards'] += 1
         ld = [json.loads(node.text or '') for node in doc.xpath('//script[@type="application/ld+json"]')]
@@ -245,7 +250,7 @@ class Audit:
         self.check(any(x.get('@type') and (x.get('url') == url or str(x.get('@id', '')).split('#')[0] == url)
                        for x in nodes), key, 'JSON-LDの種類・ページURL')
         self.check(any(clean(x.get(p)) in (h1, title) for x in nodes for p in ('name', 'headline')), key, 'JSON-LDの題')
-        self.check(BASE + jpg in json.dumps(ld, ensure_ascii=False), key, 'JSON-LDの画像URL')
+        self.check(share in json.dumps(ld, ensure_ascii=False), key, 'JSON-LDの画像URL')
         base = urljoin(url, doc.xpath('//base/@href')[0]) if doc.xpath('//base/@href') else url
         for elem in doc.xpath('//a[@href]'):
             if elem.get('target') == '_blank':

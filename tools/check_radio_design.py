@@ -1,0 +1,186 @@
+"""番組紹介の表紙、語り手、二本のラベルと共有画像をローカルで検査。
+
+python3 tools/check_radio_design.py [chromium] [webkit]
+BOOK で検査するディレクトリ、CHROMIUM_PATH でブラウザを指定できる。
+Spotify は空の文書で代用する。音声や計測の通信は行わない。
+"""
+import argparse
+import json
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from lxml import html
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(os.environ.get("BOOK", Path(__file__).resolve().parents[1])).resolve()
+LOCAL = "https://university.test/kikizake-university/"
+EMBED = "https://open.spotify.com/embed/episode/"
+CAST = {"須川 翔太": "n97", "池田 寛人": "n52", "中畑 友歌": "n87", "石川 紋萌": "n82"}
+LABELS = ("b2-0", "b95-74")
+ROUTES = json.loads((ROOT / "routes.json").read_text(encoding="utf-8"))
+
+
+def check_card(page):
+    image = page.locator('meta[property="og:image"]').get_attribute("content")
+    assert image == page.locator('meta[name="twitter:image"]').get_attribute("content")
+    schema = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+    assert image == schema["image"]["url"]
+    assert image.startswith("https://djnaoyaman.github.io/kikizake-university/")
+    # SNS が取得する静的な文書と、画面切り替え後の値を比べる。
+    raw = html.fromstring((ROOT / "radio/index.html").read_text(encoding="utf-8"))
+    assert image == raw.find('.//meta[@property="og:image"]').get("content")
+    assert image == raw.find('.//meta[@name="twitter:image"]').get("content")
+    assert image == json.loads(raw.find('.//script[@type="application/ld+json"]').text)["image"]["url"]
+    for key in (*CAST.values(), *LABELS):
+        assert raw.find(f'.//a[@href="/kikizake-university/{ROUTES[key]["path"]}"]') is not None, key
+    dimensions = page.evaluate("""async url => {
+        const image = new Image();
+        image.src = new URL(url).pathname;
+        await image.decode();
+        return [image.naturalWidth, image.naturalHeight];
+    }""", image)
+    assert dimensions == [1200, 630], (image, dimensions)
+    return image
+
+
+def check_layout(page, width, height):
+    page.set_viewport_size({"width": width, "height": height})
+    page.evaluate("document.fonts.ready")
+    bad = page.locator("#radio").evaluate("""section =>
+        [...section.querySelectorAll('a, button, h2, h3, h4, p, .airDisc, .repro')]
+        .filter(el => {
+            const r = el.getBoundingClientRect();
+            return r.left < -1 || r.right > innerWidth + 1;
+        }).map(el => el.outerHTML.slice(0, 100))""")
+    assert not bad and page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, bad)
+    if width in (390, 1366):
+        button = page.locator('#radio [data-inline="2"]').bounding_box()
+        assert button and button["height"] >= 44 and button["y"] + button["height"] <= height, button
+        jacket = page.locator("#radio .airSleeve").bounding_box()
+        assert jacket and abs(jacket["width"] - jacket["height"]) < 2, jacket
+        if width == 390:
+            assert jacket["y"] + jacket["height"] <= button["y"], jacket
+        else:
+            assert jacket["x"] + jacket["width"] <= button["x"], jacket
+    for key in LABELS:
+        box = page.locator(f'#radio .airPair [data-nav="#{key}"] .repro').bounding_box()
+        assert box and box["width"] >= 90 and abs(box["width"] - box["height"]) < 2, (width, key, box)
+
+
+def check_routes(page, card):
+    assert page.locator('#radio .airClock time[datetime="17:00"]').text_content() == "17:00"
+    times = page.evaluate("KIKI_EPISODES.map(ep => ep.mmss)")
+    assert page.locator('#radio [data-inline="2"] time').inner_text() == times[2]
+    for name, key in CAST.items():
+        row = page.locator("#radio .airCast > div").filter(has_text=name)
+        link = row.locator(f'a.airCue[data-nav="#{key}"]')
+        assert link.is_visible() and link.locator("time").inner_text() == times[int(key[1:])], name
+        assert name.replace(" ", "") in link.get_attribute("aria-label"), name
+    for key in (*CAST.values(), *LABELS):
+        section = ".airPair" if key in LABELS else ".airCast"
+        target = page.locator(f'#radio {section} a[data-nav="#{key}"]')
+        path = ROUTES[key]["path"]
+        assert target.evaluate("a => a.href") == LOCAL + path, key
+        target.evaluate("a => a.scrollIntoView({block:'center', behavior:'instant'})")
+        y = page.evaluate("scrollY")
+        target.click()
+        page.wait_for_url(LOCAL + path, wait_until="commit")
+        if key in LABELS:
+            # 紹介と詳細の図版、切り出し位置、代替テキストを照合する。
+            poster = """el => [el.style.backgroundImage, el.style.backgroundSize,
+                               el.style.backgroundPosition, el.getAttribute('aria-label')]"""
+            source = target.locator(".repro").evaluate(poster)
+            assert source[0] and source == page.locator("#detail .bArt .repro").first.evaluate(poster), key
+        else:
+            assert page.locator(f'#reader [data-inline="{key[1:]}"]').first.is_visible(), key
+        page.go_back(wait_until="commit")
+        page.wait_for_function("y => activeKey === 'radio' && Math.abs(scrollY-y)<3", arg=y)
+        assert page.locator('meta[property="og:image"]').get_attribute("content") == card, key
+
+
+def check_player(page, embeds):
+    disc = page.locator("#radio .airDisc")
+    play = page.locator('#radio [data-inline="2"]')
+    assert not embeds and not page.locator("#kiki-player").count()
+    page.emulate_media(reduced_motion="no-preference")
+    initial = disc.bounding_box()
+    assert initial and initial["width"] > 0
+    play.focus()
+    page.keyboard.press("Enter")
+    # 回転で外接矩形は大きくなるため、盤の中心の移動で判定する。
+    page.wait_for_function("""x => {
+        const rect = document.querySelector('#radio .airDisc').getBoundingClientRect();
+        return rect.x + rect.width / 2 > x + 1;
+    }""", arg=initial["x"] + initial["width"] / 2)
+    frame = page.locator("#kiki-player iframe").element_handle()
+    expected = page.evaluate("KIKI_EPISODES[2].spotify.replace('/episode/', '/embed/episode/')")
+    assert frame.get_attribute("src") == expected
+    page.keyboard.press("Escape")
+    assert not page.locator("#kiki-player").count() and play.evaluate("b => document.activeElement === b")
+    page.emulate_media(reduced_motion="reduce")
+    play.click()
+    assert disc.evaluate("e => e.getAnimations().every(a => a.effect.getTiming().duration <= 1)")
+    frame = page.locator("#kiki-player iframe").element_handle()
+    page.locator('#radio a[data-nav="#n2"]').first.click()
+    page.wait_for_url(LOCAL + ROUTES["n2"]["path"], wait_until="commit")
+    assert frame.evaluate("el => el === document.querySelector('#kiki-player iframe')")
+    page.locator("#kiki-player .kp-links button").click()
+    assert not page.locator("#kiki-player").count() and set(embeds) == {expected}, embeds
+
+
+def run(browser, mobile):
+    errors, embeds = [], []
+
+    def intercept(route):
+        url = route.request.url
+        if url.startswith(LOCAL):
+            path = (ROOT / urlsplit(url[len(LOCAL):]).path).resolve()
+            if path.is_dir():
+                path /= "index.html"
+            if ROOT in path.parents and path.is_file():
+                return route.fulfill(path=path)
+        if url.startswith(EMBED):
+            embeds.append(url)
+            return route.fulfill(content_type="text/html", body="<!doctype html>")
+        errors.append(url)
+        route.abort()
+
+    # WebKit のオフラインモードではローカルの応答まで遮断される。全リクエストを上で処理する。
+    context = browser.new_context(is_mobile=mobile, has_touch=mobile, reduced_motion="reduce",
+                                  viewport={"width": 390 if mobile else 1366, "height": 844},
+                                  service_workers="block")
+    context.route("**/*", intercept)
+    page = context.new_page()
+    page.on("pageerror", lambda exc: errors.append(str(exc)))
+    page.set_default_timeout(8000)
+    page.goto(LOCAL + "radio/")
+    page.locator("#radioEntrance").wait_for(state="detached")
+    page.locator("#radio .airArt img").evaluate("img => img.decode()")
+    card = check_card(page)
+    for width in ((320, 402, 390) if mobile else (768, 1024, 1366)):
+        check_layout(page, width, 844)
+    check_routes(page, card)
+    check_player(page, embeds)
+    assert not errors, errors
+    context.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("engines", nargs="*", metavar="BROWSER", help="chromium または webkit。省略時は両方")
+    engines = parser.parse_args().engines or ["chromium", "webkit"]
+    if set(engines) - {"chromium", "webkit"}:
+        parser.error("chromium または webkit を指定してください")
+    with sync_playwright() as pw:
+        for name in engines:
+            executable = os.getenv("CHROMIUM_PATH") if name == "chromium" else pw.webkit.executable_path
+            browser = getattr(pw, name).launch(executable_path=executable)
+            for mobile in (True, False):
+                run(browser, mobile)
+                print(name, "mobile" if mobile else "desktop", "PASS", flush=True)
+            browser.close()
+
+
+if __name__ == "__main__":
+    main()

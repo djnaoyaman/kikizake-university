@@ -609,6 +609,9 @@ let tx,ty
 $('.jackets').addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true})
 $('.jackets').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))turn(current+(dx<0?1:-1))},{passive:true})
 const program=id('radio')
+if(program)for(const slot of all('[data-air-label]',program)){
+ slot.innerHTML=printBlock(slot.dataset.airLabel)
+}
 const programIndex=program&&{
  key:'radio',sec:'radio',title:program.dataset.label,label:'番組紹介',sub:'語り手と配信先',numbers:[],
  priority:norm('番組紹介 語り手 配信先 '+all('.airCast h4',program).map(e=>e.textContent.replace(/\s/g,'')).join(' ')),

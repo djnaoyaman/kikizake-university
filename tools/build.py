@@ -81,7 +81,13 @@ for field in ['title','description','path','name']:
   if v in seen:raise ValueError((field,k,seen[v],v))
   seen[v]=k
 assert len(routes)==len(stories)+len(source)
-emit('routes.json',json.dumps(routes,ensure_ascii=False,indent=1)+'\n')
+# --radio 更新では公開中の随筆・共通の計測設定を保持する。
+def digest(f):return hashlib.sha256((ROOT/f).read_bytes()).hexdigest()[:10]
+if (ROOT/'cards/radio.jpg').is_file():
+ routes['radio']['card']='cards/radio.jpg?v='+digest('cards/radio.jpg')
+published=json.loads(load('directory.js').split('=',1)[1].strip().removesuffix(';')) if (ROOT/'directory.js').exists() else {}
+if '--radio' not in sys.argv:
+ emit('routes.json',json.dumps(routes,ensure_ascii=False,indent=1)+'\n')
 print(len(routes),'pages,',sum(a['index'] for a in routes.values()),'indexable')
 if '--routes' in sys.argv:sys.exit(0)
 
@@ -117,8 +123,20 @@ def page_contents(k):
   if k=='quiz':index=['terms','flavor','lineage','notes']
   if k=='radio':
    profile=deepcopy(source[k])
-   for el in profile.xpath('.//button|./div[@class="trail"]'):el.drop_tree()
-   for a in profile.xpath('.//a[starts-with(@href,"#")]'):a.set('href',local(a.get('href')))
+   for el in profile.xpath('./div[@class="trail"]'):el.drop_tree()
+   for slot in profile.xpath('.//*[@data-air-label]'):
+    slot.append(H.fragment_fromstring(label_art(slot.get('data-air-label'),260)))
+   for button in profile.xpath('.//button[@data-inline]'):
+    ep=cast[int(button.attrib.pop('data-inline'))]
+    button.tag='a';button.attrib.clear()
+    button.attrib.update({'href':ep['spotify'],'target':'_blank','rel':'noopener noreferrer','class':'airExternal'})
+    button.set('aria-label','第'+str(ep['k'])+'回をSpotifyで聴く（別タブ）')
+   for a in profile.xpath('.//a[starts-with(@href,"#")]'):
+    # 旧原稿に未収録の随筆も直リンクで読めるようにする。
+    target=local(a.get('href'))
+    if target.startswith('#') and target[1:] in published:target=PREFIX+published[target[1:]]['path']
+    assert target.startswith(PREFIX),target
+    a.set('href',target)
    return ''.join(render(el) for el in profile)
   if k=='about':
    return ''.join(render(p) for p in source[k].xpath('.//h3|.//p'))
@@ -173,7 +191,7 @@ def ld(k):
  elif k in ('about','radio'):kind='AboutPage'
  elif k in ('saved','find','comparison','quiz','taste','apple'):kind='WebPage'
  elif k in stories and sec in ('terms','flavor'):kind='DefinedTerm'
- x={'@context':'https://schema.org','@type':kind,'url':u,'@id':u+'#main','name':r['name'],'description':r['description'],'inLanguage':'ja','image':{'@type':'ImageObject','url':BASE+'cards/'+k+'.jpg','width':1200,'height':630,'caption':r['name']}}
+ x={'@context':'https://schema.org','@type':kind,'url':u,'@id':u+'#main','name':r['name'],'description':r['description'],'inLanguage':'ja','image':{'@type':'ImageObject','url':BASE+r.get('card','cards/'+k+'.jpg'),'width':1200,'height':630,'caption':r['name']}}
  if k!='top':x['isPartOf']={'@type':'WebSite','@id':BASE+'#main','name':SITE,'url':BASE}
  if k in stories:
   if kind=='Article':x.update(headline=r['name'],mainEntityOfPage=u)
@@ -193,7 +211,7 @@ head=f'''<!doctype html>
 <meta name="apple-mobile-web-app-title" content="{SHORT}">
 '''
 def article_head(k):
- r=routes[k];url=absolute(k);title=esc(r['title']);desc=esc(r['description']);card=BASE+'cards/'+k+'.jpg';alt=esc(r['name'] if k=='top' else SHORT+'　'+r['name'])
+ r=routes[k];url=absolute(k);title=esc(r['title']);desc=esc(r['description']);card=BASE+r.get('card','cards/'+k+'.jpg');alt=esc(r['name'] if k=='top' else SHORT+'　'+r['name'])
  kind='article' if k in stories else 'website'
  return head+f'''<title>{title}</title>
 <meta name="description" content="{desc}"><link rel="canonical" href="{url}">
@@ -204,6 +222,37 @@ def article_head(k):
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{card}"><meta name="twitter:image:alt" content="{alt}">
 <script type="application/ld+json">{compact(ld(k))}</script>
 '''
+if '--radio' in sys.argv:
+ # 番組紹介だけを組み直す。ほかのページの本文・配信設定には触れない。
+ def payload(f):return json.loads(load(f).split('=',1)[1].strip().removesuffix(';'))
+ directory=published
+ live=json.loads(load('routes.json'))
+ assert directory['radio']['path']==live['radio']['path']=='radio/'
+ assert 'e4' in directory and directory['e4']['path']=='essays/e4/'
+ assert live.keys()<=directory.keys()
+ assert all(live[k]['path']==directory[k]['path'] for k in live)
+ directory['radio']=routes['radio']
+ # HTMLの再シリアライズでSVGの属性名などを変えない。
+ pattern=r'<section id="radio"[^>]*>.*?</section>'
+ profile,=re.findall(pattern,original,re.S)
+ book,n=re.subn(pattern,lambda _:profile,payload('book.js'),flags=re.S)
+ assert n==1
+ emit('book.js','window.KikiBook='+compact(book)+';\n')
+ emit('directory.js','window.KikiDirectory='+compact(directory)+';\n')
+ emit('routes.json',json.dumps(directory,ensure_ascii=False,indent=1)+'\n')
+ for k in ('radio','top','contents','about','notes','find'):
+  file=directory[k]['path']+'index.html'
+  page=load(file)
+  if k=='radio':
+   metadata=article_head(k).split('<title>',1)[1]
+   page=page[:page.index('<title>')]+'<title>'+metadata+page[page.index('<link rel="stylesheet"'):]
+   page=page[:page.index('</h1>')+5]+page_contents(k)+page[page.index('</main>'):]
+  for name in ('listen.css','book.js','notebook.js','directory.js'):
+   page,n=re.subn(r'((?:href|src)="'+re.escape(name)+r'\?v=)[\w-]+',lambda m:m[1]+digest(name),page)
+   assert n==1,(file,name)
+  emit(file,page)
+ print('番組紹介と入口を更新。公開台帳',len(directory),'件')
+ sys.exit(0)
 shell=original.split('<body>')[1].split('<script src=')[0]
 shell=shell.replace('<h1>','<h2 class="originalTitle">').replace('</h1>','</h2>')
 shell=re.sub(r'(target="_blank" rel=")noopener(")',r'\1noopener noreferrer\2',shell)

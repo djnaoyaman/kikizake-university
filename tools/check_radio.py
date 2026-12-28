@@ -72,7 +72,9 @@ def test(b,engine):
     for width in [320,360,375,390,402,430,600,760,768,820,960,980,1024,1366,1600]:
         p.set_viewport_size({"width":width,"height":844})
         rect=logo.bounding_box()
-        assert rect and rect['width']>=150 and abs(rect['width']-rect['height'])<1
+        jacket=sec.locator('.airArt').bounding_box()
+        assert rect and jacket and rect['width']>=100 and abs(rect['width']-rect['height'])<1
+        assert abs(rect['width']/jacket['width']-.44)<.01
         bad=sec.evaluate("""s=>[s,...s.querySelectorAll('a,h2,h3,h4,p,span,button,img,dd,dt,time')]
          .filter(e=>{const r=e.getBoundingClientRect();return r.left < -1 || r.right>innerWidth+1}).map(e=>e.outerHTML.slice(0,52))""")
         assert not bad and p.evaluate('document.body.scrollWidth<=innerWidth+1'),(width,bad)

@@ -23,6 +23,19 @@
 
 全サイト共通の計測ルールを優先する。単独のタグは追加しない。共通配信、対象URL、同意の確認が揃うまで送信しない。制作ブラウザを除外し、検索語、選択した組み合わせ、しおりを送らない。同じ記事内の操作と画面遷移を区別する。配信先のクリックと再生数も分ける。`tools/test_mina.js` は通信しない模擬試験。GA4での受信を証明するものではない。
 
+## 番組紹介だけを更新するとき
+
+原稿は `_source/index.html` の `#radio`、ジャケットは `listen.css` の `.airArt` 以下を更新する。共有カードは同じロゴ・組版から出力する。以下は大学全体を再生成せず、公開済みの随筆と計測設定をそのまま残す手順。
+
+```sh
+python3 tools/cards.py --only-cards radio
+python3 tools/build.py --radio
+python3 tools/check_radio.py
+python3 tools/check_radio_design.py
+```
+
+表紙から第2回、語り手から第97・52・87・82回へ。聞き手の交代は「酒の余談」の「へえ」の跡継ぎと照合する。「月の輪 大辛口純米」と「WANOTSUKI 純米吟醸」は第2回と第95回の図書館の版を使用。検査は外部への通信を遮断して行う。実音声の再生とSNS側のキャッシュ更新は別途確認が必要。
+
 ## 更新のたびに行うこと
 
 Python 3、lxml、Playwright と Chromium、WebKit、日本語の Noto Serif CJK JP と Noto Sans CJK JP、Node.js を用意する。Chromium を指定する場合は CHROMIUM_PATH を使う。
