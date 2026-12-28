@@ -889,7 +889,7 @@ enlargement.onclose=()=>{document.body.classList.remove('zooming');$('.wideBody'
 // 額縁の外に操作を置き、作品そのものは一枚ずつ原寸用の画像から読む。
 function kikiPrintRoom(shelfView,filter){
  const prints=[...shelfView.querySelectorAll('.essaydoor')].map(a=>({
-   a, key:KikiURL.hash(a).slice(1), img:a.querySelector('.essayPrint img'), title:a.querySelector('h3').textContent
+   a, key:KikiURL.hash(a).slice(1), imageElement:a.querySelector('.essayPrint img'), title:a.querySelector('h3').textContent
  }))
  const room=document.createElement('dialog')
  if(!room.showModal||!prints.length)return ()=>{}
@@ -904,12 +904,12 @@ function kikiPrintRoom(shelfView,filter){
   n=(at+prints.length)%prints.length
   const p=prints[n]
   const img=new Image()
-  img.alt=p.img.alt
+  img.alt=p.imageElement.alt
   img.decoding='async'
   img.onerror=()=>{
-   if(p.img.currentSrc&&p.img.currentSrc!==img.src){img.onerror=null;img.src=p.img.currentSrc}
+   if(p.imageElement.currentSrc&&p.imageElement.currentSrc!==img.src){img.onerror=null;img.src=p.imageElement.currentSrc}
   }
-  img.src=p.img.src
+  img.src=p.imageElement.src
   mat.replaceChildren(img)
   cap.querySelector('small').textContent='KY–'+p.key.slice(1).padStart(3,'0')
   cap.querySelector('span').textContent=p.title

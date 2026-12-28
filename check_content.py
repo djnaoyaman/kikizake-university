@@ -29,6 +29,20 @@ def pick(expr, text):
 # HTMLの本文・検索語・見出しと、後からJSが挿入する部分も調べる。
 for name, raw in [("index.html", page), ("notebook.js", code),
                   ("reading.js", (root / "reading.js").read_text(encoding="utf-8"))]:
+    # Keep two *exact, previously published* essay sentences. E8 is a
+    # character's imagined dialogue, E10 a hypothetical editorial example,
+    # not a sponsor's personal account. No global exception to the voice rule.
+    if name == "index.html":
+        excerpts = {
+            "e8": "<p>「いやあ、私どもは今日が初めてで」</p>",
+            "e10": "<p>私なら、まずその人に道順を描いてもらう。ついで、昼間の道順を、別の色の鉛筆で描き入れてもらう。</p>",
+        }
+        for key, excerpt in excerpts.items():
+            article = pick(fr'<article id="{key}"[^>]*>(.*?)</article>', raw)
+            check(article.count(excerpt) == 1, key + " 公開済み例文を維持する")
+            if article.count(excerpt) == 1:
+                assert raw.count(excerpt) == 1
+                raw = raw.replace(excerpt, "", 1)
     for hit in re.finditer(r"僕|俺|わたし|私(?!設|財)|自分が協賛|提供のあとで|スポンサーの欄外|"
                            r"スポンサー(?:として|による編集|が編集|が企画)|宮崎直哉の私設", unescape(raw)):
         errors.append(f"{name} 一人称・編集主体を再確認　{hit.group()}")

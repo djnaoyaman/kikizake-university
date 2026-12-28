@@ -6,6 +6,7 @@ python3 tools/cards.py
 --browser で既存の Chromium を指定可能。日本語は Noto Serif CJK JP と Noto Sans CJK JP を使用。
 """
 from site_name import SITE, SHORT
+from verify_launch import jpeg_size
 import argparse
 import hashlib
 import json
@@ -228,7 +229,19 @@ def cards(page):
     sizes=[]
     for count,key in enumerate(args.keys or routes,1):
         assert re.fullmatch("[a-zA-Z0-9_-]+",key)
-        meta=compose(key,routes[key],refs,plates)
+        # Published square essay artwork is editorial material, not a generated template.
+        row=routes[key]
+        if row.get("dim"):
+            assert row["section"]=="essays" and row["card"]=="cards/"+key+".jpg", key
+            image=(ROOT/row["card"]).read_bytes()
+            assert jpeg_size(image)==(row["dim"],row["dim"]),key
+            sig=hashlib.sha256(image).hexdigest()
+            assert sig not in hashes,key
+            hashes.add(sig)
+            dest=args.out/(key+".jpg")
+            if not dest.exists() or dest.read_bytes()!=image:dest.write_bytes(image)
+            continue
+        meta=compose(key,row,refs,plates)
         if key=="radio":
             # 番組紹介と同じ組版を使い、カード専用のロゴや盤は作らない。
             sleeve,=doc.xpath('//*[@id="radio"]//div[@class="airArt"]')

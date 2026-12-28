@@ -407,7 +407,7 @@
 
 ## 酒の余談
 
-- [酒の余談](https://djnaoyaman.github.io/kikizake-university/essays/)　住所の漢字を直したら、村がひとつ消えた。唎酒の順番を考えていたら、ダンスフロアに出た。三篇目の焼酎のペットボトルには、湧き水が入っている。
+- [酒の余談](https://djnaoyaman.github.io/kikizake-university/essays/)　新幹線の速さを、カップ酒で測った人がいる。酒蔵の妖怪を探す人もいる。放送でふと耳に残ったひと言から、話が脇道へそれていく。全13篇。
 - [「しわ」を漢字で書いてください。](https://djnaoyaman.github.io/kikizake-university/essays/e1/)　岩手県紫波町の、志和公民館。この宛名をもらった校正係は困る。二度出てくる「しわ」の、どちらかが間違っているように見える。親切な人ほど、きれいに揃えてしまう。揃えたとたんに、間違う。
 - [月桂冠の前には、何をかけるか。](https://djnaoyaman.github.io/kikizake-university/essays/e2/)　月桂冠を、どこに置くか。酒屋の陳列棚の相談みたいだが、これは選曲の話である。第35回の比較試飲に、味の物差しを一本用意する、という考えが出てくる。甘辛も濃淡も中ほどの月桂冠。じつに頼もしい。この一本を真ん中に立てておけば、ほかの酒の立ち位置がわかる。
 - [大五郎の帰り道](https://djnaoyaman.github.io/kikizake-university/essays/e3/)　水分神社へ水を汲みに来る人は、何を提げてくるのか。ポリタンク。もうひとつ、焼酎の大五郎の、あの大きなペットボトル。第76回で須川さんが二つ目の容器を挙げたところで、急に、どこかの家の台所が見えてくる。
@@ -420,10 +420,6 @@
 
 - [青リンゴの引っ越し](https://djnaoyaman.github.io/kikizake-university/apple/)　第95回のあと、「青リンゴ」とだけメモしておく。二週間後にまた「青リンゴ」。どちらも須川さんが岩手の酒について話している。さてこの二本、味は似ているのか。
 
-## 『ききざけラジオ』の番組紹介
-
-- [『ききざけラジオ』の番組紹介](https://djnaoyaman.github.io/kikizake-university/radio/)　岩手県紫波町から届く日本酒豆知識『ききざけラジオ』。語り手の須川翔太、池田寛人、中畑友歌、石川紋萌と、番組の配信先、制作陣、パートナーを紹介します。
-
 ## この大学について
 
 - [この大学について](https://djnaoyaman.github.io/kikizake-university/about/)　ポッドキャスト『ききざけラジオ』と非公式副読本の関係、記事の読み方、ラベルの描き起こし、地図の資料と出典について。
@@ -435,3 +431,17 @@
 ## ラベルを読む
 
 - [ラベルを読む](https://djnaoyaman.github.io/kikizake-university/labels/)　「澪」のさんずいは、どこまでが点で、どこからが泡だろう。「八海山」の山は、字の上にあるか、下にあるか。
+- [「へえ」の跡継ぎ](https://djnaoyaman.github.io/kikizake-university/essays/e4/)　秋鹿酒造のラベルを、五十七回あとまで覚えていた石川さん。初心者代表がまじめに勤めを果たすほど、初心者でいられなくなる。第25回から第87回へ。
+- [火曜日に、みむろ杉を開けてもいいか。](https://djnaoyaman.github.io/kikizake-university/essays/e5/)　第57回で「みむろ杉」の名前の由来を聞いた石川さんが、日頃飲んでいいお酒かと案じる。さて、火曜日の冷蔵庫に、ひと箸ぶんのきんぴらがある。
+- [夏は果物、冬は酒。](https://djnaoyaman.github.io/kikizake-university/essays/e6/)　夏は紫波で果物を育て、冬は北海道の蔵へ。第20回で語られた季節ごとの仕事場から、半年ぶんの荷札を並べてみる。
+- [晩酌に、締切ができた。](https://djnaoyaman.github.io/kikizake-university/essays/e7/)　「今宵の一本」を受け持ってから、須川さんの晩酌に何が起きたか。第12回と、池田さんが紹介役を買って出た第22回を行ったり来たり。
+- [百年目の若造](https://djnaoyaman.github.io/kikizake-university/essays/e8/)　一九一二年創業の美吉野醸造が、奈良ではまだ若いという。第60回の「花巴」と第92回の「七本鎗」、三百七十八歳ちがいの二軒を小料理屋へ連れて行く。
+- [何度から、武士ですか。](https://djnaoyaman.github.io/kikizake-university/essays/e9/)　ぬる燗でやさしい甘みを見せた玉川が、もっと熱くなると凛々しい武士になる。第65回の須川さんの一言から、酒と人の姿勢が入れ替わる瞬間を考える。
+- [酒蔵の妖怪、ただいま募集中。](https://djnaoyaman.github.io/kikizake-university/essays/e10/)　第102回で宮崎さんが探していたのは、今の酒蔵に棲む妖怪。第89回に登場した「不老泉」の木桶の隙間から、二本の鉛筆で描く聞き書きの地図へ。
+- [東京から岩手まで、カップ一杯。](https://djnaoyaman.github.io/kikizake-university/essays/e11/)　第72回、須川さんの駅弁と菊正宗のカップ酒。新幹線が速くなると、朝のコーヒーと晩酌の持ち時間はどうなるか。
+- [いちばんよくわかる、失敗の匂い。](https://djnaoyaman.github.io/kikizake-university/essays/e12/)　四つのお猪口を前に、早くも鼻が頼りない。ところが第53回で日光臭とネギの話が出ると、俄然、合格の見込みが出てきた。
+- [日本一周を急いだら、紫波町から出られなくなった。](https://djnaoyaman.github.io/kikizake-university/essays/e13/)　関西を回り終えた第92回で、日本一周の所要時間を心配した一行。第93回から第99回まで、岩手の紫波町に七週を費やした。日本地図と色鉛筆の話。
+
+## 『ききざけラジオ』の番組紹介
+
+- [『ききざけラジオ』の番組紹介](https://djnaoyaman.github.io/kikizake-university/radio/)　岩手県紫波町から届く日本酒豆知識『ききざけラジオ』。語り手の須川翔太、池田寛人、中畑友歌、石川紋萌と、番組の配信先、制作陣、パートナーを紹介します。
