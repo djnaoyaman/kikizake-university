@@ -44,6 +44,30 @@ def check_card(page):
     return image
 
 
+def check_partners(page, selector):
+    partners = page.locator(selector)
+    assert partners.locator(":scope > *").count() == 3
+    for name, source, dimensions in (
+        ("紫波金魚 Shiwa Kingyo", "radio/shiwa-kingyo-logo.png", [540, 530]),
+        ("MINERALion", "radio/mineralion-logo.png", [525, 96]),
+    ):
+        logo = partners.locator(f'img[alt="{name}"]')
+        assert logo.count() == 1 and logo.get_attribute("src") == source
+        assert logo.evaluate("async img => { img.loading = 'eager'; await img.decode(); return [img.naturalWidth,img.naturalHeight] }") == dimensions
+        rect = logo.bounding_box()
+        assert rect and rect["width"] >= 80 and rect["height"] > 0
+        assert abs(rect["width"] / rect["height"] - dimensions[0] / dimensions[1]) < .06
+        assert logo.evaluate("""img => {
+            const r = img.getBoundingClientRect(), p = img.closest('.airPartnerMark').getBoundingClientRect();
+            return r.left >= p.left - 1 && r.right <= p.right + 1 &&
+                   r.top >= p.top - 1 && r.bottom <= p.bottom + 1;
+        }""")
+    assert partners.locator("img").count() == 2
+    assert partners.locator('a[href="https://note.com/shiwa_kingyo"]').count() == 1
+    assert partners.locator('a[href="https://lypo-c.shop/collections/mineralion"]').count() == 1
+    assert "Roots&Hoofs" in partners.inner_text()
+
+
 def check_layout(page, width, height):
     page.set_viewport_size({"width": width, "height": height})
     page.evaluate("document.fonts.ready")
@@ -54,6 +78,7 @@ def check_layout(page, width, height):
             return r.left < -1 || r.right > innerWidth + 1;
         }).map(el => el.outerHTML.slice(0, 100))""")
     assert not bad and page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, bad)
+    check_partners(page, "#radio .airPartners")
     if width in (390, 1366):
         button = page.locator('#radio [data-inline="2"]').bounding_box()
         assert button and button["height"] >= 44 and button["y"] + button["height"] <= height, button
@@ -158,6 +183,13 @@ def run(browser, mobile):
     page.locator("#radioEntrance").wait_for(state="detached")
     page.locator("#radio .airArt img").evaluate("img => img.decode()")
     card = check_card(page)
+    raw = browser.new_context(java_script_enabled=False,
+                              viewport={"width": 390 if mobile else 1366, "height": 844})
+    raw.route("**/*", intercept)
+    raw_page = raw.new_page()
+    raw_page.goto(LOCAL + "radio/")
+    check_partners(raw_page, "#originalPage .airPartners")
+    raw.close()
     for width in ((320, 402, 390) if mobile else (768, 1024, 1366)):
         check_layout(page, width, 844)
     check_routes(page, card)

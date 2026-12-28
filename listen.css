@@ -315,10 +315,20 @@
 .airRow dl,.airRow dd{margin:0}
 .airRow dt{font-size:14px;color:var(--whisper);min-width:max(38%,13em)}
 .airRow dd{font-size:18px;font-weight:700}
-.airPartners{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.airPartners>*{display:flex;flex-wrap:wrap;align-items:baseline;align-content:flex-start;line-height:1.6}
-.airPartners b{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.035em}
-.airPartners span{order:2;flex-basis:100%;margin-top:9px;font-size:14px;color:var(--whisper)}
+/* 正式ロゴは支給素材の色とアスペクト比を保持。未提供のブランドは文字表記。 */
+.airPartners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,30px)}
+.airPartners>*{position:relative;display:grid;grid-template-rows:162px auto;align-items:center;gap:12px;min-width:0;line-height:1.6;text-align:center}
+.airPartnerMark{display:flex;align-items:center;justify-content:center;min-width:0;background:#fff}
+.airPartnerMark img{display:block;object-fit:contain;height:auto;max-width:100%;flex:none}
+.airPartnerShiwa{width:152px}
+.airPartnerMineral{width:min(100%,200px)}
+.airPartnerMark b{font-size:clamp(18px,1.7vw,25px);letter-spacing:-.035em}
+.airPartnerName{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.airPartnerCompany{font-size:14px;color:var(--whisper);overflow-wrap:anywhere;text-wrap:balance;align-self:start}
+#radio .airPartners a[target]:after{position:absolute;right:0;top:0;margin:0}
+#originalPage main .airPartners a+a{margin-left:0}
+#originalPage .airPartners a{text-decoration:none}
+#originalPage .airPartners a:hover .airPartnerCompany,#radio .airPartners a:hover .airPartnerCompany{text-decoration:underline;text-underline-offset:4px}
 .airPost p{margin:0 0 8px}
 .airPost a{font:700 clamp(18px,3.3vw,48px)/1.4 var(--latin);letter-spacing:-.04em}
 .airFoot{border-top:1px solid var(--navy);padding-top:20px;font-size:13px;color:var(--whisper)}
@@ -328,8 +338,14 @@
 @media(max-width:960px){
  .onAir span{padding-top:0;gap:0}
  .airRow{grid-template-columns:21% minmax(0,1fr)}
- .airPartners{grid-template-columns:1fr;gap:25px}
- .airPartners span{margin-top:0}
+ .airPartners{grid-template-columns:1fr;gap:0}
+ .airPartners>*{grid-template-columns:minmax(0,146px) minmax(0,1fr);grid-template-rows:auto;min-height:136px;gap:clamp(12px,3.5vw,26px);padding:14px 10px 14px 0;text-align:left}
+ .airPartners>*+*{border-top:1px solid var(--rule)}
+ .airPartnerCompany{align-self:center}
+ .airPartnerMark{min-height:104px}
+ .airPartnerShiwa{width:min(100%,130px)}
+ .airPartnerMineral{width:min(100%,146px)}
+ #radio .airPartners a[target]:after{top:14px}
 }
 @media(max-width:760px){
  #radio .trail{padding-block:0;font-size:13px}
@@ -368,7 +384,8 @@
  .airRow dl>div{display:block}
  .airRow dt{font-size:13px}
  .airRow dd{font-size:17px}
- .airPartners b{font-size:22px}
+ .airPartnerMark b{font-size:18px}
+ .airPartnerCompany{font-size:13px}
  .airPost p{font-size:14px}
  .airPost a{font-size:clamp(18px,5.7vw,33px)}
  .airFoot a{display:block;margin:10px 0 0}
