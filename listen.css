@@ -222,7 +222,7 @@
 
 @media(max-width:389px){#notes .chapter.indexTitle h2{font-size:6.35vw;letter-spacing:-.04em}}
 
-/* 番組紹介。学内の紺と朱、利き猪口の蛇の目を欧文の O に。 */
+/* 番組紹介。大学のヘッダーとは別に、番組の丸いロゴを原寸比で組む。 */
 .radioDoor{color:var(--lacquer);font:700 14px/1.6 var(--sans);display:inline-flex;align-items:center;gap:.5em;min-height:42px}
 .radioDoor:after,.airNotes>a:after,.airSample a:after{content:"→";font-family:var(--sans)}
 .radioDoor:hover,.onAir .radioDoor:hover{color:var(--navy);text-decoration:underline}
@@ -230,8 +230,9 @@
 .onAir .radioDoor{margin-left:12px;font-size:inherit;padding:0}
 #radio{color:var(--navy);padding-bottom:clamp(40px,6vw,96px)}
 #radio .trail{border-color:var(--navy);padding-block:7px;font-size:14px}
-.airCover{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:6%;align-items:center;padding-block:clamp(35px,5vw,78px)}
-.airArt img{display:block;width:100%;height:auto}
+.airCover{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:5%;align-items:center;max-width:1110px;margin-inline:auto;padding-block:clamp(18px,2.4vw,38px)}
+.airArt{width:min(100%,436px);justify-self:center}
+.airArt img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .airTitle .airLocation{font:700 13px/1.5 var(--sans);letter-spacing:.055em;color:var(--lacquer)}
 .airTitle h2{font:700 clamp(37px,4.15vw,63px)/1.25 var(--min);letter-spacing:-.05em;margin:22px 0}
 .airTitle h2 small{display:block;font-size:.32em;letter-spacing:.14em;margin-bottom:4px}
@@ -279,7 +280,7 @@
 #radio a:hover{color:var(--lacquer)}
 @media(max-width:960px){
  .onAir span{padding-top:0;gap:0}
- .airCover{grid-template-columns:1.1fr 1fr;gap:5%}
+ .airCover{grid-template-columns:.86fr 1.14fr;gap:3%}
  .airRow{grid-template-columns:21% minmax(0,1fr)}
  .airSample button{font-size:14px;padding:12px 16px}
  .airSample a{font-size:14px;gap:6px}
@@ -287,8 +288,8 @@
  .airPartners span{margin-top:0}
 }
 @media(max-width:760px){
- .airCover{display:block;padding:28px 0}
- .airArt{max-width:460px;margin:0 auto 28px}
+ .airCover{display:block;padding:0 0 24px}
+ .airCover .airArt{width:clamp(164px,48vw,234px);margin:0 auto 4px}
  .airTitle h2{font-size:clamp(36px,11.3vw,51px);margin:18px 0 14px}
  .airTitle h2 small{font-size:15px}
  .airTitle .airLocation{font-size:12px}

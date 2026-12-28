@@ -38,6 +38,9 @@ footer{margin-top:24px;font:600 31px/1.38 var(--gothic);letter-spacing:.02em}
 .dark section,.light section{justify-content:center}
 .chapter section,.note section,.feature section,.item section{padding-top:15px}
 .chapter aside img{width:285px}
+.radio aside img{width:432px}
+.radio section{gap:8px}
+.radio footer{font-size:26px;letter-spacing:.03em}
 .feature img.seal{width:296px}
 .feature #num:not(:empty){font-size:72px}
 .name figure{width:412px}
@@ -89,6 +92,8 @@ async function compose(card){
    const a=node('div',''),b=node('div','')
    a.append(...labelsReady.slice(0,3));b.append(...labelsReady.slice(3))
    art.append(a,await picture('wordmark-a.svg'),b)
+ }else if(kind==='radio'){
+   art.append(await picture('radio/kikizake-logo.png'))
  }else if(kind==='essay'){
    if(!card.cover)art.className='spread'
    for(const n of card.cover?[card.cover]:[1,2,3])art.append(await picture('essays/art/essay-'+n+'.webp'))
