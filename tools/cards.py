@@ -105,7 +105,7 @@ EDITS={
  "n89":"上原酒造・山廃と木桶","n90":"笑四季酒造・貴醸酒","n91":"松瀬酒造・松の司",
  "n92":"北近江・冨田酒造","n94":"吾妻嶺酒造店|志和と紫波","n96":"紫波酒造店・紫宙",
  "n97":"高橋酒造店|堀の井と山北","n98":"日詰平井邸・平六醸造","n100":"紫波町|オガールと公民連携",
- "n101":"紫波町・農業と酒のまち",
+ "n101":"紫波町・農業と酒のまち", "n103":"須川さん、|酒の仕事を持って|異動する",
  "b13-10":"和の月|生酛スパークリング","b19-15":"千歳|Hyogo Sake 85",
  "b20-16":"ぎんおとめ 純米吟醸|無濾過 生原酒|おり絡み",
  "b22-18":"純米無濾過生原酒|2023 Vintage","b23-19":"紫宙 純米吟醸|ラムネラベル",
@@ -211,7 +211,7 @@ def compose(key, row, refs, plates):
             kind="dark" if key.startswith("e") else "feature"
     if key in ('e1','e2','e3','essays'):
         kind='essay'
-        if key=='essays':over='随筆　三篇'
+        if key=='essays':over='随筆　全'+str(sum(bool(re.fullmatch(r'e[0-9]+',k)) for k in refs))+'篇'
     return dict(cover=(key[1:] if kind=='essay' and key!='essays' else ''),kind=kind,lines=lines(key,heading),rubric=rubric,labels=[plates[x] for x in labels],
                 number=number,under=under,over=over,cap=cap)
 

@@ -291,7 +291,9 @@ scripts=''.join(f'<script defer src="{asset(f+".js")}"></script>' for f in ('epi
 
 intro=f'<header class="staticTop"><a href="{PREFIX}"><img width="225" height="60" src="mobile-f.svg" alt="{SITE}"></a>{anchor("contents")}</header>'
 urls=[]; brief=['# '+SITE,'','> '+chapters['top'],'','番組とは独立した非公式の副読本です。各記事の事実と『ききざけラジオ』大学の考察は区別してください。出典は各記事に記載しています。','',f'- [番組の公開記事]({PODY})',''];full=brief.copy()
-for k,r in routes.items():
+# 公開台帳は追記順を保ち、記事案内では追加した記事も本来の章に収める。
+section_order={k:i for i,k in enumerate(routes)}
+for k,r in sorted(routes.items(),key=lambda item:section_order[item[1]['section']]):
  body=page_contents(k)
  nav=anchor(r['section']) if k!=r['section'] else anchor('top','巻頭')
  if k in ('top','contents','about','notes','find'):nav+='　'+anchor('radio','番組紹介')
@@ -319,6 +321,7 @@ if (ROOT/'sitemap.xml').exists():
  assert len(old_rows)==len(set(old_rows)) and set(old_rows)<=set(urls)
  urls=old_rows+[r for r in urls if r not in old_rows]
 emit('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+'\n'.join(urls)+'\n</urlset>\n')
+emit('sitemap.txt',''.join(absolute(k)+'\n' for k,r in routes.items() if r['index']))
 emit('robots.txt','User-agent: *\nAllow: /kikizake-university/\nSitemap: '+BASE+'sitemap.xml\n')
 emit('llms.txt','\n'.join(brief)+'\n')
 emit('llms-full.txt','\n'.join(full)+'\n')
