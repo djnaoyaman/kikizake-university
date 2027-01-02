@@ -1802,6 +1802,7 @@ body{color:var(--ink);background:white}
 .essaydoor .folioLine{margin:16px 0 9px}
 .essaydoor h3,.essayTitle h2{font:700 clamp(21px,2vw,32px)/1.46 var(--min);padding:0;margin:0;letter-spacing:-.03em;text-wrap:wrap}
 .essaydoor h3 span,.essayTitle h2 span{display:block}
+#reader .studyTitle h2 .phrase,.essaydoor h3 span.phrase,.essayTitle h2 span.phrase,#reader .ep-title .phrase{display:inline;font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
 .essaydoor:first-child h3 span:first-child,.essayTitle h2 span:first-child:where(:only-child){margin-inline-start:0}
 .essaydoor:first-child h3 span:first-child,.essayOpening[data-number="1"] h2 span:first-child{margin-inline-start:-.48em}
 #detail .essayOpening{display:grid;grid-template-columns:53% minmax(0,1fr);align-items:center;gap:6%;margin:clamp(25px,3.2vw,60px) 0 clamp(42px,5vw,78px)}
@@ -1810,6 +1811,7 @@ body{color:var(--ink);background:white}
 #detail .essay,#detail .nextEssay{max-width:680px;margin-inline:auto}
 #detail .essay>p{font:500 clamp(17px,1.45vw,21px)/2.02 var(--min);margin:1.32em 0;letter-spacing:.012em}
 #detail .essay>p:first-child{margin-top:0}
+#detail .essay>p.dialogue{letter-spacing:-.015em;text-wrap:balance}
 #detail .essay>p.punch{font-weight:700;color:var(--navy)}
 #detail .essay .spelling{background:none;border-block:1px solid var(--navy);padding:22px 0;color:var(--navy);font:500 15px/1.75 var(--sans);margin-block:30px}
 #detail .spelling>div:first-of-type{display:flex;flex-wrap:wrap;gap:7px}

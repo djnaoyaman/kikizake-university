@@ -68,6 +68,11 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
       if (node.matches('.mini')) {
         const following = node.nextElementSibling;
         if (following?.matches('.tags')) {
+          // 静的な記事にもある随筆の案内は、読書画面では末尾の専用欄にまとめる。
+          if (node.textContent.trim()==='酒の余談') {
+            const links=Array.from(following.querySelectorAll('a'));
+            if (links.length && links.every(a=>shelf.get(KikiURL.hash(a).slice(1))?.numbers.includes(number))) continue;
+          }
           related.push(`<div class="ep-related-row"><h2>${node.innerHTML}</h2><div class="ep-tags">${following.innerHTML}</div></div>`);
         } else {
           primary.push(`<h2 class="ep-tasting-title">${node.innerHTML}</h2>`);
