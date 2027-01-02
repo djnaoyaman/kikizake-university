@@ -13,7 +13,14 @@ window.KikiCast = (() => {
  let recent=known(initial)?initial:null
  const stats={opens:0,returns:0,days:0,more:0,...read('.counts',{})}
  let lastAction=null,origin=null,archive='#notes'
- const title=k=>esc(data[k].orig.replace(/^#\d+\s*/,''))
+ function title(k){
+  const original=esc(data[k].orig.replace(/^#\d+\s*/,''))
+  // 配信原題のまま、番外編のシリーズ名・題名・括弧書きを読み分ける。
+  if(!original.startsWith('【番外編・パーソナリティ深掘り'))return original
+  return original.replace(/(】)([^（）]{1,10}さんの)(日々と日本酒)/,'$1<span class="castWord">$2</span><span class="castWord">$3</span>')
+   .replace(/^(【番外編・パーソナリティ)(深掘り[①-⑳]】)/,'<span class="castSeries">$1<span class="castWord">$2</span></span>')
+   .replace(/（[^（）]+）$/,'<span class="castSubtitle">$&</span>')
+ }
  const listenName=k=>'第'+k+'回'
  const cue=(k,label='大学のノート')=>'<a class="castGo" href="#n'+k+'">'+label+'　→</a>'
  const time=k=>'<time class="duration" datetime="PT'+data[k].sec+'S">'+data[k].mmss+'</time>'
@@ -42,7 +49,7 @@ window.KikiCast = (() => {
  }
  function reader(k,pin){
   const stamp=openings(data[k])
-  return '<h2 id="episode-title" class="ep-title" tabindex="-1">'+title(k).replace(/深掘り[①-⑳]】/g,'<span class="phrase">$&</span>')+'</h2>'+
+  return '<h2 id="episode-title" class="ep-title" tabindex="-1">'+title(k)+'</h2>'+
    '<div class="castBy"><span>ポッドキャスト　／　全長 '+time(k)+'</span>'+later(k)+'</div>'+actions(k,'reader')+
    (stamp?stamp+'<p class="chapterHint">時刻は章の始まり。銘柄を押すとラベルと解説が開きます。</p>':'')+
    '<div class="keepNote"><span>この記事にしおりを挟む</span>'+pin+'</div>'

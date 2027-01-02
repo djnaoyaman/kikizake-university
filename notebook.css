@@ -2083,8 +2083,13 @@ html.radioOpening{overflow:hidden;overscroll-behavior:none}
 .kyRail .essaydoor:focus-visible,.kyRail .essaydoors:focus-visible{outline-offset:-2px}
 :root :is(#essays,.esshome) .kyRail .essaydoor h3{font-size:clamp(20px,1.92vw,29px);line-height:1.5}
 .kyRail .essaydoor h3 span{display:inline}
-@media(max-width:760px){
- #detail .essayTitle h2 span.phrase,:is(#essays,.esshome) .kyRail .essaydoor h3 span.phrase{display:block}
+/* 読点までを一行に収め、横送りの棚と本文の扉で折り目をそろえる。 */
+#detail .essayTitle h2 span.phrase,:is(#essays,.esshome) .kyRail .essaydoor h3 span.phrase{display:block}
+@media(min-width:761px){
+ .essayTitle:has(.phrase),.kyRail .essaydoor:has(h3 .phrase){container-type:inline-size}
+ #detail .essayTitle h2:has(.phrase),:root :is(#essays,.esshome) .kyRail .essaydoor h3:has(.phrase){max-inline-size:100%;font-size:min(10cqi,var(--title-size))}
+ .essayTitle{--title-size:clamp(30px,3.75vw,60px)}
+ .kyRail .essaydoor{--title-size:clamp(20px,1.92vw,29px)}
 }
 :root :is(#essays,.esshome) .kyRail .kyDragging{scroll-snap-type:none;cursor:grabbing}
 .kyRail .kyDragging .essaydoor{pointer-events:none}
