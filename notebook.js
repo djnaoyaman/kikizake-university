@@ -68,6 +68,11 @@ const pict={"next": "<svg aria-hidden=\"true\" class=\"ic ic-next\" viewBox=\"0 
       if (node.matches('.mini')) {
         const following = node.nextElementSibling;
         if (following?.matches('.tags')) {
+          // 静的な記事にもある随筆の案内は、読書画面では末尾の専用欄にまとめる。
+          if (node.textContent.trim()==='酒の余談') {
+            const links=Array.from(following.querySelectorAll('a'));
+            if (links.length && links.every(a=>shelf.get(KikiURL.hash(a).slice(1))?.numbers.includes(number))) continue;
+          }
           related.push(`<div class="ep-related-row"><h2>${node.innerHTML}</h2><div class="ep-tags">${following.innerHTML}</div></div>`);
         } else {
           primary.push(`<h2 class="ep-tasting-title">${node.innerHTML}</h2>`);
@@ -678,7 +683,7 @@ function detail(o){
  const heading=$('h3',door)
  const before='<header class="essayOpening" data-number="'+j+'">'+art.outerHTML+'<div class="essayTitle">'+$('.folioLine',door).outerHTML+'<h2>'+heading.innerHTML+'</h2></div></header>'
  head.remove();tag.remove()
- const [to,lead]={"1":[6,"二つの「しわ」から、二つの土地で働く人へ。"],"2":[9,"順番を替えたら、今度は温度を替えてみる。"],"3":[11,"水を載せた車から、酒を載せた新幹線へ。"],"4":[12,"初心者にも、全員正解できそうな一問がある。"],"5":[7,"火曜日に開けた一本を、金曜日に話す人。"],"6":[3,"北海道へ渡る人と、峠を越えて帰る水。"],"7":[4,"紹介する人の席が空いた。では、驚く人の席は。"],"8":[13,"蔵の百年を聞いたあとで、自分の持ち時間を計算する。"],"9":[5,"武士の次は、平日に開けるのをためらうほどおめでたい一本。"],"10":[8,"何かが棲みつくには、百年もあれば足りるだろうか。"],"11":[2,"一杯の長さが決まったら、次は曲順だ。"],"12":[10,"目には見えない。さて、鼻でわかるか。"],"13":[1,"町まで来たところで、住所をもう一度。"]}[j]
+ const [to,lead]={"1":[6,"二つの「しわ」から、二つの土地で働く人へ。"],"2":[9,"順番を替えたら、今度は温度を替えてみる。"],"3":[11,"水を載せた車から、酒を載せた新幹線へ。"],"4":[12,"初心者にも、全員正解できそうな一問がある。"],"5":[7,"火曜日に開けた一本を、金曜日に話す人。"],"6":[3,"北海道へ渡る人と、峠を越えて帰る水。"],"7":[4,"紹介する人の席が空いた。では、驚く人の席は。"],"8":[13,"蔵の百年を聞いたあとで、自分の持ち時間を計算する。"],"9":[5,"武士の次は、平日に開けるのをためらうほどおめでたい一本。"],"10":[8,"何かが棲みつくには、百年もあれば足りるだろうか。"],"11":[2,"一杯の長さが決まったら、次は曲順だ。"],"12":[10,"目には見えない。さて、鼻でわかるか。"],"13":[14,"旅のついでに、町の産直へ寄っていこう。"],"14":[1,"袋の裏の名前を読んだら、次は住所を。"]}[j]
  const more=shelf.get('e'+to)
  return trail(o)+before+'<article class="essay">'+clone.innerHTML+'</article><a class="nextEssay" href="#'+more.key+'"><span>'+lead+'</span><strong>'+more.title+'</strong>'+next+'</a>'
 }
@@ -1092,6 +1097,7 @@ function recordBrowser(track,where){
 
 function kikiSleeveSetup(){
  const notes={
+   e14:'ラジオで色の話をしたばかりに、茹でて、つぶして、マヨネーズであえるところまで、受信する側の仕事になった。',
    "e4":"初めて聞く人が一人いると、知っていた人まで、その話をもう一度、初めから聞ける。","e5":"一本目を開けるには、口実が要る。二日目からは、開けちゃったから、で済む。","e6":"贈り主の欄を切りとったら、同じ人の一年が、二つの土地の名産品に分かれた。","e7":"書き出しに困った晩は、原稿用紙の右上にコップを置く。丸が、ひとつ書けた。","e8":"創業百年のお祝いに、先輩の蔵から、これからが楽しみだ、と書いた葉書が来る。","e9":"席を立つとき、徳利の口を人のほうへ向けて、ちょっと頭を下げさせてみる。","e10":"聞き取り用紙に一欄、足しておきたい。出なくなって、困ったことはありますか。","e11":"空になった容器を重ね、テーブルを戻す。あと一駅ぶん、窓がこんなに近かったかと思う。","e12":"四つの猪口の前で、わかるぞ、と初めて思った。試験のほうでは、まだ例題であった。","e13":"地図をひろげすぎて、畳み方がわからなくなった。とりあえず、紫波のところを表にしておく。",
    e1:'封筒を一枚。宛先と差出人に、別々の「しわ」を書く。届いた返事は、ちょうどその裏返しになる。',
    e2:'曲順に悩むと、よく二枚を床に並べる。一枚目を決めたつもりで、たいてい二枚目を先に決めている。',

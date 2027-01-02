@@ -367,6 +367,11 @@ https://djnaoyaman.github.io/kikizake-university/essays/
 https://djnaoyaman.github.io/kikizake-university/essays/e1/
 https://djnaoyaman.github.io/kikizake-university/essays/e2/
 https://djnaoyaman.github.io/kikizake-university/essays/e3/
+https://djnaoyaman.github.io/kikizake-university/contents/
+https://djnaoyaman.github.io/kikizake-university/apple/
+https://djnaoyaman.github.io/kikizake-university/about/
+https://djnaoyaman.github.io/kikizake-university/taste/
+https://djnaoyaman.github.io/kikizake-university/labels/
 https://djnaoyaman.github.io/kikizake-university/essays/e4/
 https://djnaoyaman.github.io/kikizake-university/essays/e5/
 https://djnaoyaman.github.io/kikizake-university/essays/e6/
@@ -377,9 +382,6 @@ https://djnaoyaman.github.io/kikizake-university/essays/e10/
 https://djnaoyaman.github.io/kikizake-university/essays/e11/
 https://djnaoyaman.github.io/kikizake-university/essays/e12/
 https://djnaoyaman.github.io/kikizake-university/essays/e13/
-https://djnaoyaman.github.io/kikizake-university/contents/
-https://djnaoyaman.github.io/kikizake-university/apple/
 https://djnaoyaman.github.io/kikizake-university/radio/
-https://djnaoyaman.github.io/kikizake-university/about/
-https://djnaoyaman.github.io/kikizake-university/taste/
-https://djnaoyaman.github.io/kikizake-university/labels/
+https://djnaoyaman.github.io/kikizake-university/episodes/103/
+https://djnaoyaman.github.io/kikizake-university/essays/e14/

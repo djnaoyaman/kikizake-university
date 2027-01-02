@@ -42,7 +42,7 @@ window.KikiCast = (() => {
  }
  function reader(k,pin){
   const stamp=openings(data[k])
-  return '<h2 id="episode-title" class="ep-title" tabindex="-1">'+title(k)+'</h2>'+
+  return '<h2 id="episode-title" class="ep-title" tabindex="-1">'+title(k).replace(/深掘り[①-⑳]】/g,'<span class="phrase">$&</span>')+'</h2>'+
    '<div class="castBy"><span>ポッドキャスト　／　全長 '+time(k)+'</span>'+later(k)+'</div>'+actions(k,'reader')+
    (stamp?stamp+'<p class="chapterHint">時刻は章の始まり。銘柄を押すとラベルと解説が開きます。</p>':'')+
    '<div class="keepNote"><span>この記事にしおりを挟む</span>'+pin+'</div>'

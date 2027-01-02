@@ -69,6 +69,12 @@
     "description": "関西を回り終えた第92回で、日本一周の所要時間を心配した一行。第93回から第99回まで、岩手の紫波町に七週を費やした。日本地図と色鉛筆の話。",
     "card": "cards/e13.jpg",
     "dim": 1254,
-    "related": "<p>町まで来たところで、住所をもう一度。<a href=\"/kikizake-university/essays/e1/\">「しわ」を漢字で書いてください。</a></p>"
+    "related": "<p>旅のついでに、町の産直へ寄っていこう。<a href=\"/kikizake-university/essays/e14/\">ラジオのじゃがいも、ありますか。</a></p>"
+  },
+  "e14": {
+    "description": "岡崎正信さんが第101回で話した、紫色のポテトサラダ。『ききざけラジオ』に、紫波町に住んでいる人を紫波町へ連れていってもらうには。",
+    "card": "cards/e14.jpg",
+    "dim": 1254,
+    "related": "<p>袋の裏の名前を読んだら、次は住所を。<a href=\"/kikizake-university/essays/e1/\">「しわ」を漢字で書いてください。</a></p>"
   }
 }
