@@ -17,8 +17,8 @@ window.KikiCast = (() => {
   const original=esc(data[k].orig.replace(/^#\d+\s*/,''))
   // 配信原題のまま、番外編のシリーズ名・題名・括弧書きを読み分ける。
   if(!original.startsWith('【番外編・パーソナリティ深掘り'))return original
-  return original.replace(/^(【番外編・パーソナリティ)(深掘り[①-⑳]】)/,'<span class="castSeries">$1<span class="castWord">$2</span></span>')
-   .replace(/日々と日本酒/,'<span class="castWord">$&</span>')
+  return original.replace(/(】)([^（）]{1,10}さんの)(日々と日本酒)/,'$1<span class="castWord">$2</span><span class="castWord">$3</span>')
+   .replace(/^(【番外編・パーソナリティ)(深掘り[①-⑳]】)/,'<span class="castSeries">$1<span class="castWord">$2</span></span>')
    .replace(/（[^（）]+）$/,'<span class="castSubtitle">$&</span>')
  }
  const listenName=k=>'第'+k+'回'
