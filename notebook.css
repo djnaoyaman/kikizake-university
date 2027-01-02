@@ -1804,7 +1804,7 @@ body{color:var(--ink);background:white}
 .essaydoor h3 span,.essayTitle h2 span{display:block}
 #reader .studyTitle h2 .phrase,.essaydoor h3 span.phrase,.essayTitle h2 span.phrase,#reader .ep-title .phrase{display:inline;font:inherit;letter-spacing:inherit;color:inherit;white-space:nowrap}
 .essaydoor:first-child h3 span:first-child,.essayTitle h2 span:first-child:where(:only-child){margin-inline-start:0}
-.essaydoor:first-child h3 span:first-child,.essayOpening[data-number="1"] h2 span:first-child{margin-inline-start:-.48em}
+.essaydoor:first-child h3 span:first-child:not(.phrase),.essayOpening[data-number="1"] h2 span:first-child{margin-inline-start:-.48em}
 #detail .essayOpening{display:grid;grid-template-columns:53% minmax(0,1fr);align-items:center;gap:6%;margin:clamp(25px,3.2vw,60px) 0 clamp(42px,5vw,78px)}
 .essayTitle .folioLine{margin-bottom:20px}
 .essayTitle h2{font-size:clamp(30px,3.75vw,60px);color:var(--navy)}
@@ -2083,6 +2083,9 @@ html.radioOpening{overflow:hidden;overscroll-behavior:none}
 .kyRail .essaydoor:focus-visible,.kyRail .essaydoors:focus-visible{outline-offset:-2px}
 :root :is(#essays,.esshome) .kyRail .essaydoor h3{font-size:clamp(20px,1.92vw,29px);line-height:1.5}
 .kyRail .essaydoor h3 span{display:inline}
+@media(max-width:760px){
+ #detail .essayTitle h2 span.phrase,:is(#essays,.esshome) .kyRail .essaydoor h3 span.phrase{display:block}
+}
 :root :is(#essays,.esshome) .kyRail .kyDragging{scroll-snap-type:none;cursor:grabbing}
 .kyRail .kyDragging .essaydoor{pointer-events:none}
 @media(hover:hover){
